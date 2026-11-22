@@ -27,7 +27,7 @@ app = Flask(__name__,
 )
 
 app.secret_key = secrets.token_hex(16) 
-app.config['SESSION_COOKIE_SECURE'] = True  
+app.config['SESSION_COOKIE_SECURE'] = os.getenv('SESSION_COOKIE_SECURE', 'False').lower() in ('true', '1', 'yes')
 app.config['SESSION_COOKIE_HTTPONLY'] = True  
 app.config['PERMANENT_SESSION_LIFETIME'] = 3600 
 app.config['DEBUG'] = True  
@@ -78,6 +78,29 @@ def init_db():
                     email TEXT UNIQUE NOT NULL,
                     password TEXT NOT NULL,
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)''')
+        c.execute('''CREATE TABLE IF NOT EXISTS health_checks
+                    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    check_type TEXT NOT NULL,
+                    algorithm TEXT NOT NULL,
+                    prediction INTEGER NOT NULL,
+                    probability REAL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (user_id) REFERENCES users (id))''')
+        c.execute('''CREATE TABLE IF NOT EXISTS health_metrics
+                    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    metric_type TEXT NOT NULL,
+                    value REAL NOT NULL,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (user_id) REFERENCES users (id))''')
+        c.execute('''CREATE TABLE IF NOT EXISTS chat_history
+                    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER,
+                    sender TEXT,
+                    message TEXT,
+                    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (user_id) REFERENCES users (id))''')
         conn.commit()
         conn.close()
     except Exception as e:
@@ -449,7 +472,7 @@ def profile():
     conn.close()
     
     return render_template('profile.html',
-        user_name=session.get('name', 'User'),
+        user_name=session.get('user_name'),
         health_checks=health_checks,
         health_score=round(health_score, 1),
         health_metrics=health_metrics,
