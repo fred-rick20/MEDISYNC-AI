@@ -1,187 +1,322 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Research - MediSync AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header>
-    <div class="logo">
-      <a href="index.html">
-        <img src="assets/MEDISYNC 2.jpg" alt="MediSync AI Logo">
-      </a>
+{% extends "base.html" %}
+
+{% block title %}Research - MediSync AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .research-hero {
+        position: relative;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/hero.png');
+        background-size: cover;
+        background-position: center;
+        min-height: 50vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        padding: 80px 20px;
+    }
+
+    .research-hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .research-hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .research-hero p {
+        font-size: 1.3rem;
+        line-height: 1.6;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .research-areas {
+        background: #f8f9fa;
+        padding: 100px 0;
+        position: relative;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .section-header h2 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .section-header p {
+        font-size: 1.2rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .research-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        margin-top: -50px;
+    }
+
+    .research-card {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .research-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .research-card h3 {
+        color: #2c3e50;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .research-card p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        font-size: 1.1rem;
+    }
+
+    .research-card ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .research-card li {
+        color: #666;
+        margin-bottom: 12px;
+        padding-left: 28px;
+        position: relative;
+        font-size: 1.05rem;
+    }
+
+    .research-card li::before {
+        content: '→';
+        position: absolute;
+        left: 0;
+        color: #00b09b;
+        font-weight: bold;
+    }
+
+    .publications {
+        padding: 100px 0;
+        background: white;
+    }
+
+    .publication-list {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .publication-item {
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        margin-bottom: 30px;
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .publication-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .publication-item h3 {
+        color: #2c3e50;
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .publication-item p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+    }
+
+    .publication-meta {
+        font-size: 1rem;
+        color: #00b09b;
+        font-weight: 500;
+        margin-bottom: 15px;
+    }
+
+    .publication-link {
+        display: inline-flex;
+        align-items: center;
+        color: #00b09b;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .publication-link:hover {
+        color: #96c93d;
+        transform: translateX(5px);
+    }
+
+    .publication-link i {
+        margin-left: 8px;
+        font-size: 0.9em;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .research-hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .research-hero p {
+            font-size: 1.1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+        }
+
+        .research-card {
+            padding: 30px;
+        }
+
+        .research-card h3 {
+            font-size: 1.5rem;
+        }
+
+        .publication-item {
+            padding: 25px;
+        }
+
+        .publication-item h3 {
+            font-size: 1.4rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="research-hero">
+    <div class="research-hero-content">
+        <h1>Advancing Healthcare Through AI</h1>
+        <p>Exploring the frontiers of artificial intelligence to revolutionize medical diagnosis and patient care</p>
     </div>
-    <nav>
-      <ul>
-        <li><a href="features.html">Features</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="solutions.html">Solutions</a></li>
-        <li><a href="research.html" class="active">Research</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="#" class="sign-in">Sign In</a></li>
-      </ul>
-    </nav>
-  </header>
+</section>
 
-  <main>
-    <section class="research-hero">
-      <div class="research-content">
-        <h1>Research & Innovation</h1>
-        <p>Advancing healthcare through cutting-edge AI research and collaborative innovation.</p>
-      </div>
-    </section>
-
-    <section class="research-areas">
-      <div class="container">
-        <h2>Research Focus Areas</h2>
+<section class="research-areas">
+    <div class="container">
+        <div class="section-header">
+            <h2>Research Areas</h2>
+            <p>Our team focuses on cutting-edge research in key areas of healthcare AI</p>
+        </div>
         <div class="research-grid">
-          <div class="research-card">
-            <div class="research-icon">🧬</div>
-            <h3>AI in Diagnostics</h3>
-            <p>Developing advanced machine learning algorithms for accurate medical diagnosis and prediction.</p>
-            <ul>
-              <li>Image Recognition in Radiology</li>
-              <li>Predictive Disease Modeling</li>
-              <li>Biomarker Analysis</li>
-            </ul>
-          </div>
-
-          <div class="research-card">
-            <div class="research-icon">🔬</div>
-            <h3>Clinical Decision Support</h3>
-            <p>Creating intelligent systems to assist healthcare providers in treatment planning.</p>
-            <ul>
-              <li>Treatment Optimization</li>
-              <li>Drug Interaction Analysis</li>
-              <li>Patient Outcome Prediction</li>
-            </ul>
-          </div>
-
-          <div class="research-card">
-            <div class="research-icon">📊</div>
-            <h3>Healthcare Analytics</h3>
-            <p>Analyzing healthcare data to improve patient care and operational efficiency.</p>
-            <ul>
-              <li>Population Health Management</li>
-              <li>Resource Optimization</li>
-              <li>Quality Metrics Analysis</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="publications">
-      <div class="container">
-        <h2>Latest Publications</h2>
-        <div class="publications-grid">
-          <div class="publication-card">
-            <h3>AI-Driven Diagnostic Accuracy in Medical Imaging</h3>
-            <p class="authors">Dr. Sarah Chen, Dr. Michael Roberts</p>
-            <p class="journal">Journal of Medical AI, 2025</p>
-            <a href="#" class="read-more">Read Abstract</a>
-          </div>
-
-          <div class="publication-card">
-            <h3>Machine Learning in Clinical Decision Support Systems</h3>
-            <p class="authors">Dr. James Wilson, Dr. Emily Taylor</p>
-            <p class="journal">Healthcare Informatics Review, 2023</p>
-            <a href="#" class="read-more">Read Abstract</a>
-          </div>
-
-          <div class="publication-card">
-            <h3>Predictive Analytics in Patient Care Management</h3>
-            <p class="authors">Dr. Lisa Anderson, Dr. David Kim</p>
-            <p class="journal">Digital Health Innovation, 2023</p>
-            <a href="#" class="read-more">Read Abstract</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="collaborations">
-      <div class="container">
-        <h2>Research Collaborations</h2>
-        <div class="collaborations-grid">
-          <div class="collaboration-card">
-            <img src="assets/university.jpg" alt="University Research">
-            <h3>Academic Partners</h3>
-            <p>Working with leading universities to advance medical AI research.</p>
-          </div>
-
-          <div class="collaboration-card">
-            <img src="assets/hospital.jpg" alt="Hospital Research">
-            <h3>Healthcare Institutions</h3>
-            <p>Partnering with hospitals to validate and implement AI solutions.</p>
-          </div>
-
-          <div class="collaboration-card">
-            <img src="assets/tech.jpg" alt="Technology Partners">
-            <h3>Technology Partners</h3>
-            <p>Collaborating with tech companies to enhance AI capabilities.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ongoing-projects">
-      <div class="container">
-        <h2>Current Projects</h2>
-        <div class="projects-timeline">
-          <div class="project-item">
-            <div class="project-date">2025</div>
-            <div class="project-content">
-              <h3>AI-Enhanced Early Disease Detection</h3>
-              <p>Developing machine learning models for early detection of chronic diseases.</p>
-              <div class="project-status">In Progress</div>
+            <div class="research-card">
+                <h3>AI in Medical Imaging</h3>
+                <p>Advancing diagnostic accuracy through deep learning and computer vision technologies.</p>
+                <ul>
+                    <li>Convolutional Neural Networks for Image Analysis</li>
+                    <li>Automated Lesion Detection Systems</li>
+                    <li>Real-time Medical Image Processing</li>
+                    <li>Multi-modal Image Integration</li>
+                </ul>
             </div>
-          </div>
 
-          <div class="project-item">
-            <div class="project-date">2025</div>
-            <div class="project-content">
-              <h3>Personalized Treatment Optimization</h3>
-              <p>Creating AI systems for customized treatment recommendations.</p>
-              <div class="project-status">Initial Phase</div>
+            <div class="research-card">
+                <h3>Predictive Analytics</h3>
+                <p>Developing sophisticated models for early disease detection and risk assessment.</p>
+                <ul>
+                    <li>Advanced Machine Learning Algorithms</li>
+                    <li>Pattern Recognition in Medical Data</li>
+                    <li>Comprehensive Risk Factor Analysis</li>
+                    <li>Outcome Prediction Models</li>
+                </ul>
             </div>
-          </div>
 
-          <div class="project-item">
-            <div class="project-date">2024-2025</div>
-            <div class="project-content">
-              <h3>Healthcare Resource Allocation</h3>
-              <p>Optimizing hospital resource management using predictive analytics.</p>
-              <div class="project-status">Ongoing</div>
+            <div class="research-card">
+                <h3>Clinical Decision Support</h3>
+                <p>Creating intelligent systems to enhance healthcare provider decision-making.</p>
+                <ul>
+                    <li>Evidence-based Clinical Recommendations</li>
+                    <li>Treatment Protocol Optimization</li>
+                    <li>Drug Interaction Analysis Systems</li>
+                    <li>Personalized Care Planning Tools</li>
+                </ul>
             </div>
-          </div>
         </div>
-      </div>
-    </section>
+    </div>
+</section>
 
-    <section class="research-cta">
-      <div class="container">
-        <h2>Join Our Research Network</h2>
-        <p>Collaborate with us to shape the future of healthcare through AI innovation.</p>
-        <a href="#" class="btn">Contact Research Team</a>
-      </div>
-    </section>
-  </main>
+<section class="publications">
+    <div class="container">
+        <div class="section-header">
+            <h2>Latest Publications</h2>
+            <p>Explore our recent research contributions to the field of medical AI</p>
+        </div>
+        <div class="publication-list">
+            <div class="publication-item">
+                <h3>Deep Learning for Cancer Detection: A Comprehensive Study</h3>
+                <p>An in-depth analysis of various deep learning architectures and their effectiveness in early cancer detection using medical imaging data.</p>
+                <div class="publication-meta">Published in Medical AI Journal, 2024</div>
+                <a href="#" class="publication-link">Read Full Paper <i class="fas fa-arrow-right"></i></a>
+            </div>
 
-  <footer>
-    <div>
-      <a href="#">Privacy Policy</a>
+            <div class="publication-item">
+                <h3>Predictive Analytics in Healthcare: Current State and Future Directions</h3>
+                <p>A comprehensive review of machine learning applications in healthcare predictive analytics and their measurable impact on patient outcomes.</p>
+                <div class="publication-meta">Published in Healthcare Informatics Review, 2024</div>
+                <a href="#" class="publication-link">Read Full Paper <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="publication-item">
+                <h3>AI-Driven Clinical Decision Support Systems: A Systematic Review</h3>
+                <p>A detailed examination of the effectiveness and implementation challenges of AI-based clinical decision support systems in healthcare settings.</p>
+                <div class="publication-meta">Published in Journal of Medical AI, 2023</div>
+                <a href="#" class="publication-link">Read Full Paper <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
     </div>
-    <div>
-      <p>&copy; 2025 MediSync AI. All rights reserved.</p>
-    </div>
-    <div>
-      <a href="#">Support</a>
-    </div>
-  </footer>
-</body>
-</html>
+</section>
+{% endblock %}

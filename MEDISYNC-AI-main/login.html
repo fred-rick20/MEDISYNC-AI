@@ -1,248 +1,274 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Login - MediSync AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    .auth-container {
-      max-width: 500px;
-      margin: 40px auto;
-      padding: 30px;
-      background: #fff;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+{% extends "base.html" %}
+
+{% block title %}MEDISYNC AI - Login{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-hero {
+        position: relative;
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/hero.png');
+        background-size: cover;
+        background-position: center;
+        min-height: 40vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        padding: 60px 20px;
     }
 
-    .auth-header {
-      text-align: center;
-      margin-bottom: 30px;
+    .login-hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        animation: fadeInUp 1s ease-out;
     }
 
-    .auth-header h2 {
-      color: var(--primary);
-      font-size: 28px;
-      margin-bottom: 10px;
+    .login-hero p {
+        font-size: 1.3rem;
+        max-width: 600px;
+        margin: 0 auto;
+        opacity: 0.9;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        animation: fadeInUp 1s ease-out 0.2s backwards;
     }
 
-    .auth-header p {
-      color: #666;
-      font-size: 16px;
+    .login-container {
+        background: #f8f9fa;
+        padding: 60px 20px;
     }
 
-    .auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    .login-card {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        width: 100%;
+        max-width: 400px;
+        margin: -100px auto 0;
+        position: relative;
+        animation: fadeInUp 1s ease-out 0.4s backwards;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-header h2 {
+        font-size: 1.8rem;
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .login-header p {
+        color: #666;
+        font-size: 1.1rem;
     }
 
     .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+        margin-bottom: 25px;
     }
 
     .form-group label {
-      color: #2c3e50;
-      font-weight: 500;
+        display: block;
+        margin-bottom: 8px;
+        color: #2c3e50;
+        font-weight: 500;
     }
 
-    .form-group input {
-      padding: 12px;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-      font-size: 16px;
-      transition: border-color 0.3s ease;
+    .input-group {
+        position: relative;
     }
 
-    .form-group input:focus {
-      border-color: var(--primary);
-      outline: none;
+    .input-group i {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+        font-size: 1.1rem;
     }
 
-    .auth-btn {
-      background: var(--gradient-1);
-      color: white;
-      border: none;
-      padding: 14px;
-      border-radius: 5px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    .form-control {
+        width: 100%;
+        padding: 12px 45px 12px 15px;
+        border: 1px solid rgba(0,0,0,0.1);
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
     }
 
-    .auth-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .auth-links {
-      text-align: center;
-      margin-top: 20px;
-    }
-
-    .auth-links a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s ease;
-    }
-
-    .auth-links a:hover {
-      color: var(--secondary);
-    }
-
-    .error-message {
-      background-color: #ffe6e6;
-      color: #d32f2f;
-      padding: 12px;
-      border-radius: 5px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .success-message {
-      background-color: #e6ffe6;
-      color: #2d8a2d;
-      padding: 12px;
-      border-radius: 5px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .profile-menu {
-      position: relative;
-    }
-
-    .profile-button {
-      background: var(--gradient-1);
-      color: white !important;
-      padding: 8px 16px !important;
-      border-radius: 5px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .profile-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .profile-dropdown {
-      display: none;
-      position: absolute;
-      top: 100%;
-      right: 0;
-      background: white;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-      border-radius: 5px;
-      padding: 8px 0;
-      min-width: 150px;
-      z-index: 1000;
-    }
-
-    .profile-menu:hover .profile-dropdown {
-      display: block;
-    }
-
-    .profile-dropdown a {
-      display: block;
-      padding: 8px 16px;
-      color: #333;
-      text-decoration: none;
-      transition: background-color 0.3s ease;
-    }
-
-    .profile-dropdown a:hover {
-      background-color: #f5f5f5;
+    .form-control:focus {
+        outline: none;
+        border-color: #00b09b;
+        box-shadow: 0 0 0 2px rgba(0,176,155,0.1);
     }
 
     .login-button {
-      background: var(--gradient-1);
-      color: white !important;
-      padding: 8px 16px !important;
-      border-radius: 5px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+        width: 100%;
+        padding: 15px 40px;
+        background: linear-gradient(135deg, #00b09b, #96c93d);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
     }
 
     .login-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
     }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="logo">
-      <a href="index.html">
-        <img src="assets/MEDISYNC 2.jpg" alt="MediSync AI Logo">
-      </a>
-    </div>
-    <nav>
-      <ul>
-        <li><a href="features.html">Features</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="solutions.html">Solutions</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        {% if is_authenticated %}
-          <li><a href="/profile">Profile</a></li>
-        {% else %}
-          <li><a href="/login" class="login-button">Sign In</a></li>
-        {% endif %}
-      </ul>
-    </nav>
-  </header>
 
-  <main>
-    <section class="features-hero">
-      <div class="features-content">
+    .login-footer {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .login-footer p {
+        color: #666;
+        font-size: 1rem;
+    }
+
+    .login-footer a {
+        color: #00b09b;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+    .login-footer a:hover {
+        color: #96c93d;
+    }
+
+    .error-message {
+        background: #fff5f5;
+        color: #e74c3c;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+        border-left: 4px solid #e74c3c;
+        display: none;
+    }
+
+    .error-message.show {
+        display: block;
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    .success-message {
+        background: #f0fff4;
+        color: #00b09b;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+        border-left: 4px solid #00b09b;
+        display: none;
+    }
+
+    .success-message.show {
+        display: block;
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .login-hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .login-hero p {
+            font-size: 1.1rem;
+        }
+
+        .login-card {
+            padding: 30px 20px;
+            margin-top: -80px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="login-hero">
+    <div>
         <h1>Welcome Back</h1>
-        <p>Log in to access our advanced healthcare solutions.</p>
-      </div>
-    </section>
+        <p>Sign in to access your personalized healthcare insights</p>
+    </div>
+</section>
 
-    <div class="auth-container">
-      <div class="auth-header">
-        <h2>Login to Your Account</h2>
-        <p>Enter your credentials to access your account</p>
-      </div>
-
-      <form class="auth-form" action="/login" method="post">
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" required placeholder="Enter your email">
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h2>Sign In</h2>
+            <p>Enter your credentials to continue</p>
         </div>
 
-        <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" required placeholder="Enter your password">
+        {% if error %}
+        <div class="error-message show">{{ error }}</div>
+        {% endif %}
+
+        {% if success %}
+        <div class="success-message show">{{ success }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                </div>
+            </div>
+
+            <button type="submit" class="login-button">Sign In</button>
+        </form>
+
+        <div class="login-footer">
+            <p>Don't have an account? <a href="/signup">Create Account</a></p>
         </div>
+    </div>
+</div>
+{% endblock %}
 
-        <button type="submit" class="auth-btn">Log In</button>
-
-        <div class="auth-links">
-          <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
-          <p><a href="forgot-password.html">Forgot Password?</a></p>
-        </div>
-      </form>
-    </div>
-  </main>
-
-  <footer>
-    <div>
-      <a href="#">Privacy Policy</a>
-    </div>
-    <div>
-      <p>&copy; 2025 MediSync AI. All rights reserved.</p>
-    </div>
-    <div>
-      <a href="#">Support</a>
-    </div>
-  </footer>
-</body>
-</html> 
+{% block extra_js %}
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const errorMessage = document.querySelector('.error-message');
+        
+        if (!email || !password) {
+            e.preventDefault();
+            errorMessage.textContent = 'Please fill in all fields';
+            errorMessage.classList.add('show');
+        }
+    });
+</script>
+{% endblock %} 
