@@ -12,7 +12,9 @@ class LungCancerPredictor:
     def load_model(self):
         """Load the trained model"""
         try:
-            model_path = r'C:\Users\BEXX\Desktop\Vericart3\Model\model.pkl'
+            # Get the current directory and construct the correct model path
+            current_dir = os.path.dirname(os.path.abspath(__file__))
+            model_path = os.path.join(current_dir, 'lung_cancer', 'model.pkl')
             if not os.path.exists(model_path):
                 raise FileNotFoundError(f"Model file not found at {model_path}")
             
@@ -28,15 +30,12 @@ class LungCancerPredictor:
         """Preprocess features to match training data"""
         processed = features.copy()
         
-        # Convert gender: 1 (Male) -> 0, 2 (Female) -> 1
-        processed[0] = 1 if processed[0] == 2 else 0
+        # No need to convert gender or symptoms since they already match training data
+        # Gender is already: 1 (Male), 2 (Female)
+        # Symptoms are already: 1 (No), 2 (Yes)
         
-        # Scale age using the same range as training (assuming age 0-120)
+        # Only scale age to match training data range
         processed[1] = (processed[1] - 0) / (120 - 0)
-        
-        # Convert Yes/No values from 1/0 to match training
-        for i in range(2, len(processed)):
-            processed[i] = 1 if processed[i] == 1 else 0
             
         return processed
 
@@ -70,10 +69,15 @@ class LungCancerPredictor:
             
             # Make prediction
             prediction = self.model.predict(features)
+            probabilities = self.model.predict_proba(features)
             print("\nRaw prediction:", prediction)
+            print("Probabilities:", probabilities)
             
-            # Return binary prediction
-            return int(prediction[0])
+            # Return prediction and probability
+            return {
+                'prediction': int(prediction[0]),
+                'probability': float(probabilities[0][1])  # Probability of high risk
+            }
             
         except Exception as e:
             print(f"\nError during prediction: {str(e)}")

@@ -51,7 +51,7 @@ print("SVM model saved successfully")
 # Save KNN model (78% accuracy)
 knn_model = KNeighborsClassifier(n_neighbors=1)
 knn_model.fit(X_train, y_train)
-joblib.dump(knn_model, 'Model/knn_model.pkl')
+joblib.dump(knn_model, 'Model/knn_model.joblib')
 print("KNN model saved successfully")
 
 # Save Logistic Regression model (85% accuracy)
@@ -69,7 +69,7 @@ print("Random Forest model saved successfully")
 # Save Gradient Boosting model (88% accuracy)
 gb_model = GradientBoostingClassifier(learning_rate=0.1, n_estimators=200, random_state=42)
 gb_model.fit(X_train, y_train)
-joblib.dump(gb_model, 'Model/gradient_boosting_model.pkl')
+joblib.dump(gb_model, 'Model/gradient_boosting_model.joblib')
 print("Gradient Boosting model saved successfully")
 
 # Save the scaler for preprocessing

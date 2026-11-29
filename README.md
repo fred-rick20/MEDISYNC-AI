@@ -69,6 +69,12 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+4. Configure environment variables:
+```bash
+copy .env.example .env  # On macOS/Linux: cp .env.example .env
+```
+Edit `.env` to set `HF_API_KEY` (and optionally `HF_MODEL` and `SESSION_COOKIE_SECURE`). The AI health chatbot uses the Hugging Face Inference Providers router and requires a Hugging Face access token with the **"Make calls to Inference Providers"** permission and available credits. Without a valid token or credits, the rest of the app still runs and the chat shows a friendly fallback message.
+
 ## Running the Application
 
 1. Start the Flask server:

@@ -1,0 +1,13 @@
+.qodo
+venv/
+venv-latest/
+.venv/
+.env
+*.env
+users.db
+__pycache__/
+*.pyc
+PROJECT_CONTEXT.md
+# TEMPORARY: large gallery originals, to be optimised during the UI redesign
+MEDISYNC-AI-main/assets/gallery/
+*.HEIC

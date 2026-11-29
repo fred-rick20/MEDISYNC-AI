@@ -1,0 +1,351 @@
+{% extends 'base.html' %}
+{% block title %}Health Assistant Chat - MediSync{% endblock %}
+{% block extra_css %}
+<style>
+    .chat-container {
+        max-width: 1000px;
+        margin: 3.5rem auto 2.5rem auto;
+        padding: 2.2rem 2.5rem 2rem 2.5rem;
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 2px 18px rgba(0,0,0,0.08);
+    }
+    .chat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.2rem;
+    }
+    .chat-header h1 {
+        font-size: 2.1rem;
+        margin: 0;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+    .chat-actions {
+        display: flex;
+        gap: 1rem;
+    }
+    .chat-action-btn {
+        padding: 0.6rem 1.2rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+    .new-chat-btn {
+        background: #28a745;
+        color: white;
+    }
+    .new-chat-btn:hover {
+        background: #218838;
+    }
+    .clear-chat-btn {
+        background: #dc3545;
+        color: white;
+    }
+    .clear-chat-btn:hover {
+        background: #c82333;
+    }
+    .chat-messages {
+        height: 480px;
+        overflow-y: auto;
+        padding: 1.2rem 1.1rem 1.2rem 1.1rem;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        margin-bottom: 1.2rem;
+        background: #f9f9f9;
+    }
+    .message-row {
+        display: flex;
+        align-items: flex-end;
+        margin-bottom: 1.1rem;
+    }
+    .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        margin-right: 10px;
+        margin-left: 10px;
+        object-fit: cover;
+        background: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+    }
+    .message {
+        padding: 0.6rem 1rem;
+        border-radius: 14px;
+        max-width: 65%;
+        font-size: 0.98rem;
+        word-break: break-word;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .user-row {
+        flex-direction: row-reverse;
+    }
+    .user-message {
+        background: #007bff;
+        color: white;
+        margin-left: auto;
+    }
+    .bot-message {
+        background: #e6e6e6;
+        color: #222;
+        margin-right: auto;
+    }
+    .timestamp {
+        font-size: 0.78rem;
+        color: #888;
+        margin: 0 10px;
+    }
+    .chat-input {
+        display: flex;
+        gap: 1rem;
+    }
+    .chat-input input {
+        flex: 1;
+        padding: 0.7rem;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 0.98rem;
+    }
+    .chat-input button {
+        padding: 0.7rem 1.3rem;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-size: 1rem;
+    }
+    .chat-input button:hover {
+        background: #0056b3;
+    }
+    .typing-indicator {
+        display: none;
+        color: #666;
+        font-style: italic;
+        margin-bottom: 1rem;
+    }
+    @media (max-width: 900px) {
+        .chat-container {
+            max-width: 98vw;
+            padding: 1.2rem 0.5rem;
+        }
+        .chat-messages {
+            height: 340px;
+            padding: 0.7rem;
+        }
+        .chat-container h1 {
+            font-size: 1.5rem;
+        }
+    }
+    @media (max-width: 600px) {
+        .chat-container {
+            max-width: 100vw;
+            padding: 0.5rem 0.1rem;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .chat-messages {
+            height: 220px;
+            padding: 0.3rem;
+            border-radius: 6px;
+        }
+        .avatar {
+            width: 24px;
+            height: 24px;
+            font-size: 0.9rem;
+            margin-right: 5px;
+            margin-left: 5px;
+        }
+        .message {
+            font-size: 0.92rem;
+            padding: 0.4rem 0.7rem;
+            border-radius: 10px;
+            max-width: 85vw;
+        }
+        .chat-input input, .chat-input button {
+            font-size: 0.92rem;
+            padding: 0.5rem;
+        }
+        .chat-input button {
+            padding: 0.5rem 0.8rem;
+        }
+        .chat-container h1 {
+            font-size: 1.1rem;
+            margin-bottom: 0.7rem;
+        }
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header">
+        <h1>Health Assistant Chat</h1>
+        <div class="chat-actions">
+            <button class="chat-action-btn new-chat-btn" onclick="startNewChat()">
+                <i class="fas fa-plus"></i> New Chat
+            </button>
+            <button class="chat-action-btn clear-chat-btn" onclick="clearChat()">
+                <i class="fas fa-trash"></i> Clear Chat
+            </button>
+        </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        {% if history and history|length > 0 %}
+            {% for sender, message, timestamp in history %}
+                <div class="message-row {% if sender == 'user' %}user-row{% endif %}">
+                    {% if sender == 'user' %}
+                        <div class="avatar" title="You" style="background:#007bff;color:#fff;font-weight:bold;">U</div>
+                    {% else %}
+                        <div class="avatar" title="Assistant" style="background:#e6e6e6;">
+                            <img src="https://img.icons8.com/ios-filled/50/4e4e4e/robot-2.png" alt="AI" style="width:18px;height:18px;">
+                        </div>
+                    {% endif %}
+                    <div class="message {% if sender == 'user' %}user-message{% else %}bot-message{% endif %}">
+                        {{ message }}
+                        <div class="timestamp">{{ timestamp }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="message-row">
+                <div class="avatar" title="Assistant" style="background:#e6e6e6;">
+                    <img src="https://img.icons8.com/ios-filled/50/4e4e4e/robot-2.png" alt="AI" style="width:18px;height:18px;">
+                </div>
+                <div class="message bot-message">
+                    Hello! I'm your health assistant. How can I help you today? Remember, I can provide general health information and guidance, but please consult healthcare professionals for specific medical advice.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    <div class="typing-indicator" id="typingIndicator">Assistant is typing...</div>
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your health-related question here..." autocomplete="off">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    const chatMessages = document.getElementById('chatMessages');
+    const userInput = document.getElementById('userInput');
+    const typingIndicator = document.getElementById('typingIndicator');
+    window.onload = function() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+    function addMessage(message, isUser = false) {
+        const row = document.createElement('div');
+        row.className = 'message-row' + (isUser ? ' user-row' : '');
+        const avatar = document.createElement('div');
+        avatar.className = 'avatar';
+        if (isUser) {
+            avatar.title = 'You';
+            avatar.style.background = '#007bff';
+            avatar.style.color = '#fff';
+            avatar.style.fontWeight = 'bold';
+            avatar.textContent = 'U';
+        } else {
+            avatar.title = 'Assistant';
+            avatar.style.background = '#e6e6e6';
+            const img = document.createElement('img');
+            img.src = 'https://img.icons8.com/ios-filled/50/4e4e4e/robot-2.png';
+            img.alt = 'AI';
+            img.style.width = '18px';
+            img.style.height = '18px';
+            avatar.appendChild(img);
+        }
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message ' + (isUser ? 'user-message' : 'bot-message');
+        msgDiv.textContent = message;
+        row.appendChild(avatar);
+        row.appendChild(msgDiv);
+        chatMessages.appendChild(row);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        if (!isUser) {
+            const ratingDiv = document.createElement('div');
+            ratingDiv.style.marginTop = '6px';
+            ratingDiv.innerHTML = `<span style='font-size:1.2rem;cursor:pointer;color:#28a745;margin-right:10px;' onclick='alert("Thank you for your feedback!")' title='Helpful'><i class='fas fa-thumbs-up'></i></span><span style='font-size:1.2rem;cursor:pointer;color:#dc3545;' onclick='alert("Thank you for your feedback!")' title='Not Helpful'><i class='fas fa-thumbs-down'></i></span>`;
+            msgDiv.appendChild(ratingDiv);
+        }
+    }
+    async function sendMessage() {
+        const message = userInput.value.trim();
+        if (!message) return;
+        addMessage(message, true);
+        userInput.value = '';
+        typingIndicator.style.display = 'block';
+        try {
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message }),
+            });
+            const data = await response.json();
+            typingIndicator.style.display = 'none';
+            if (response.ok) {
+                addMessage(data.response);
+            } else {
+                addMessage('Sorry, I encountered an error. Please try again.');
+            }
+        } catch (error) {
+            typingIndicator.style.display = 'none';
+            addMessage('Sorry, I encountered an error. Please try again.');
+        }
+    }
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+
+    async function clearChat() {
+        if (confirm('Are you sure you want to clear the chat history?')) {
+            try {
+                const response = await fetch('/api/chat/clear', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                if (response.ok) {
+                    // Clear the chat messages container
+                    chatMessages.innerHTML = `
+                        <div class="message-row">
+                            <div class="avatar" title="Assistant" style="background:#e6e6e6;">
+                                <img src="https://img.icons8.com/ios-filled/50/4e4e4e/robot-2.png" alt="AI" style="width:18px;height:18px;">
+                            </div>
+                            <div class="message bot-message">
+                                Hello! I'm your health assistant. How can I help you today? Remember, I can provide general health information and guidance, but please consult healthcare professionals for specific medical advice.
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    alert('Failed to clear chat history. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error clearing chat:', error);
+                alert('An error occurred while clearing the chat history.');
+            }
+        }
+    }
+
+    function startNewChat() {
+        if (confirm('Start a new chat? This will clear the current conversation.')) {
+            clearChat();
+        }
+    }
+</script>
+{% endblock %} 

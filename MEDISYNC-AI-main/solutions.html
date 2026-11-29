@@ -1,147 +1,173 @@
-<!-- solutions.html -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Solutions - MediSync AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header>
-    <div class="logo">
-      <a href="index.html">
-        <img src="assets/MEDISYNC 2.jpg" alt="MediSync AI Logo">
-      </a>
-    </div>
-    <nav>
-      <ul>
-        <li><a href="features.html">Features</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="solutions.html" class="active">Solutions</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="#" class="sign-in">Sign In</a></li>
-      </ul>
-    </nav>
-  </header>
+{% extends "base.html" %}
 
-  <main>
-    <section class="solutions-hero">
-      <div class="solutions-content">
-        <h1>Healthcare Solutions</h1>
-        <p>Tailored AI solutions for healthcare providers, clinics, and medical institutions to enhance patient care and operational efficiency.</p>
+{% block title %}Solutions - MediSync AI{% endblock %}
+
+{% block extra_css %}
+<style>
+  .solutions-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("{{ url_for('serve_static', path='assets/MEDISYNC 2.jpg') }}");
+    background-size: cover;
+    background-position: center;
+    padding: 100px 0;
+    text-align: center;
+    color: white;
+  }
+
+  .solutions-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .solutions-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+
+  .solutions-content p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .solutions-grid {
+    padding: 80px 0;
+    background: var(--background-light);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .solution-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+
+  .solution-card {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+  }
+
+  .solution-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .solution-card h2 {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .solution-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .solution-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .solution-card li {
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+  }
+
+  .solution-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+  }
+
+  .solution-card .cta-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: var(--gradient-1);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+  }
+
+  .solution-card .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .solutions-content h1 {
+      font-size: 2.5rem;
+    }
+
+    .solution-card {
+      padding: 30px;
+    }
+
+    .solution-card h2 {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="solutions-hero">
+  <div class="solutions-content">
+    <h1>Our Solutions</h1>
+    <p>Discover how MediSync AI's innovative solutions are transforming healthcare delivery through intelligent technology and data-driven insights.</p>
+  </div>
+</section>
+
+<section class="solutions-grid">
+  <div class="container">
+    <div class="solution-cards">
+      <div class="solution-card">
+        <h2>AI Diagnostics</h2>
+        <p>Advanced diagnostic tools powered by machine learning algorithms.</p>
+        <ul>
+          <li>Lung Cancer Detection</li>
+          <li>Breast Cancer Analysis</li>
+          <li>Real-time Health Monitoring</li>
+          <li>Predictive Analytics</li>
+        </ul>
+        <a href="{{ url_for('ai_diagnosis') }}" class="cta-button">Try Now</a>
       </div>
-    </section>
 
-    <section class="solutions-grid">
-      <div class="container">
-        <div class="solution-card">
-          <h2>For Hospitals</h2>
-          <div class="solution-features">
-            <div class="solution-feature">
-              <h3>Patient Flow Optimization</h3>
-              <p>Streamline patient admissions, transfers, and discharges with AI-powered scheduling.</p>
-            </div>
-            <div class="solution-feature">
-              <h3>Resource Management</h3>
-              <p>Optimize staff scheduling and resource allocation based on predictive analytics.</p>
-            </div>
-            <div class="solution-feature">
-              <h3>Integrated EHR System</h3>
-              <p>Seamless integration with existing hospital management systems.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="solution-card">
-          <h2>For Clinics</h2>
-          <div class="solution-features">
-            <div class="solution-feature">
-              <h3>Smart Scheduling</h3>
-              <p>Automated appointment management and patient reminders.</p>
-            </div>
-            <div class="solution-feature">
-              <h3>Digital Patient Records</h3>
-              <p>Secure, accessible electronic health records with instant updates.</p>
-            </div>
-            <div class="solution-feature">
-              <h3>Billing Management</h3>
-              <p>Streamlined insurance processing and payment handling.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="solution-card">
-          <h2>For Specialists</h2>
-          <div class="solution-features">
-            <div class="solution-feature">
-              <h3>Advanced Diagnostics</h3>
-              <p>AI-assisted diagnosis and treatment planning tools.</p>
-            </div>
-            <div class="solution-feature">
-              <h3>Patient Monitoring</h3>
-              <p>Remote health tracking and automated alert systems.</p>
-            </div>
-            <div class="solution-feature">
-              <h3>Research Integration</h3>
-              <p>Access to latest medical research and treatment protocols.</p>
-            </div>
-          </div>
-        </div>
+      <div class="solution-card">
+        <h2>Patient Management</h2>
+        <p>Streamlined patient care and monitoring solutions.</p>
+        <ul>
+          <li>Electronic Health Records</li>
+          <li>Patient History Analysis</li>
+          <li>Treatment Tracking</li>
+          <li>Appointment Scheduling</li>
+        </ul>
+        <a href="{{ url_for('profile') }}" class="cta-button">Learn More</a>
       </div>
-    </section>
 
-    <section class="implementation">
-      <div class="container">
-        <h2>Implementation Process</h2>
-        <div class="steps-grid">
-          <div class="step">
-            <div class="step-number">1</div>
-            <h3>Assessment</h3>
-            <p>Evaluate your current systems and identify integration requirements.</p>
-          </div>
-          <div class="step">
-            <div class="step-number">2</div>
-            <h3>Customization</h3>
-            <p>Tailor our solutions to match your specific needs and workflows.</p>
-          </div>
-          <div class="step">
-            <div class="step-number">3</div>
-            <h3>Integration</h3>
-            <p>Seamless implementation with existing healthcare systems.</p>
-          </div>
-          <div class="step">
-            <div class="step-number">4</div>
-            <h3>Training</h3>
-            <p>Comprehensive staff training and ongoing support.</p>
-          </div>
-        </div>
+      <div class="solution-card">
+        <h2>Healthcare Analytics</h2>
+        <p>Data-driven insights for better healthcare decisions.</p>
+        <ul>
+          <li>Population Health Analysis</li>
+          <li>Treatment Effectiveness</li>
+          <li>Resource Optimization</li>
+          <li>Cost Management</li>
+        </ul>
+        <a href="{{ url_for('research') }}" class="cta-button">Explore</a>
       </div>
-    </section>
-
-    <section class="solutions-cta">
-      <div class="container">
-        <h2>Find Your Perfect Solution</h2>
-        <p>Let us help you choose the right healthcare solution for your organization.</p>
-        <a href="#" class="btn">Contact Us</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div>
-      <a href="#">Privacy Policy</a>
     </div>
-    <div>
-      <p>&copy; 2025 MediSync AI. All rights reserved.</p>
-    </div>
-    <div>
-      <a href="#">Support</a>
-    </div>
-  </footer>
-</body>
-</html>
+  </div>
+</section>
+{% endblock %}

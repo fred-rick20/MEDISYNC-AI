@@ -1,219 +1,379 @@
-<!-- services.html -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Features - MediSync AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header>
-    <div class="logo">
-      <a href="index.html">
-        <img src="assets/MEDISYNC 2.jpg" alt="MediSync AI Logo">
-      </a>
+{% extends "base.html" %}
+
+{% block title %}Features - MediSync AI{% endblock %}
+
+{% block extra_css %}
+<style>
+  .features-hero {
+        position: relative;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/hero.png');
+    background-size: cover;
+    background-position: center;
+        min-height: 50vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    text-align: center;
+    color: white;
+        padding: 80px 20px;
+  }
+
+    .features-hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+        animation: fadeInUp 1s ease-out;
+  }
+
+    .features-hero h1 {
+        font-size: 3.5rem;
+    margin-bottom: 20px;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .features-hero p {
+        font-size: 1.3rem;
+        line-height: 1.6;
+        opacity: 0.9;
+        max-width: 700px;
+        margin: 0 auto;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .features-section {
+        padding: 100px 0;
+        background: #f8f9fa;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .section-header h2 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .section-header p {
+        font-size: 1.2rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .feature-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(0,0,0,0.05);
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+    width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #00b09b, #96c93d);
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #00b09b15, #96c93d15);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    margin-bottom: 20px;
+    }
+
+    .feature-icon i {
+        font-size: 24px;
+        background: linear-gradient(135deg, #00b09b, #96c93d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .feature-title {
+        font-size: 1.6rem;
+        font-weight: 600;
+    margin-bottom: 15px;
+        color: #2c3e50;
+    }
+
+    .feature-description {
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+    }
+
+    .feature-learn-more {
+        display: inline-block;
+        padding: 12px 25px;
+        background: linear-gradient(135deg, #00b09b, #96c93d);
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-align: center;
+        margin-top: auto;
+    }
+
+    .feature-learn-more:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .feature-stats {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin: 40px auto;
+        flex-wrap: wrap;
+        max-width: 1200px;
+        padding: 0 20px;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 30px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        min-width: 200px;
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .stat-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #00b09b, #96c93d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .try-tools-section {
+        text-align: center;
+        padding: 80px 0;
+        background: white;
+    }
+
+    .try-tools-button {
+    display: inline-block;
+        background: linear-gradient(135deg, #00b09b, #96c93d);
+        color: white;
+    padding: 15px 40px;
+        border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,176,155,0.2);
+  }
+
+    .try-tools-button:hover {
+    transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,176,155,0.3);
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+  }
+
+  @media (max-width: 768px) {
+        .features-hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .features-hero p {
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+        }
+
+        .stat-item {
+            width: 100%;
+        }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="features-hero">
+    <div class="features-hero-content">
+        <h1>Our Features</h1>
+        <p>Discover how our AI-powered tools can revolutionize your healthcare experience</p>
+  </div>
+</section>
+
+<section class="features-section">
+    <div class="section-header">
+        <h2>Advanced AI Solutions</h2>
+        <p>Explore our comprehensive suite of healthcare diagnostic tools powered by cutting-edge artificial intelligence</p>
     </div>
-    <nav>
-      <ul>
-        <li><a href="features.html" class="active">Features</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="solutions.html">Solutions</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="/profile">Profile</a></li>
-        <li><a href="/login" class="login-button">Sign In</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main>
-    <section class="features-hero">
-      <div class="features-content">
-        <h1>Innovative Features</h1>
-        <p>Discover how MediSync AI's cutting-edge features are transforming healthcare delivery through intelligent technology and data-driven solutions.</p>
-      </div>
-    </section>
-
-    <section class="feature-details">
-      <div class="container">
+    <div class="features-grid">
         <div class="feature-card">
-          <div class="feature-image">
-            <img src="assets/medical AI diagonstics.webp" alt="AI Diagnostics">
-          </div>
-          <div class="feature-text">
-            <h2>AI-Driven Diagnostics</h2>
-            <ul>
-              <li>Advanced symptom analysis algorithms</li>
-              <li>Medical history pattern recognition</li>
-              <li>Real-time diagnostic suggestions</li>
-              <li>High-accuracy prediction models</li>
-              <li><a href="/ai-diagnosis" class="cta-button">Try our AI Diagnosis Tools</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="feature-card reverse">
-          <div class="feature-image">
-            <img src="assets/telemedicine.jpg" alt="Patient Engagement">
-          </div>
-          <div class="feature-text">
-            <h2>Patient-Doctor Matching</h2>
-            <ul>
-              <li>Intelligent specialist matching</li>
-              <li>Appointment scheduling optimization</li>
-              <li>Real-time availability updates</li>
-              <li>Patient preference learning</li>
-            </ul>
-          </div>
+            <div class="feature-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h3 class="feature-title">AI-Powered Analysis</h3>
+            <p class="feature-description">State-of-the-art machine learning algorithms process your health data to provide accurate risk assessments and insights.</p>
+            <a href="#" class="feature-learn-more">Learn More</a>
         </div>
 
         <div class="feature-card">
-          <div class="feature-image">
-            <img src="assets/hospital managment system.jpg" alt="EHR Management">
-          </div>
-          <div class="feature-text">
-            <h2>Electronic Health Records</h2>
-            <ul>
-              <li>Comprehensive record organization</li>
-              <li>Secure data management</li>
-              <li>Automated updates and tracking</li>
-              <li>Integration with existing systems</li>
-            </ul>
-          </div>
-        </div>
+            <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="feature-title">Secure Data Handling</h3>
+            <p class="feature-description">Your health information is protected with enterprise-grade security and encryption protocols.</p>
+            <a href="#" class="feature-learn-more">Learn More</a>
       </div>
-    </section>
 
-    <section class="additional-features">
-      <div class="container">
-        <h2>More Features</h2>
-        <div class="features-grid">
-          <div class="feature-item">
-            <h3>Remote Monitoring</h3>
-            <p>Track patient health metrics in real-time with automated alerts and trend analysis.</p>
-          </div>
-          <div class="feature-item">
-            <h3>Healthcare Chatbot</h3>
-            <p>24/7 AI-powered assistance for medical queries and basic health guidance.</p>
-          </div>
-          <div class="feature-item">
-            <h3>Data Analytics</h3>
-            <p>Advanced analytics for healthcare trends and operational insights.</p>
-          </div>
-          <div class="feature-item">
-            <h3>Compliance Management</h3>
-            <p>Automated compliance with HIPAA, GDPR, and healthcare regulations.</p>
-          </div>
-        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-chart-bar"></i>
       </div>
-    </section>
+            <h3 class="feature-title">Detailed Reports</h3>
+            <p class="feature-description">Receive comprehensive analysis reports with actionable insights and recommendations.</p>
+            <a href="#" class="feature-learn-more">Learn More</a>
+    </div>
 
-    <section class="feature-cta">
-      <div class="container">
-        <div class="cta-content">
-          <h2>Ready to Experience the Future of Healthcare?</h2>
-          <p>Start using our AI-powered diagnostic tools today.</p>
-          <a href="/ai-diagnosis" class="cta-button">Try Our AI Tools</a>
-        </div>
+    <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-user-md"></i>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div>
-      <a href="#">Privacy Policy</a>
+            <h3 class="feature-title">Expert Support</h3>
+            <p class="feature-description">Access to professional medical guidance and consultation backed by AI insights.</p>
+            <a href="#" class="feature-learn-more">Learn More</a>
+      </div>
     </div>
-    <div>
-      <p>&copy; 2025 MediSync AI. All rights reserved.</p>
+
+    <div class="feature-stats">
+        <div class="stat-item">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">Accuracy Rate</div>
+      </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Available Support</div>
+      </div>
+        <div class="stat-item">
+            <div class="stat-number">10k+</div>
+            <div class="stat-label">Users Helped</div>
     </div>
-    <div>
-      <a href="#">Support</a>
-    </div>
-  </footer>
+  </div>
+</section>
 
-  <style>
-    .profile-menu {
-      position: relative;
-    }
+<section class="try-tools-section">
+    <a href="{{ url_for('ai_diagnosis') }}" class="try-tools-button">Try Our Tools Now</a>
+</section>
+{% endblock %}
 
-    .profile-button {
-      background: var(--gradient-1);
-      color: white !important;
-      padding: 8px 16px !important;
-      border-radius: 5px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add animation to feature cards on scroll
+    const cards = document.querySelectorAll('.feature-card');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
 
-    .profile-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    }
+    cards.forEach(card => {
+        observer.observe(card);
+    });
 
-    .profile-dropdown {
-      display: none;
-      position: absolute;
-      top: 100%;
-      right: 0;
-      background: white;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-      border-radius: 5px;
-      padding: 8px 0;
-      min-width: 150px;
-      z-index: 1000;
-    }
+    // Add animation to stats
+    const stats = document.querySelectorAll('.stat-number');
+    
+    const animateValue = (obj, start, end, duration) => {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerHTML = Math.floor(progress * (end - start) + start) + 
+                (obj.innerHTML.includes('%') ? '%' : '');
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    };
 
-    .profile-menu:hover .profile-dropdown {
-      display: block;
-    }
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                const finalValue = parseInt(target.innerHTML);
+                animateValue(target, 0, finalValue, 2000);
+                statsObserver.unobserve(target);
+            }
+        });
+    }, { threshold: 0.5 });
 
-    .profile-dropdown a {
-      display: block;
-      padding: 8px 16px;
-      color: #333;
-      text-decoration: none;
-      transition: background-color 0.3s ease;
-    }
-
-    .profile-dropdown a:hover {
-      background-color: #f5f5f5;
-    }
-
-    .login-button {
-      background: var(--gradient-1);
-      color: white !important;
-      padding: 8px 16px !important;
-      border-radius: 5px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .login-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .try-ai-button {
-      display: none;
-    }
-
-    .feature-text .cta-button {
-      display: inline-block;
-      background: var(--gradient-1);
-      color: white !important;
-      padding: 8px 16px !important;
-      border-radius: 5px;
-      text-decoration: none;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      margin-top: 10px;
-    }
-
-    .feature-text .cta-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    }
-  </style>
-</body>
-</html>
+    stats.forEach(stat => {
+        statsObserver.observe(stat);
+    });
+});
+</script>
+{% endblock %}
