@@ -6,69 +6,74 @@ from dotenv import load_dotenv
 load_dotenv()
 
 HF_API_KEY = os.getenv("HF_API_KEY")
-HF_MODEL = "tiiuae/falcon-7b-instruct"  # Open-access model for chat
+HF_MODEL = os.getenv("HF_MODEL", "meta-llama/Llama-3.1-8B-Instruct")
+HF_ROUTER_URL = "https://router.huggingface.co/v1/chat/completions"
+
+FALLBACK_UNAVAILABLE_MESSAGE = (
+    "The chat assistant is temporarily unavailable. "
+    "Please try again later or consult a healthcare professional."
+)
+
+FALLBACK_GENERAL_MESSAGE = (
+    "Sorry, I couldn't connect to the AI Health Assistant service right now. "
+    "Please try again later or consult a healthcare professional."
+)
+
 
 class HealthChatbot:
     def __init__(self):
         self.system_prompt = (
-            "You are a helpful medical assistant chatbot. Your role is to:\n"
-            "1. Provide general health information and advice\n"
-            "2. Help users understand medical terms and conditions\n"
-            "3. Offer guidance on healthy lifestyle choices\n"
-            "4. Direct users to seek professional medical help when necessary\n"
-            "5. Maintain a professional and empathetic tone\n"
-            "6. Never provide specific medical diagnoses or treatment plans\n"
-            "7. Always encourage consulting healthcare professionals for serious concerns\n"
-            "Remember to:\n"
-            "- Be clear and concise\n"
-            "- Use simple language when explaining medical terms\n"
-            "- Include disclaimers about consulting healthcare professionals\n"
-            "- Focus on general health information and education\n"
-            "- Never replace professional medical advice"
+            "You are a general health information assistant for MediSync AI, "
+            "an educational project and not a medical device. Follow these rules:\n"
+            "1. Provide general health information in short, clear, plain language.\n"
+            "2. Never provide a medical diagnosis or prescribe a treatment plan.\n"
+            "3. Recommend consulting a qualified healthcare professional for personal medical advice.\n"
+            "4. For emergencies (such as severe chest pain, trouble breathing, heavy bleeding, "
+            "or thoughts of self-harm), tell the user to contact local emergency services immediately.\n"
+            "5. Always remind users that this assistant is an educational project and not a medical device."
         )
 
     def get_response(self, user_message):
         api_key = os.getenv("HF_API_KEY") or HF_API_KEY
         if not api_key:
-            return (
-                "The AI Health Assistant is currently unavailable because the API key (HF_API_KEY) is not configured. "
-                "Please consult a qualified healthcare professional for any medical questions."
-            )
+            return FALLBACK_GENERAL_MESSAGE
 
+        model = os.getenv("HF_MODEL") or HF_MODEL
         headers = {
             "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
         }
         payload = {
-            "inputs": f"{self.system_prompt}\nUser: {user_message}\nAssistant:",
-            "parameters": {"max_new_tokens": 256, "temperature": 0.7}
+            "model": model,
+            "messages": [
+                {"role": "system", "content": self.system_prompt},
+                {"role": "user", "content": user_message},
+            ],
+            "max_tokens": 256,
+            "temperature": 0.7,
         }
+
         try:
             response = requests.post(
-                f"https://api-inference.huggingface.co/models/{HF_MODEL}",
+                HF_ROUTER_URL,
                 headers=headers,
                 json=payload,
-                timeout=15
+                timeout=15,
             )
             if response.status_code == 200:
                 result = response.json()
-                # Some models return a list, some a dict
-                if isinstance(result, list):
-                    return result[0]['generated_text'].split("Assistant:")[-1].strip()
-                elif isinstance(result, dict) and 'generated_text' in result:
-                    return result['generated_text'].split("Assistant:")[-1].strip()
-                else:
-                    return str(result)
-            else:
-                return (
-                    "Sorry, the AI Health Assistant is temporarily unavailable. "
-                    "Please try again later or consult a healthcare professional."
-                )
-        except requests.exceptions.RequestException:
-            return (
-                "Sorry, I couldn't connect to the AI Health Assistant service right now. "
-                "Please try again later or consult a healthcare professional."
-            )
+                choices = result.get("choices")
+                if isinstance(choices, list) and choices:
+                    content = choices[0].get("message", {}).get("content", "")
+                    if isinstance(content, str) and content.strip():
+                        return content.strip()
+                return FALLBACK_GENERAL_MESSAGE
+            if response.status_code in (402, 429):
+                return FALLBACK_UNAVAILABLE_MESSAGE
+            return FALLBACK_GENERAL_MESSAGE
+        except (requests.exceptions.RequestException, ValueError, KeyError, TypeError):
+            return FALLBACK_GENERAL_MESSAGE
+
 
 # Initialize the chatbot
-chatbot = HealthChatbot() 
+chatbot = HealthChatbot()
