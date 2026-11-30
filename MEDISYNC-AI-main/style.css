@@ -1735,6 +1735,198 @@ body:has(.ms-auth-page) .ms-flash-region {
     line-height: 1.5;
 }
 
+/* --------------------------------------------------------------------------
+   18. ASSESSMENT FORMS & SEGMENTED CONTROLS (.ms-assess-*, .ms-segmented)
+   -------------------------------------------------------------------------- */
+.ms-assess-page {
+    padding-bottom: clamp(48px, 7vw, 80px);
+}
+
+.ms-assess-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-6);
+}
+
+.ms-assess-result-wrap {
+    margin-bottom: var(--ms-space-8);
+    scroll-margin-top: 88px;
+}
+
+.ms-assess-result-wrap:focus {
+    outline: 2px solid var(--ms-focus);
+    outline-offset: 4px;
+    border-radius: var(--ms-radius-md);
+}
+
+.ms-risk-metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
+    padding-block: var(--ms-space-4);
+    border-top: 1px solid var(--ms-border);
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-risk-metric-label {
+    font-size: var(--ms-text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ms-text-muted);
+}
+
+.ms-risk-next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+}
+
+.ms-risk-next-title {
+    font-family: var(--ms-font-sans);
+    font-size: var(--ms-text-sm);
+    font-weight: 600;
+    color: var(--ms-text);
+}
+
+.ms-risk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ms-space-3);
+    padding-top: var(--ms-space-2);
+}
+
+.ms-assess-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-5);
+    padding: clamp(20px, 3.5vw, 32px);
+}
+
+.ms-assess-section-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
+    padding-bottom: var(--ms-space-4);
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-assess-section-desc {
+    font-size: var(--ms-text-sm);
+    color: var(--ms-text-muted);
+    line-height: 1.5;
+}
+
+.ms-field-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ms-space-5) var(--ms-space-6);
+}
+
+@media (min-width: 680px) {
+    .ms-field-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.ms-field-grid .ms-field {
+    margin-bottom: 0;
+}
+
+.ms-radio-group {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+}
+
+.ms-radio-group legend {
+    font-size: var(--ms-text-sm);
+    font-weight: 600;
+    color: var(--ms-text);
+    padding: 0;
+    margin-bottom: var(--ms-space-2);
+}
+
+.ms-segmented {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 3px;
+    background-color: var(--ms-surface-2);
+    border: 1px solid var(--ms-border-strong);
+    border-radius: var(--ms-radius-sm);
+}
+
+.ms-segmented-option {
+    position: relative;
+}
+
+.ms-segmented-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+}
+
+.ms-segmented-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 var(--ms-space-3);
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-size: var(--ms-text-sm);
+    font-weight: 500;
+    color: var(--ms-text-muted);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--ms-duration-fast) var(--ms-ease),
+                border-color var(--ms-duration-fast) var(--ms-ease),
+                color var(--ms-duration-fast) var(--ms-ease);
+}
+
+.ms-segmented-label:hover {
+    color: var(--ms-text);
+}
+
+.ms-segmented-input:checked + .ms-segmented-label {
+    background-color: var(--ms-primary-soft);
+    border-color: var(--ms-primary);
+    color: var(--ms-primary);
+    font-weight: 600;
+}
+
+.ms-segmented-input:focus-visible + .ms-segmented-label {
+    outline: 2px solid var(--ms-focus);
+    outline-offset: 2px;
+}
+
+.ms-assess-submit-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-4);
+    padding-top: var(--ms-space-2);
+}
+
+.ms-assess-submit-bar .ms-spinner {
+    border-color: currentColor;
+    border-top-color: transparent;
+    width: 16px;
+    height: 16px;
+}
+
+.ms-error-text[hidden] {
+    display: none;
+}
+
 
 /* ==========================================================================
    LEGACY STYLES — PRESERVED FOR UNMIGRATED PAGES
