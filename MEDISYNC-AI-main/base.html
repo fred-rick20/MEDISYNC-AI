@@ -2,151 +2,273 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}MEDISYNC AI{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="MediSync AI — Educational cancer risk assessment tools and health information assistant. Not a medical device.">
+    <meta name="color-scheme" content="light dark">
+    <title>{% block title %}MediSync AI{% endblock %}</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('ms-theme');
+                if (saved === 'dark' || saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                    return;
+                }
+            } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('serve_static', path='style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        /* User Menu Styles */
-        .user-menu {
-            position: relative;
-            display: inline-block;
-        }
-
-        .user-menu-button {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            background: var(--gradient-1);
-            color: white;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .user-menu-button i {
-            font-size: 1.2rem;
-        }
-
-        .user-menu-dropdown {
-            position: absolute;
-            top: 100%;
-            right: 0;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            padding: 8px 0;
-            min-width: 200px;
-            display: none;
-            z-index: 1000;
-        }
-
-        .user-menu:hover .user-menu-dropdown {
-            display: block;
-        }
-
-        .user-menu-dropdown a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 20px;
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: background-color 0.2s ease;
-        }
-
-        .user-menu-dropdown a:hover {
-            background-color: rgba(0, 0, 0, 0.05);
-        }
-
-        .user-menu-dropdown i {
-            font-size: 1.1rem;
-            width: 20px;
-            text-align: center;
-        }
-
-        .sign-in-button {
-            padding: 8px 20px;
-            background: var(--gradient-1);
-            color: white;
-            border-radius: 20px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .sign-in-button:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--hover-shadow);
-        }
-
-        .active-nav {
-            background: #e6f0ff;
-            color: #007bff !important;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-    </style>
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <!-- AI Chatbot Notification Banner -->
-    <div style="background: #007bff; color: #fff; text-align: center; padding: 10px 0; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.5px;">
-        <i class="fas fa-robot"></i> New: An <b>AI chatbot</b> is now available for medical questions and enquiries! <a href="{{ url_for('chat') }}" style="color: #ffe066; text-decoration: underline; margin-left: 8px;">Try it now</a>
-    </div>
-    <header>
-        <div class="logo">
-            <a href="{{ url_for('home') }}">
-                <img src="{{ url_for('serve_static', path='assets/MEDISYNC 2.jpg') }}" alt="MediSync AI Logo">
-            </a>
+    <a class="ms-skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="ms-header">
+        <div class="ms-header-inner">
+            <a href="{{ url_for('home') }}" class="ms-wordmark">MediSync</a>
+
+            <nav class="ms-nav" aria-label="Primary">
+                <ul class="ms-nav-list">
+                    <li>
+                        <a href="{{ url_for('ai_diagnosis') }}" class="ms-nav-link"
+                           {% if request.endpoint in ['ai_diagnosis', 'lung_cancer_prediction', 'breast_cancer_prediction', 'predict_lung', 'predict_breast'] %}aria-current="page"{% endif %}>
+                            AI Diagnosis
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('chat') }}" class="ms-nav-link"
+                           {% if request.endpoint == 'chat' %}aria-current="page"{% endif %}>
+                            Chat
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('features') }}" class="ms-nav-link"
+                           {% if request.endpoint == 'features' %}aria-current="page"{% endif %}>
+                            Features
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('about') }}" class="ms-nav-link"
+                           {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>
+                            About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('contact') }}" class="ms-nav-link"
+                           {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="ms-nav-actions">
+                <button type="button" id="ms-theme-toggle" class="ms-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+                    <svg class="ms-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg class="ms-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <div class="ms-auth-desktop">
+                    {% if is_authenticated %}
+                    <div class="ms-user-menu">
+                        <button type="button" id="ms-user-trigger" class="ms-user-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="ms-user-dropdown">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="ms-user-name">{{ user_name or 'Account' }}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <div id="ms-user-dropdown" class="ms-user-dropdown" role="menu" hidden>
+                            <a href="{{ url_for('profile') }}" class="ms-user-dropdown-link" role="menuitem"
+                               {% if request.endpoint == 'profile' %}aria-current="page"{% endif %}>
+                                Profile
+                            </a>
+                            <a href="{{ url_for('logout') }}" class="ms-user-dropdown-link ms-user-dropdown-link--danger" role="menuitem">
+                                Log out
+                            </a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="ms-btn ms-btn--quiet"
+                       {% if request.endpoint == 'login' %}aria-current="page"{% endif %}>
+                        Log in
+                    </a>
+                    <a href="{{ url_for('signup') }}" class="ms-btn ms-btn--primary"
+                       {% if request.endpoint == 'signup' %}aria-current="page"{% endif %}>
+                        Sign up
+                    </a>
+                    {% endif %}
+                </div>
+
+                <button type="button" id="ms-nav-toggle" class="ms-hamburger" aria-expanded="false" aria-controls="ms-mobile-drawer" aria-label="Open navigation menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
-        <nav>
-            <ul>
-                <li><a href="{{ url_for('features') }}" class="{% if request.endpoint == 'features' %}active-nav{% endif %}"><i class="fas fa-star"></i> Features</a></li>
-                <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active-nav{% endif %}"><i class="fas fa-users"></i> About Us</a></li>
-                <li><a href="{{ url_for('solutions') }}" class="{% if request.endpoint == 'solutions' %}active-nav{% endif %}"><i class="fas fa-lightbulb"></i> Solutions</a></li>
-                <li><a href="{{ url_for('research') }}" class="{% if request.endpoint == 'research' %}active-nav{% endif %}"><i class="fas fa-flask"></i> Research</a></li>
-                <li><a href="{{ url_for('contact') }}" class="{% if request.endpoint == 'contact' %}active-nav{% endif %}"><i class="fas fa-envelope"></i> Contact</a></li>
-                <li><a href="{{ url_for('chat') }}" class="{% if request.endpoint == 'chat' %}active-nav{% endif %}"><i class="fas fa-comments"></i> Chat</a></li>
-                <li><a href="{{ url_for('blog') }}"><i class="fas fa-newspaper"></i> Blog</a></li>
-                <li><a href="{{ url_for('gallery') }}"><i class="fas fa-images"></i> Gallery</a></li>
-                {% if is_authenticated %}
-                <li class="user-menu">
-                    <div class="user-menu-button">
-                        <i class="fas fa-user-circle"></i>
-                        <span>{{ user_name }}</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="user-menu-dropdown">
-                        <a href="{{ url_for('profile') }}"><i class="fas fa-user"></i>Profile</a>
-                        <a href="{{ url_for('settings') }}"><i class="fas fa-cog"></i>Settings</a>
-                        <a href="{{ url_for('ai_diagnosis') }}"><i class="fas fa-stethoscope"></i>AI Diagnosis</a>
-                        <a href="{{ url_for('logout') }}" style="color: #dc3545;"><i class="fas fa-sign-out-alt"></i>Logout</a>
-                    </div>
-                </li>
-                {% else %}
-                <li><a href="{{ url_for('login') }}" class="sign-in-button">Sign In</a></li>
-                {% endif %}
-            </ul>
-        </nav>
     </header>
 
-    <main>
+    <div id="ms-mobile-drawer" class="ms-mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+        <div class="ms-drawer-panel">
+            <div class="ms-drawer-header">
+                <a href="{{ url_for('home') }}" class="ms-wordmark">MediSync</a>
+                <button type="button" id="ms-drawer-close" class="ms-btn ms-btn--quiet ms-btn--icon" aria-label="Close navigation menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <nav aria-label="Mobile primary">
+                <ul class="ms-drawer-list">
+                    <li>
+                        <a href="{{ url_for('ai_diagnosis') }}" class="ms-drawer-link"
+                           {% if request.endpoint in ['ai_diagnosis', 'lung_cancer_prediction', 'breast_cancer_prediction', 'predict_lung', 'predict_breast'] %}aria-current="page"{% endif %}>
+                            AI Diagnosis
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('chat') }}" class="ms-drawer-link"
+                           {% if request.endpoint == 'chat' %}aria-current="page"{% endif %}>
+                            Chat
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('features') }}" class="ms-drawer-link"
+                           {% if request.endpoint == 'features' %}aria-current="page"{% endif %}>
+                            Features
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('about') }}" class="ms-drawer-link"
+                           {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>
+                            About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('contact') }}" class="ms-drawer-link"
+                           {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="ms-drawer-divider" role="separator"></div>
+            <div class="ms-drawer-account">
+                {% if is_authenticated %}
+                <p class="ms-drawer-user-label">Signed in as <strong>{{ user_name or 'Account' }}</strong></p>
+                <a href="{{ url_for('profile') }}" class="ms-drawer-link"
+                   {% if request.endpoint == 'profile' %}aria-current="page"{% endif %}>
+                    Profile
+                </a>
+                <a href="{{ url_for('logout') }}" class="ms-drawer-link ms-user-dropdown-link--danger">
+                    Log out
+                </a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="ms-btn ms-btn--secondary ms-btn--block"
+                   {% if request.endpoint == 'login' %}aria-current="page"{% endif %}>
+                    Log in
+                </a>
+                <a href="{{ url_for('signup') }}" class="ms-btn ms-btn--primary ms-btn--block"
+                   {% if request.endpoint == 'signup' %}aria-current="page"{% endif %}>
+                    Sign up
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content" class="ms-main" tabindex="-1">
+        {% with flashed = get_flashed_messages(with_categories=true) %}
+        {% if error or success or flashed %}
+        <div class="ms-container ms-flash-region">
+            {% if error %}
+            <div class="ms-alert ms-alert--error" role="alert">
+                <svg class="ms-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div><strong class="ms-alert-title">Error:</strong> {{ error }}</div>
+            </div>
+            {% endif %}
+            {% if success %}
+            <div class="ms-alert ms-alert--success" role="status">
+                <svg class="ms-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <div><strong class="ms-alert-title">Success:</strong> {{ success }}</div>
+            </div>
+            {% endif %}
+            {% for category, message in flashed %}
+            <div class="ms-alert ms-alert--{{ 'error' if category == 'error' else ('success' if category == 'success' else ('warning' if category == 'warning' else 'info')) }}"
+                 role="{{ 'alert' if category == 'error' else 'status' }}">
+                <svg class="ms-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <div>{{ message }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
         {% block content %}{% endblock %}
     </main>
 
-    <footer>
-        <div>
-            <a href="#">Privacy Policy</a>
-        </div>
-        <div>
-            <p>&copy; 2025 MediSync AI. All rights reserved.</p>
-        </div>
-        <div>
-            <a href="#">Support</a>
+    <footer class="ms-footer">
+        <div class="ms-container ms-footer-inner">
+            <div class="ms-footer-top">
+                <div class="ms-footer-brand">
+                    <a href="{{ url_for('home') }}" class="ms-wordmark">MediSync</a>
+                    <div class="ms-disclaimer" role="note">
+                        <svg class="ms-disclaimer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <span>Educational project, not a medical device. Results are not a diagnosis. See a qualified healthcare professional.</span>
+                    </div>
+                </div>
+
+                <nav aria-label="Footer">
+                    <ul class="ms-footer-nav">
+                        <li><a href="{{ url_for('ai_diagnosis') }}" class="ms-footer-link">AI Diagnosis</a></li>
+                        <li><a href="{{ url_for('chat') }}" class="ms-footer-link">Chat</a></li>
+                        <li><a href="{{ url_for('features') }}" class="ms-footer-link">Features</a></li>
+                        <li><a href="{{ url_for('solutions') }}" class="ms-footer-link">Solutions</a></li>
+                        <li><a href="{{ url_for('research') }}" class="ms-footer-link">Research</a></li>
+                        <li><a href="{{ url_for('blog') }}" class="ms-footer-link">Blog</a></li>
+                        <li><a href="{{ url_for('gallery') }}" class="ms-footer-link">Gallery</a></li>
+                        <li><a href="{{ url_for('about') }}" class="ms-footer-link">About</a></li>
+                        <li><a href="{{ url_for('contact') }}" class="ms-footer-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="ms-footer-bottom">
+                <p>&copy; 2026 MediSync</p>
+            </div>
         </div>
     </footer>
 
@@ -182,6 +304,7 @@
     };
     </script>
 
+    <script src="{{ url_for('serve_static', path='theme.js') }}" defer></script>
     {% block extra_js %}{% endblock %}
 </body>
-</html> 
+</html>
