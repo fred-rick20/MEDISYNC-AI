@@ -262,6 +262,7 @@
                         <li><a href="{{ url_for('gallery') }}" class="ms-footer-link">Gallery</a></li>
                         <li><a href="{{ url_for('about') }}" class="ms-footer-link">About</a></li>
                         <li><a href="{{ url_for('contact') }}" class="ms-footer-link">Contact</a></li>
+                        <li><button type="button" id="feedbackBtn" class="ms-footer-link ms-footer-btn" aria-haspopup="dialog" aria-controls="feedbackModal">Feedback</button></li>
                     </ul>
                 </nav>
             </div>
@@ -272,37 +273,39 @@
         </div>
     </footer>
 
-    <!-- Floating Chatbot Bubble -->
-    <a href="{{ url_for('chat') }}" title="Chat with AI Assistant" style="position: fixed; bottom: 32px; right: 32px; z-index: 9999; background: #007bff; color: #fff; border-radius: 50%; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.18); font-size: 2rem; transition: background 0.2s; text-decoration: none;">
-        <i class="fas fa-comments"></i>
-    </a>
-
-    <!-- Floating Feedback Button -->
-    <button id="feedbackBtn" title="Send Feedback or Suggest a Feature" style="position: fixed; bottom: 110px; right: 32px; z-index: 9999; background: #28a745; color: #fff; border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.18); font-size: 1.5rem; border: none; cursor: pointer;">
-        <i class="fas fa-comment-dots"></i>
-    </button>
     <!-- Feedback Modal -->
-    <div id="feedbackModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.3); z-index:10000; align-items:center; justify-content:center;">
-        <div style="background:#fff; border-radius:12px; max-width:400px; width:90vw; margin:auto; padding:2rem; box-shadow:0 8px 32px rgba(0,0,0,0.18); position:relative;">
-            <button onclick="document.getElementById('feedbackModal').style.display='none'" style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:1.3rem; color:#888; cursor:pointer;">&times;</button>
-            <h3 style="margin-bottom:1rem;">Send Feedback / Suggest a Feature</h3>
-            <form id="feedbackForm">
-                <textarea name="feedback" rows="5" style="width:100%; border-radius:8px; border:1px solid #e0e0e0; padding:0.7rem; margin-bottom:1rem;" placeholder="Your feedback or feature suggestion..."></textarea>
-                <button type="submit" style="background:#28a745; color:#fff; border:none; border-radius:8px; padding:0.7rem 1.2rem; font-weight:600; cursor:pointer;">Submit</button>
+    <div id="feedbackModal" class="ms-modal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle" hidden>
+        <div class="ms-modal-panel ms-card">
+            <div class="ms-modal-header">
+                <h2 id="feedbackModalTitle" class="ms-h3">Send feedback</h2>
+                <button type="button" id="feedbackModalClose" class="ms-btn ms-btn--quiet ms-btn--icon" aria-label="Close feedback dialog">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="feedbackSuccess" class="ms-alert ms-alert--success" role="status" hidden>
+                <svg class="ms-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <div>Thank you for your feedback!</div>
+            </div>
+
+            <form id="feedbackForm" class="ms-modal-form">
+                <div class="ms-field">
+                    <label for="feedbackInput" class="ms-label">Feedback or feature suggestion</label>
+                    <textarea id="feedbackInput" name="feedback" rows="5" class="ms-textarea" placeholder="Share your feedback or suggest a feature..." required></textarea>
+                </div>
+                <div class="ms-modal-actions">
+                    <button type="button" id="feedbackCancel" class="ms-btn ms-btn--secondary">Cancel</button>
+                    <button type="submit" class="ms-btn ms-btn--primary">Submit</button>
+                </div>
             </form>
         </div>
     </div>
-    <script>
-    document.getElementById('feedbackBtn').onclick = function() {
-        document.getElementById('feedbackModal').style.display = 'flex';
-    };
-    document.getElementById('feedbackForm').onsubmit = function(e) {
-        e.preventDefault();
-        alert('Thank you for your feedback!');
-        document.getElementById('feedbackModal').style.display = 'none';
-        this.reset();
-    };
-    </script>
 
     <script src="{{ url_for('serve_static', path='theme.js') }}" defer></script>
     {% block extra_js %}{% endblock %}

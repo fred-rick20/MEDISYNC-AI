@@ -202,9 +202,104 @@
         });
     }
 
+    function initFeedbackModal() {
+        var trigger = document.getElementById('feedbackBtn');
+        var modal = document.getElementById('feedbackModal');
+        var closeBtn = document.getElementById('feedbackModalClose');
+        var cancelBtn = document.getElementById('feedbackCancel');
+        var form = document.getElementById('feedbackForm');
+        var input = document.getElementById('feedbackInput');
+        var successAlert = document.getElementById('feedbackSuccess');
+        if (!trigger || !modal) return;
+
+        var FOCUSABLE_SELECTOR =
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+        function getFocusable() {
+            return Array.prototype.slice.call(modal.querySelectorAll(FOCUSABLE_SELECTOR)).filter(function (el) {
+                return el.offsetParent !== null;
+            });
+        }
+
+        function openModal() {
+            modal.hidden = false;
+            document.body.classList.add('ms-modal-open');
+            if (successAlert) successAlert.hidden = true;
+            if (input) {
+                input.focus();
+            } else {
+                var focusables = getFocusable();
+                if (focusables.length > 0) focusables[0].focus();
+            }
+        }
+
+        function closeModal() {
+            if (modal.hidden) return;
+            modal.hidden = true;
+            document.body.classList.remove('ms-modal-open');
+            trigger.focus();
+        }
+
+        trigger.addEventListener('click', openModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (modal.hidden) return;
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeModal();
+                return;
+            }
+
+            if (e.key === 'Tab') {
+                var focusables = getFocusable();
+                if (focusables.length === 0) return;
+                var first = focusables[0];
+                var last = focusables[focusables.length - 1];
+                if (e.shiftKey) {
+                    if (document.activeElement === first || !modal.contains(document.activeElement)) {
+                        e.preventDefault();
+                        last.focus();
+                    }
+                } else {
+                    if (document.activeElement === last || !modal.contains(document.activeElement)) {
+                        e.preventDefault();
+                        first.focus();
+                    }
+                }
+            }
+        });
+
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (input && !input.value.trim()) {
+                    input.focus();
+                    return;
+                }
+                form.reset();
+                if (successAlert) {
+                    successAlert.hidden = false;
+                }
+                if (closeBtn) {
+                    closeBtn.focus();
+                }
+            });
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         initThemeToggle();
         initUserMenu();
         initMobileDrawer();
+        initFeedbackModal();
     });
 })();
