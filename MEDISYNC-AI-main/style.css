@@ -1927,6 +1927,44 @@ body:has(.ms-auth-page) .ms-flash-region {
     display: none;
 }
 
+/* --------------------------------------------------------------------------
+   19. FORM ERROR SUMMARY & SECTION COUNT (.ms-error-summary*)
+   -------------------------------------------------------------------------- */
+.ms-section-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-2);
+}
+
+.ms-error-summary {
+    flex-direction: column;
+    gap: var(--ms-space-2);
+}
+
+.ms-error-summary-head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ms-space-3);
+}
+
+.ms-error-summary-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ms-risk-high);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    border-radius: var(--ms-radius-sm);
+}
+
+.ms-error-summary-link:focus-visible {
+    outline: 2px solid var(--ms-focus);
+    outline-offset: 2px;
+}
+
 
 /* ==========================================================================
    LEGACY STYLES — PRESERVED FOR UNMIGRATED PAGES
