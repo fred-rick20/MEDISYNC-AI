@@ -1,351 +1,355 @@
 {% extends 'base.html' %}
-{% block title %}Health Assistant Chat - MediSync{% endblock %}
-{% block extra_css %}
-<style>
-    .chat-container {
-        max-width: 1000px;
-        margin: 3.5rem auto 2.5rem auto;
-        padding: 2.2rem 2.5rem 2rem 2.5rem;
-        background: white;
-        border-radius: 14px;
-        box-shadow: 0 2px 18px rgba(0,0,0,0.08);
-    }
-    .chat-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1.2rem;
-    }
-    .chat-header h1 {
-        font-size: 2.1rem;
-        margin: 0;
-        font-weight: 600;
-        letter-spacing: 0.5px;
-    }
-    .chat-actions {
-        display: flex;
-        gap: 1rem;
-    }
-    .chat-action-btn {
-        padding: 0.6rem 1.2rem;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        font-size: 0.95rem;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        transition: all 0.3s ease;
-    }
-    .new-chat-btn {
-        background: #28a745;
-        color: white;
-    }
-    .new-chat-btn:hover {
-        background: #218838;
-    }
-    .clear-chat-btn {
-        background: #dc3545;
-        color: white;
-    }
-    .clear-chat-btn:hover {
-        background: #c82333;
-    }
-    .chat-messages {
-        height: 480px;
-        overflow-y: auto;
-        padding: 1.2rem 1.1rem 1.2rem 1.1rem;
-        border: 1px solid #e0e0e0;
-        border-radius: 10px;
-        margin-bottom: 1.2rem;
-        background: #f9f9f9;
-    }
-    .message-row {
-        display: flex;
-        align-items: flex-end;
-        margin-bottom: 1.1rem;
-    }
-    .avatar {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        margin-right: 10px;
-        margin-left: 10px;
-        object-fit: cover;
-        background: #eee;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-    }
-    .message {
-        padding: 0.6rem 1rem;
-        border-radius: 14px;
-        max-width: 65%;
-        font-size: 0.98rem;
-        word-break: break-word;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.03);
-    }
-    .user-row {
-        flex-direction: row-reverse;
-    }
-    .user-message {
-        background: #007bff;
-        color: white;
-        margin-left: auto;
-    }
-    .bot-message {
-        background: #e6e6e6;
-        color: #222;
-        margin-right: auto;
-    }
-    .timestamp {
-        font-size: 0.78rem;
-        color: #888;
-        margin: 0 10px;
-    }
-    .chat-input {
-        display: flex;
-        gap: 1rem;
-    }
-    .chat-input input {
-        flex: 1;
-        padding: 0.7rem;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        font-size: 0.98rem;
-    }
-    .chat-input button {
-        padding: 0.7rem 1.3rem;
-        background: #007bff;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: background 0.3s;
-        font-size: 1rem;
-    }
-    .chat-input button:hover {
-        background: #0056b3;
-    }
-    .typing-indicator {
-        display: none;
-        color: #666;
-        font-style: italic;
-        margin-bottom: 1rem;
-    }
-    @media (max-width: 900px) {
-        .chat-container {
-            max-width: 98vw;
-            padding: 1.2rem 0.5rem;
-        }
-        .chat-messages {
-            height: 340px;
-            padding: 0.7rem;
-        }
-        .chat-container h1 {
-            font-size: 1.5rem;
-        }
-    }
-    @media (max-width: 600px) {
-        .chat-container {
-            max-width: 100vw;
-            padding: 0.5rem 0.1rem;
-            border-radius: 0;
-            box-shadow: none;
-        }
-        .chat-messages {
-            height: 220px;
-            padding: 0.3rem;
-            border-radius: 6px;
-        }
-        .avatar {
-            width: 24px;
-            height: 24px;
-            font-size: 0.9rem;
-            margin-right: 5px;
-            margin-left: 5px;
-        }
-        .message {
-            font-size: 0.92rem;
-            padding: 0.4rem 0.7rem;
-            border-radius: 10px;
-            max-width: 85vw;
-        }
-        .chat-input input, .chat-input button {
-            font-size: 0.92rem;
-            padding: 0.5rem;
-        }
-        .chat-input button {
-            padding: 0.5rem 0.8rem;
-        }
-        .chat-container h1 {
-            font-size: 1.1rem;
-            margin-bottom: 0.7rem;
-        }
-    }
-</style>
-{% endblock %}
+
+{% block title %}Health Assistant — MediSync{% endblock %}
+
+{% block extra_css %}{% endblock %}
+
 {% block content %}
-<div class="chat-container">
-    <div class="chat-header">
-        <h1>Health Assistant Chat</h1>
-        <div class="chat-actions">
-            <button class="chat-action-btn new-chat-btn" onclick="startNewChat()">
-                <i class="fas fa-plus"></i> New Chat
-            </button>
-            <button class="chat-action-btn clear-chat-btn" onclick="clearChat()">
-                <i class="fas fa-trash"></i> Clear Chat
+<div class="ms-container ms-chat-page">
+    <section class="ms-chat-shell" aria-label="Health assistant conversation">
+        <div class="ms-chat-header">
+            <div class="ms-chat-header-copy">
+                <h1 class="ms-chat-title">Health assistant</h1>
+                <p class="ms-chat-subtitle">
+                    AI assistant for general health information — not a doctor or medical device.
+                </p>
+            </div>
+            <button type="button" id="clearChatBtn" class="ms-btn ms-btn--quiet ms-btn--sm">
+                Clear chat
             </button>
         </div>
-    </div>
-    <div class="chat-messages" id="chatMessages">
-        {% if history and history|length > 0 %}
-            {% for sender, message, timestamp in history %}
-                <div class="message-row {% if sender == 'user' %}user-row{% endif %}">
-                    {% if sender == 'user' %}
-                        <div class="avatar" title="You" style="background:#007bff;color:#fff;font-weight:bold;">U</div>
-                    {% else %}
-                        <div class="avatar" title="Assistant" style="background:#e6e6e6;">
-                            <img src="https://img.icons8.com/ios-filled/50/4e4e4e/robot-2.png" alt="AI" style="width:18px;height:18px;">
-                        </div>
-                    {% endif %}
-                    <div class="message {% if sender == 'user' %}user-message{% else %}bot-message{% endif %}">
-                        {{ message }}
-                        <div class="timestamp">{{ timestamp }}</div>
-                    </div>
-                </div>
-            {% endfor %}
-        {% else %}
-            <div class="message-row">
-                <div class="avatar" title="Assistant" style="background:#e6e6e6;">
-                    <img src="https://img.icons8.com/ios-filled/50/4e4e4e/robot-2.png" alt="AI" style="width:18px;height:18px;">
-                </div>
-                <div class="message bot-message">
-                    Hello! I'm your health assistant. How can I help you today? Remember, I can provide general health information and guidance, but please consult healthcare professionals for specific medical advice.
+
+        <div id="chatNoticeBar" class="ms-chat-notice-bar" hidden>
+            <div class="ms-alert ms-alert--info" role="status">
+                <svg class="ms-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <div id="chatNoticeText"></div>
+            </div>
+        </div>
+
+        <div class="ms-chat-log" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation messages">
+            <div id="chatEmptyState" class="ms-chat-empty" {% if history and history|length > 0 %}hidden{% endif %}>
+                <h2 class="ms-chat-empty-title">Ask a general health question</h2>
+                <p class="ms-chat-empty-text">
+                    Use this educational assistant to learn about health terms, screening concepts, or questions to bring to a healthcare professional.
+                </p>
+                <div class="ms-chat-chips" role="group" aria-label="Starter questions">
+                    <button type="button" class="ms-chat-chip" data-ms-starter="What does a preliminary risk screening estimate mean?">
+                        What does a risk screening estimate mean?
+                    </button>
+                    <button type="button" class="ms-chat-chip" data-ms-starter="What is the difference between benign and malignant findings?">
+                        Difference between benign and malignant
+                    </button>
+                    <button type="button" class="ms-chat-chip" data-ms-starter="What questions should I ask my doctor about lung health?">
+                        Questions to ask about lung health
+                    </button>
+                    <button type="button" class="ms-chat-chip" data-ms-starter="How can I prepare for a routine check-up?">
+                        How to prepare for a routine check-up
+                    </button>
                 </div>
             </div>
-        {% endif %}
-    </div>
-    <div class="typing-indicator" id="typingIndicator">Assistant is typing...</div>
-    <div class="chat-input">
-        <input type="text" id="userInput" placeholder="Type your health-related question here..." autocomplete="off">
-        <button onclick="sendMessage()">Send</button>
-    </div>
+
+            {% if history and history|length > 0 %}
+                {% for sender, message, timestamp in history %}
+                <article class="ms-msg-row {% if sender == 'user' %}ms-msg-row--user{% else %}ms-msg-row--assistant{% endif %}">
+                    <div class="ms-msg-meta">
+                        <span>{% if sender == 'user' %}You{% else %}Health assistant{% endif %}</span>
+                        {% if timestamp %}
+                        <span aria-hidden="true">&middot;</span>
+                        <time>{{ timestamp }}</time>
+                        {% endif %}
+                    </div>
+                    <div class="ms-msg-bubble" data-ms-raw-message>{{ message }}</div>
+                </article>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="ms-chat-typing" id="typingIndicator" role="status" aria-live="polite" hidden>
+            <span class="ms-spinner" aria-hidden="true"></span>
+            <span>Assistant is replying&hellip;</span>
+        </div>
+
+        <form id="chatForm" class="ms-chat-composer">
+            <label for="userInput" class="ms-sr-only">Message the health assistant</label>
+            <textarea id="userInput"
+                      class="ms-chat-input"
+                      rows="1"
+                      placeholder="Ask a health question..."
+                      autocomplete="off"></textarea>
+            <button type="submit" id="sendBtn" class="ms-btn ms-btn--primary">Send</button>
+        </form>
+        <div class="ms-chat-composer-hint">Press Enter to send, Shift+Enter for a new line.</div>
+    </section>
 </div>
 {% endblock %}
+
 {% block extra_js %}
 <script>
-    const chatMessages = document.getElementById('chatMessages');
-    const userInput = document.getElementById('userInput');
-    const typingIndicator = document.getElementById('typingIndicator');
-    window.onload = function() {
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    };
-    function addMessage(message, isUser = false) {
-        const row = document.createElement('div');
-        row.className = 'message-row' + (isUser ? ' user-row' : '');
-        const avatar = document.createElement('div');
-        avatar.className = 'avatar';
-        if (isUser) {
-            avatar.title = 'You';
-            avatar.style.background = '#007bff';
-            avatar.style.color = '#fff';
-            avatar.style.fontWeight = 'bold';
-            avatar.textContent = 'U';
-        } else {
-            avatar.title = 'Assistant';
-            avatar.style.background = '#e6e6e6';
-            const img = document.createElement('img');
-            img.src = 'https://img.icons8.com/ios-filled/50/4e4e4e/robot-2.png';
-            img.alt = 'AI';
-            img.style.width = '18px';
-            img.style.height = '18px';
-            avatar.appendChild(img);
+(function () {
+    'use strict';
+
+    var chatMessages = document.getElementById('chatMessages');
+    var emptyState = document.getElementById('chatEmptyState');
+    var chatForm = document.getElementById('chatForm');
+    var userInput = document.getElementById('userInput');
+    var sendBtn = document.getElementById('sendBtn');
+    var typingIndicator = document.getElementById('typingIndicator');
+    var clearChatBtn = document.getElementById('clearChatBtn');
+    var noticeBar = document.getElementById('chatNoticeBar');
+    var noticeText = document.getElementById('chatNoticeText');
+
+    var FALLBACK_UNAVAILABLE = 'The chat assistant is temporarily unavailable.';
+    var FALLBACK_CONNECT = "Sorry, I couldn't connect to the AI Health Assistant service right now.";
+    var isSending = false;
+
+    /* Safe text formatter: handles paragraphs and simple bullet/numbered lists using textContent only (never innerHTML) */
+    function renderSafeMessage(container, text) {
+        while (container.firstChild) {
+            container.removeChild(container.firstChild);
         }
-        const msgDiv = document.createElement('div');
-        msgDiv.className = 'message ' + (isUser ? 'user-message' : 'bot-message');
-        msgDiv.textContent = message;
-        row.appendChild(avatar);
-        row.appendChild(msgDiv);
-        chatMessages.appendChild(row);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-        if (!isUser) {
-            const ratingDiv = document.createElement('div');
-            ratingDiv.style.marginTop = '6px';
-            ratingDiv.innerHTML = `<span style='font-size:1.2rem;cursor:pointer;color:#28a745;margin-right:10px;' onclick='alert("Thank you for your feedback!")' title='Helpful'><i class='fas fa-thumbs-up'></i></span><span style='font-size:1.2rem;cursor:pointer;color:#dc3545;' onclick='alert("Thank you for your feedback!")' title='Not Helpful'><i class='fas fa-thumbs-down'></i></span>`;
-            msgDiv.appendChild(ratingDiv);
-        }
-    }
-    async function sendMessage() {
-        const message = userInput.value.trim();
-        if (!message) return;
-        addMessage(message, true);
-        userInput.value = '';
-        typingIndicator.style.display = 'block';
-        try {
-            const response = await fetch('/api/chat', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ message }),
+        var lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+        var listEl = null;
+        var listType = null;
+        var paraLines = [];
+
+        function flushParagraph() {
+            if (paraLines.length === 0) return;
+            var p = document.createElement('p');
+            paraLines.forEach(function (line, idx) {
+                if (idx > 0) p.appendChild(document.createElement('br'));
+                p.appendChild(document.createTextNode(line));
             });
-            const data = await response.json();
-            typingIndicator.style.display = 'none';
-            if (response.ok) {
-                addMessage(data.response);
-            } else {
-                addMessage('Sorry, I encountered an error. Please try again.');
+            container.appendChild(p);
+            paraLines = [];
+        }
+
+        function flushList() {
+            if (listEl) {
+                container.appendChild(listEl);
+                listEl = null;
+                listType = null;
             }
-        } catch (error) {
-            typingIndicator.style.display = 'none';
-            addMessage('Sorry, I encountered an error. Please try again.');
+        }
+
+        lines.forEach(function (rawLine) {
+            var trimmed = rawLine.trim();
+            if (!trimmed) {
+                flushParagraph();
+                flushList();
+                return;
+            }
+            var bulletMatch = trimmed.match(/^[-*]\s+(.+)$/);
+            var numMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+            if (bulletMatch) {
+                flushParagraph();
+                if (listType !== 'ul') {
+                    flushList();
+                    listEl = document.createElement('ul');
+                    listType = 'ul';
+                }
+                var li = document.createElement('li');
+                li.textContent = bulletMatch[1];
+                listEl.appendChild(li);
+            } else if (numMatch) {
+                flushParagraph();
+                if (listType !== 'ol') {
+                    flushList();
+                    listEl = document.createElement('ol');
+                    listType = 'ol';
+                }
+                var oli = document.createElement('li');
+                oli.textContent = numMatch[1];
+                listEl.appendChild(oli);
+            } else {
+                flushList();
+                paraLines.push(trimmed);
+            }
+        });
+        flushParagraph();
+        flushList();
+    }
+
+    function formatTimeNow() {
+        var now = new Date();
+        return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function showNotice(message) {
+        noticeText.textContent = message;
+        noticeBar.hidden = false;
+    }
+
+    function hideNotice() {
+        noticeText.textContent = '';
+        noticeBar.hidden = true;
+    }
+
+    function scrollToBottom() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function autoGrow() {
+        userInput.style.height = 'auto';
+        userInput.style.height = Math.min(userInput.scrollHeight, 160) + 'px';
+    }
+
+    function isFallbackText(text) {
+        if (!text) return true;
+        return text.indexOf(FALLBACK_UNAVAILABLE) !== -1 || text.indexOf(FALLBACK_CONNECT) !== -1;
+    }
+
+    function appendFallbackAlert(message) {
+        if (emptyState) emptyState.hidden = true;
+        var alertBox = document.createElement('div');
+        alertBox.className = 'ms-alert ms-alert--info';
+        alertBox.setAttribute('role', 'status');
+
+        var textWrap = document.createElement('div');
+        textWrap.textContent = message;
+        alertBox.appendChild(textWrap);
+
+        chatMessages.appendChild(alertBox);
+        scrollToBottom();
+    }
+
+    function appendMessage(text, isUser) {
+        if (emptyState) emptyState.hidden = true;
+
+        var row = document.createElement('article');
+        row.className = 'ms-msg-row ' + (isUser ? 'ms-msg-row--user' : 'ms-msg-row--assistant');
+
+        var meta = document.createElement('div');
+        meta.className = 'ms-msg-meta';
+
+        var who = document.createElement('span');
+        who.textContent = isUser ? 'You' : 'Health assistant';
+        meta.appendChild(who);
+
+        var dot = document.createElement('span');
+        dot.setAttribute('aria-hidden', 'true');
+        dot.textContent = '\u00B7';
+        meta.appendChild(dot);
+
+        var timeEl = document.createElement('time');
+        timeEl.textContent = formatTimeNow();
+        meta.appendChild(timeEl);
+
+        var bubble = document.createElement('div');
+        bubble.className = 'ms-msg-bubble';
+        renderSafeMessage(bubble, text);
+
+        row.appendChild(meta);
+        row.appendChild(bubble);
+        chatMessages.appendChild(row);
+        scrollToBottom();
+    }
+
+    function setSendingState(sending) {
+        isSending = sending;
+        sendBtn.disabled = sending;
+        userInput.disabled = sending;
+        typingIndicator.hidden = !sending;
+        sendBtn.textContent = sending ? 'Sending\u2026' : 'Send';
+    }
+
+    async function sendMessage() {
+        if (isSending) return;
+        var message = userInput.value.trim();
+        if (!message) return;
+
+        hideNotice();
+        appendMessage(message, true);
+        userInput.value = '';
+        autoGrow();
+        setSendingState(true);
+
+        try {
+            var response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message })
+            });
+            var data = await response.json();
+            setSendingState(false);
+
+            if (response.ok && data && typeof data.response === 'string') {
+                if (isFallbackText(data.response)) {
+                    appendFallbackAlert(data.response);
+                } else {
+                    appendMessage(data.response, false);
+                }
+            } else {
+                appendFallbackAlert(FALLBACK_CONNECT + ' Please try again later or consult a healthcare professional.');
+            }
+        } catch (err) {
+            setSendingState(false);
+            appendFallbackAlert(FALLBACK_CONNECT + ' Please try again later or consult a healthcare professional.');
+        } finally {
+            userInput.focus();
         }
     }
-    userInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
+
+    async function clearChat() {
+        hideNotice();
+        clearChatBtn.disabled = true;
+        try {
+            var response = await fetch('/api/chat/clear', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            if (response.ok) {
+                Array.prototype.slice.call(chatMessages.children).forEach(function (child) {
+                    if (child !== emptyState) {
+                        chatMessages.removeChild(child);
+                    }
+                });
+                if (emptyState) emptyState.hidden = false;
+                showNotice('Conversation cleared.');
+            } else {
+                showNotice('Could not clear chat history right now (server endpoint unavailable).');
+            }
+        } catch (err) {
+            showNotice('Could not clear chat history right now. Please try again later.');
+        } finally {
+            clearChatBtn.disabled = false;
+            userInput.focus();
+        }
+    }
+
+    /* Format any server-rendered history bubbles safely */
+    document.querySelectorAll('[data-ms-raw-message]').forEach(function (el) {
+        renderSafeMessage(el, el.textContent);
+    });
+
+    document.querySelectorAll('[data-ms-starter]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            userInput.value = chip.getAttribute('data-ms-starter') || '';
+            autoGrow();
+            userInput.focus();
+        });
+    });
+
+    chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        sendMessage();
+    });
+
+    userInput.addEventListener('input', autoGrow);
+
+    userInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
             sendMessage();
         }
     });
 
-    async function clearChat() {
-        if (confirm('Are you sure you want to clear the chat history?')) {
-            try {
-                const response = await fetch('/api/chat/clear', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    }
-                });
-                
-                if (response.ok) {
-                    // Clear the chat messages container
-                    chatMessages.innerHTML = `
-                        <div class="message-row">
-                            <div class="avatar" title="Assistant" style="background:#e6e6e6;">
-                                <img src="https://img.icons8.com/ios-filled/50/4e4e4e/robot-2.png" alt="AI" style="width:18px;height:18px;">
-                            </div>
-                            <div class="message bot-message">
-                                Hello! I'm your health assistant. How can I help you today? Remember, I can provide general health information and guidance, but please consult healthcare professionals for specific medical advice.
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    alert('Failed to clear chat history. Please try again.');
-                }
-            } catch (error) {
-                console.error('Error clearing chat:', error);
-                alert('An error occurred while clearing the chat history.');
-            }
-        }
-    }
+    clearChatBtn.addEventListener('click', clearChat);
 
-    function startNewChat() {
-        if (confirm('Start a new chat? This will clear the current conversation.')) {
-            clearChat();
-        }
-    }
+    scrollToBottom();
+})();
 </script>
-{% endblock %} 
+{% endblock %}
