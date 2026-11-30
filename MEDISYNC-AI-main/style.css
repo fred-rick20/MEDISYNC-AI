@@ -1553,6 +1553,188 @@ body:has(.ms-auth-page) .ms-flash-region {
     outline-offset: 2px;
 }
 
+/* --------------------------------------------------------------------------
+   17. AI DIAGNOSIS HUB (.ms-hub-*)
+   -------------------------------------------------------------------------- */
+.ms-hub-page {
+    padding-bottom: clamp(48px, 7vw, 80px);
+}
+
+.ms-hub-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-4);
+}
+
+.ms-hub-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ms-space-6);
+    margin-bottom: var(--ms-space-12);
+}
+
+@media (min-width: 720px) {
+    .ms-hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.ms-tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-5);
+    padding: clamp(20px, 3.5vw, 32px);
+    transition: border-color var(--ms-duration-fast) var(--ms-ease);
+}
+
+.ms-tool-card:hover {
+    border-color: var(--ms-border-strong);
+}
+
+.ms-tool-card-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-4);
+}
+
+.ms-tool-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ms-radius-sm);
+    background-color: var(--ms-surface-2);
+    border: 1px solid var(--ms-border);
+    color: var(--ms-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ms-tool-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ms-tool-desc {
+    font-size: var(--ms-text-body);
+    line-height: 1.6;
+    color: var(--ms-text-muted);
+    max-width: var(--ms-measure);
+}
+
+.ms-tool-specs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+    padding-block: var(--ms-space-4);
+    border-top: 1px solid var(--ms-border);
+    border-bottom: 1px solid var(--ms-border);
+    margin: 0;
+}
+
+.ms-tool-spec-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--ms-space-2);
+    font-size: var(--ms-text-sm);
+}
+
+.ms-tool-spec-row dt {
+    color: var(--ms-text-muted);
+    font-weight: 500;
+}
+
+.ms-tool-spec-row dd {
+    color: var(--ms-text);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+}
+
+.ms-tool-card-footer {
+    margin-top: auto;
+    padding-top: var(--ms-space-1);
+}
+
+.ms-steps-section {
+    padding-top: var(--ms-space-10);
+    border-top: 1px solid var(--ms-border);
+    margin-bottom: var(--ms-space-10);
+}
+
+.ms-steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ms-space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+@media (min-width: 720px) {
+    .ms-steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.ms-step-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+    padding-top: var(--ms-space-4);
+    border-top: 1px solid var(--ms-border);
+}
+
+.ms-step-num {
+    font-family: var(--ms-font-serif);
+    font-size: var(--ms-text-h3);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ms-primary);
+}
+
+.ms-step-title {
+    font-family: var(--ms-font-sans);
+    font-size: var(--ms-text-body);
+    font-weight: 600;
+    color: var(--ms-text);
+}
+
+.ms-step-text {
+    font-size: var(--ms-text-sm);
+    line-height: 1.55;
+    color: var(--ms-text-muted);
+}
+
+.ms-hub-chat-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-4);
+}
+
+.ms-hub-chat-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
+    max-width: 58ch;
+}
+
+.ms-hub-chat-title {
+    font-family: var(--ms-font-serif);
+    font-size: var(--ms-text-h3);
+    font-weight: 500;
+    color: var(--ms-text);
+}
+
+.ms-hub-chat-text {
+    font-size: var(--ms-text-sm);
+    color: var(--ms-text-muted);
+    line-height: 1.5;
+}
+
 
 /* ==========================================================================
    LEGACY STYLES — PRESERVED FOR UNMIGRATED PAGES
