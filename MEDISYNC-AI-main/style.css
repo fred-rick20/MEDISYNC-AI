@@ -972,6 +972,11 @@ body.ms-drawer-open {
     color: var(--ms-text);
 }
 
+.ms-alert[hidden],
+.ms-spinner[hidden] {
+    display: none;
+}
+
 .ms-alert-icon {
     width: 20px;
     height: 20px;
@@ -1262,6 +1267,221 @@ body.ms-drawer-open {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   15. AUTH SPLIT LAYOUT (LOGIN & SIGN-UP FOCUS PAGES)
+   -------------------------------------------------------------------------- */
+body:has(.ms-auth-page) .ms-footer,
+body:has(.ms-auth-page) .ms-flash-region {
+    display: none;
+}
+
+.ms-auth-page {
+    padding-block: clamp(28px, 5vw, 56px) clamp(40px, 6vw, 72px);
+}
+
+.ms-auth-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+}
+
+.ms-auth-editorial {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-5);
+    padding-top: var(--ms-space-3);
+}
+
+.ms-auth-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-4);
+    padding-top: var(--ms-space-4);
+    border-top: 1px solid var(--ms-border);
+    margin: 0;
+}
+
+.ms-auth-point {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ms-space-3);
+    font-size: var(--ms-text-sm);
+    line-height: 1.55;
+    color: var(--ms-text);
+}
+
+.ms-auth-point-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--ms-primary);
+}
+
+.ms-auth-card {
+    padding: clamp(24px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-6);
+}
+
+.ms-auth-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+}
+
+.ms-auth-card-subtitle {
+    font-size: var(--ms-text-sm);
+    color: var(--ms-text-muted);
+    line-height: 1.5;
+}
+
+.ms-auth-alerts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-3);
+}
+
+.ms-auth-alerts:empty,
+.ms-auth-alerts:not(:has(> :not([hidden]))) {
+    display: none;
+}
+
+.ms-auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.ms-auth-name-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ms-space-4);
+}
+
+.ms-password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.ms-password-wrap .ms-input {
+    padding-right: 48px;
+}
+
+.ms-password-toggle {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--ms-radius-sm);
+    color: var(--ms-text-muted);
+    cursor: pointer;
+    transition: color var(--ms-duration-fast) var(--ms-ease),
+                background-color var(--ms-duration-fast) var(--ms-ease);
+}
+
+.ms-password-toggle:hover {
+    color: var(--ms-text);
+    background-color: var(--ms-surface-2);
+}
+
+.ms-password-toggle:focus-visible {
+    outline: 2px solid var(--ms-focus);
+    outline-offset: -2px;
+}
+
+.ms-password-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ms-password-toggle .ms-icon-eye-off {
+    display: none;
+}
+
+.ms-password-toggle[aria-pressed="true"] .ms-icon-eye {
+    display: none;
+}
+
+.ms-password-toggle[aria-pressed="true"] .ms-icon-eye-off {
+    display: block;
+}
+
+.ms-auth-submit {
+    margin-top: var(--ms-space-2);
+}
+
+.ms-auth-submit .ms-spinner {
+    border-color: currentColor;
+    border-top-color: transparent;
+    width: 16px;
+    height: 16px;
+}
+
+.ms-auth-switch {
+    padding-top: var(--ms-space-5);
+    border-top: 1px solid var(--ms-border);
+    font-size: var(--ms-text-sm);
+    color: var(--ms-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-2);
+}
+
+.ms-auth-switch-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--ms-space-1);
+    color: var(--ms-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    border-radius: var(--ms-radius-sm);
+}
+
+.ms-auth-switch-link:hover {
+    color: var(--ms-primary-hover);
+}
+
+.ms-auth-switch-link:focus-visible {
+    outline: 2px solid var(--ms-focus);
+    outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+    .ms-auth-grid {
+        grid-template-columns: 1fr;
+        gap: var(--ms-space-8);
+    }
+
+    .ms-auth-card-wrap {
+        order: -1;
+    }
+
+    .ms-auth-editorial {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .ms-auth-name-row {
+        grid-template-columns: 1fr;
+        gap: 0;
     }
 }
 
