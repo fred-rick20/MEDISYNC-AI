@@ -2759,6 +2759,45 @@ footer.ms-footer nav a.ms-footer-link::after {
     overflow-wrap: break-word;
 }
 
+/* --------------------------------------------------------------------------
+   24. FEATURES PAGE (.ms-features-*)
+   -------------------------------------------------------------------------- */
+.ms-features-page {
+    padding-bottom: clamp(48px, 7vw, 88px);
+}
+
+.ms-features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ms-space-6);
+}
+
+@media (min-width: 680px) {
+    .ms-features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .ms-features-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.ms-features-limits {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-3);
+    padding: clamp(20px, 3.5vw, 32px);
+}
+
+.ms-features-limits p {
+    font-size: var(--ms-text-body);
+    line-height: 1.6;
+    color: var(--ms-text-muted);
+    max-width: var(--ms-measure);
+}
+
 
 /* ==========================================================================
    LEGACY STYLES — PRESERVED FOR UNMIGRATED PAGES
