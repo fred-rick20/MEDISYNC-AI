@@ -1,127 +1,187 @@
-{% extends 'base.html' %}
-{% block title %}Gallery - MediSync{% endblock %}
-{% block extra_css %}
-<style>
-.gallery-section {
-    max-width: 1100px;
-    margin: 2.5rem auto 2.5rem auto;
-    padding: 0 1rem;
-}
-.gallery-section h1 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    margin-bottom: 1.2rem;
-}
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 32px;
-}
-.gallery-card {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-    padding: 1.2rem 1.2rem 1.1rem 1.2rem;
-    text-align: center;
-    transition: box-shadow 0.2s;
-}
-.gallery-card:hover {
-    box-shadow: 0 8px 24px rgba(0,0,0,0.13);
-}
-.gallery-card img {
-    width: 100%;
-    max-width: 240px;
-    height: 240px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin-bottom: 0.7rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    background: #f4f4f4;
-}
-.gallery-card h4 {
-    margin: 0.3rem 0 0.1rem 0;
-    font-size: 1.1rem;
-    font-weight: 600;
-}
-.gallery-card p {
-    color: #666;
-    font-size: 0.98rem;
-    margin-bottom: 0;
-}
-.gallery-grid-rect {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 32px;
-    margin-top: 2rem;
-}
-.gallery-card-rect {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-    padding: 1.2rem 1.2rem 1.1rem 1.2rem;
-    text-align: center;
-    transition: box-shadow 0.2s;
-}
-.gallery-card-rect:hover {
-    box-shadow: 0 8px 24px rgba(0,0,0,0.13);
-}
-.gallery-card-rect img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    max-height: 400px;
-    object-fit: contain;
-    border-radius: 10px;
-    margin-bottom: 0.7rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    background: #f4f4f4;
-}
-</style>
-{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}Gallery — MediSync{% endblock %}
+
+{% block extra_css %}{% endblock %}
+
+{% set gallery_items = [
+    {'path': 'assets/gallery/ceo.png', 'w': 3024, 'h': 4032, 'alt': 'Project gallery photo 1'},
+    {'path': 'assets/gallery/CTO.png', 'w': 463, 'h': 704, 'alt': 'Project gallery photo 2'},
+    {'path': 'assets/gallery/CMO.png', 'w': 720, 'h': 1640, 'alt': 'Project gallery photo 3'},
+    {'path': 'assets/gallery/team 1.jpg', 'w': 1920, 'h': 2560, 'alt': 'Project gallery photo 4'},
+    {'path': 'assets/gallery/team3.png', 'w': 3024, 'h': 4032, 'alt': 'Project gallery photo 5'},
+    {'path': 'assets/gallery/team 4.png', 'w': 3024, 'h': 4032, 'alt': 'Project gallery photo 6'},
+    {'path': 'assets/gallery/team 5.png', 'w': 3024, 'h': 4032, 'alt': 'Project gallery photo 7'}
+] %}
+
 {% block content %}
-<section class="gallery-section">
-    <h1>Our Team & Project Gallery</h1>
-    <p style="font-size:1.1rem; color:#555; margin-bottom:2.2rem;">Meet our team and see highlights from our project journey!</p>
-    <div class="gallery-grid">
-        <!-- Team Leaders: Circular Cards -->
-        <div class="gallery-card">
-            <img src="{{ url_for('serve_static', path='assets/gallery/ceo.png') }}" alt="Team member">
-            <h4>Team member</h4>
-            <p>Chief Executive Officer</p>
-            <p>C.E.O</p>
+<div class="ms-container ms-gallery-page">
+    <div class="ms-page-header ms-hub-intro">
+        <span class="ms-eyebrow">Gallery</span>
+        <h1 class="ms-h1">Project gallery</h1>
+        <p class="ms-lead">
+            Photographs from the MediSync project. Select any image to view it larger.
+        </p>
+    </div>
+
+    <div class="ms-gallery-grid" id="galleryGrid">
+        {% for item in gallery_items %}
+        <figure class="ms-gallery-item">
+            <button type="button"
+                    class="ms-gallery-trigger"
+                    data-ms-gallery-index="{{ loop.index0 }}"
+                    data-ms-gallery-src="{{ url_for('serve_static', path=item.path) }}"
+                    data-ms-gallery-alt="{{ item.alt }}"
+                    aria-label="View {{ item.alt }} larger">
+                <img src="{{ url_for('serve_static', path=item.path) }}"
+                     alt="{{ item.alt }}"
+                     width="{{ item.w }}"
+                     height="{{ item.h }}"
+                     loading="lazy"
+                     class="ms-gallery-thumb">
+            </button>
+        </figure>
+        {% endfor %}
+    </div>
+</div>
+
+<div id="galleryLightbox"
+     class="ms-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Image viewer"
+     hidden>
+    <div class="ms-lightbox-panel">
+        <div class="ms-lightbox-bar">
+            <span id="lightboxCounter" class="ms-lightbox-counter" aria-live="polite">1 / {{ gallery_items | length }}</span>
+            <button type="button" id="lightboxClose" class="ms-btn ms-btn--quiet ms-btn--icon" aria-label="Close image viewer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
         </div>
-        <div class="gallery-card">
-            <img src="{{ url_for('serve_static', path='assets/gallery/CTO.png') }}" alt="Team member">
-            <h4>Team member</h4>
-            <p>Chief Technology Officer</p>
-            <p>C.T.O.</p>
+
+        <div class="ms-lightbox-stage">
+            <img id="lightboxImg" src="" alt="" class="ms-lightbox-img">
         </div>
-        <div class="gallery-card">
-            <img src="{{ url_for('serve_static', path='assets/gallery/CMO.png') }}" alt="Team member">
-            <h4>Team member</h4>
-            <p>Chief Marketing Officer</p>
-            <p>C.M.O.</p>
+
+        <div class="ms-lightbox-controls">
+            <button type="button" id="lightboxPrev" class="ms-btn ms-btn--secondary" aria-label="Previous image">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>Previous</span>
+            </button>
+            <button type="button" id="lightboxNext" class="ms-btn ms-btn--secondary" aria-label="Next image">
+                <span>Next</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
         </div>
     </div>
-    <!-- New section for full rectangular team images -->
-    <h2 style="margin-top:3rem; font-size:1.5rem; font-weight:600;">Our Team Members</h2>
-    <div class="gallery-grid-rect">
-        <div class="gallery-card-rect">
-            <img src="{{ url_for('serve_static', path='assets/gallery/team 1.jpg') }}" alt="Team 1">
-            <h4></h4>
-        </div>
-        <div class="gallery-card-rect">
-            <img src="{{ url_for('serve_static', path='assets/gallery/team3.png') }}" alt="Team 3">
-            <h4></h4>
-        </div>
-        <div class="gallery-card-rect">
-            <img src="{{ url_for('serve_static', path='assets/gallery/team 4.png') }}" alt="Team 4">
-            <h4></h4>
-        </div>
-        <div class="gallery-card-rect">
-            <img src="{{ url_for('serve_static', path='assets/gallery/team 5.png') }}" alt="Team 5">
-            <h4></h4>
-        
-    </div>
-</section>
-{% endblock %} 
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    'use strict';
+
+    var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-ms-gallery-index]'));
+    var lightbox = document.getElementById('galleryLightbox');
+    var img = document.getElementById('lightboxImg');
+    var counter = document.getElementById('lightboxCounter');
+    var closeBtn = document.getElementById('lightboxClose');
+    var prevBtn = document.getElementById('lightboxPrev');
+    var nextBtn = document.getElementById('lightboxNext');
+
+    if (!lightbox || triggers.length === 0) return;
+
+    var currentIndex = 0;
+    var lastTrigger = null;
+
+    function getFocusable() {
+        return [closeBtn, prevBtn, nextBtn].filter(Boolean);
+    }
+
+    function showIndex(idx) {
+        currentIndex = (idx + triggers.length) % triggers.length;
+        var item = triggers[currentIndex];
+        img.src = item.getAttribute('data-ms-gallery-src') || '';
+        img.alt = item.getAttribute('data-ms-gallery-alt') || '';
+        counter.textContent = (currentIndex + 1) + ' / ' + triggers.length;
+    }
+
+    function openLightbox(idx, triggerEl) {
+        lastTrigger = triggerEl || triggers[idx];
+        showIndex(idx);
+        lightbox.hidden = false;
+        document.body.classList.add('ms-modal-open');
+        closeBtn.focus();
+    }
+
+    function closeLightbox() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.classList.remove('ms-modal-open');
+        if (lastTrigger) {
+            lastTrigger.focus();
+        }
+    }
+
+    triggers.forEach(function (btn, i) {
+        btn.addEventListener('click', function () {
+            openLightbox(i, btn);
+        });
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', function () { showIndex(currentIndex - 1); });
+    nextBtn.addEventListener('click', function () { showIndex(currentIndex + 1); });
+
+    lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (lightbox.hidden) return;
+
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            closeLightbox();
+            return;
+        }
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            showIndex(currentIndex + 1);
+            return;
+        }
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            showIndex(currentIndex - 1);
+            return;
+        }
+        if (e.key === 'Tab') {
+            var focusables = getFocusable();
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            if (e.shiftKey) {
+                if (document.activeElement === first || !lightbox.contains(document.activeElement)) {
+                    e.preventDefault();
+                    last.focus();
+                }
+            } else {
+                if (document.activeElement === last || !lightbox.contains(document.activeElement)) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        }
+    });
+})();
+</script>
+{% endblock %}
