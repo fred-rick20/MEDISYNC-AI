@@ -2722,7 +2722,7 @@ footer.ms-footer nav a.ms-footer-link::after {
 
 .ms-about-person-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--ms-space-3);
 }
 
@@ -2743,18 +2743,20 @@ footer.ms-footer nav a.ms-footer-link::after {
     user-select: none;
 }
 
+.ms-about-person-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-1);
+    min-width: 0;
+}
+
 .ms-about-person-role {
     font-family: var(--ms-font-serif);
     font-size: var(--ms-text-h3);
     font-weight: 500;
     line-height: 1.25;
     color: var(--ms-text);
-}
-
-.ms-about-person-details {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ms-space-2);
+    overflow-wrap: break-word;
 }
 
 
