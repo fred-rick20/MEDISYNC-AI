@@ -2730,30 +2730,17 @@ footer.ms-footer nav a.ms-footer-link::after {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background-color: var(--ms-surface-2);
+    background-color: var(--ms-primary-soft);
     border: 1px solid var(--ms-border-strong);
     color: var(--ms-primary);
     font-family: var(--ms-font-serif);
-    font-size: 0.95rem;
+    font-size: 1.25rem;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     user-select: none;
-}
-
-.ms-about-person-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-}
-
-.ms-about-person-name {
-    font-size: var(--ms-text-sm);
-    font-weight: 600;
-    color: var(--ms-text);
 }
 
 .ms-about-person-role {
@@ -2764,38 +2751,10 @@ footer.ms-footer nav a.ms-footer-link::after {
     color: var(--ms-text);
 }
 
-.ms-about-dept-list {
-    list-style: none;
+.ms-about-person-details {
     display: flex;
     flex-direction: column;
     gap: var(--ms-space-2);
-    margin: 0;
-    padding: 0;
-}
-
-.ms-about-dept-list li {
-    display: flex;
-    align-items: baseline;
-    gap: var(--ms-space-2);
-    font-size: var(--ms-text-sm);
-    line-height: 1.5;
-    color: var(--ms-text-muted);
-    padding-bottom: var(--ms-space-2);
-    border-bottom: 1px solid var(--ms-border);
-}
-
-.ms-about-dept-list li:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
-.ms-about-dept-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--ms-primary);
-    flex-shrink: 0;
-    transform: translateY(-2px);
 }
 
 
