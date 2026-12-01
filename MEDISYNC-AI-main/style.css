@@ -2258,6 +2258,200 @@ body:has(.ms-chat-page) .ms-footer {
     }
 }
 
+/* --------------------------------------------------------------------------
+   21. PROFILE & ACCOUNT PAGE (.ms-profile-*)
+   -------------------------------------------------------------------------- */
+.ms-profile-page {
+    padding-bottom: clamp(48px, 7vw, 80px);
+}
+
+.ms-profile-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ms-space-6);
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .ms-profile-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+}
+
+.ms-profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-5);
+    padding: clamp(20px, 3.5vw, 32px);
+}
+
+.ms-profile-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-4);
+    padding-bottom: var(--ms-space-5);
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-profile-identity-main {
+    display: flex;
+    align-items: center;
+    gap: var(--ms-space-4);
+    min-width: 0;
+}
+
+.ms-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--ms-primary-soft);
+    border: 1px solid var(--ms-border-strong);
+    color: var(--ms-primary);
+    font-family: var(--ms-font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.ms-profile-name-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ms-profile-name {
+    font-family: var(--ms-font-serif);
+    font-size: var(--ms-text-h3);
+    font-weight: 500;
+    color: var(--ms-text);
+    overflow-wrap: anywhere;
+}
+
+.ms-profile-email-sub {
+    font-size: var(--ms-text-sm);
+    color: var(--ms-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.ms-dl {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.ms-dl-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--ms-space-2) var(--ms-space-4);
+    padding-block: var(--ms-space-3);
+    border-bottom: 1px solid var(--ms-border);
+    font-size: var(--ms-text-sm);
+}
+
+.ms-dl-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ms-dl-row:first-child {
+    padding-top: 0;
+}
+
+.ms-dl-row dt {
+    color: var(--ms-text-muted);
+    font-weight: 500;
+}
+
+.ms-dl-row dd {
+    color: var(--ms-text);
+    font-weight: 500;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ms-profile-note {
+    font-size: var(--ms-text-sm);
+    line-height: 1.55;
+    color: var(--ms-text-muted);
+}
+
+.ms-action-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-3);
+    margin: 0;
+    padding: 0;
+}
+
+.ms-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ms-space-3);
+    min-height: 44px;
+    padding: var(--ms-space-4);
+    border-radius: var(--ms-radius-sm);
+    border: 1px solid var(--ms-border);
+    background-color: var(--ms-surface);
+    color: var(--ms-text);
+    text-decoration: none;
+    transition: background-color var(--ms-duration-fast) var(--ms-ease),
+                border-color var(--ms-duration-fast) var(--ms-ease);
+}
+
+.ms-action-row:hover {
+    background-color: var(--ms-surface-2);
+    border-color: var(--ms-border-strong);
+}
+
+.ms-action-row:focus-visible {
+    outline: 2px solid var(--ms-focus);
+    outline-offset: 2px;
+}
+
+.ms-action-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ms-action-title {
+    font-size: var(--ms-text-body);
+    font-weight: 600;
+    color: var(--ms-text);
+}
+
+.ms-action-desc {
+    font-size: var(--ms-text-sm);
+    color: var(--ms-text-muted);
+    line-height: 1.45;
+}
+
+.ms-action-chevron {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--ms-text-muted);
+}
+
+.ms-profile-history {
+    margin-top: var(--ms-space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-4);
+}
+
 
 /* ==========================================================================
    LEGACY STYLES — PRESERVED FOR UNMIGRATED PAGES
