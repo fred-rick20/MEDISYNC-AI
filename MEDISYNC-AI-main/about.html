@@ -1,351 +1,237 @@
 {% extends "base.html" %}
 
-{% block title %}About Us - MediSync AI{% endblock %}
+{% block title %}About — MediSync{% endblock %}
 
-{% block extra_css %}
-<style>
-    .about-hero {
-        position: relative;
-        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/hero.png');
-        background-size: cover;
-        background-position: center;
-        min-height: 50vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        color: white;
-        padding: 80px 20px;
-    }
-
-    .about-hero-content {
-        max-width: 800px;
-        margin: 0 auto;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .about-hero h1 {
-        font-size: 3.5rem;
-        margin-bottom: 20px;
-        font-weight: 700;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-    }
-
-    .about-hero p {
-        font-size: 1.3rem;
-        line-height: 1.6;
-        opacity: 0.9;
-        max-width: 700px;
-        margin: 0 auto;
-        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-    }
-
-    .mission-vision {
-        background: #f8f9fa;
-        padding: 100px 0;
-        position: relative;
-        margin-top: -50px;
-    }
-
-    .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-
-    .mission-vision-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
-
-    .mission, .vision {
-        background: white;
-        padding: 40px;
-        border-radius: 15px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        transition: all 0.3s ease;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .mission:hover, .vision:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    }
-
-    .mission h2, .vision h2 {
-        color: #2c3e50;
-        font-size: 2rem;
-        margin-bottom: 20px;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .mission h2 i, .vision h2 i {
-        color: #00b09b;
-        font-size: 1.8rem;
-    }
-
-    .mission p, .vision p {
-        color: #666;
-        line-height: 1.6;
-        font-size: 1.1rem;
-    }
-
-    .leadership {
-        padding: 100px 0;
-        background: white;
-    }
-
-    .section-header {
-        text-align: center;
-        margin-bottom: 60px;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .section-header h2 {
-        font-size: 2.5rem;
-        color: #2c3e50;
-        margin-bottom: 15px;
-        font-weight: 700;
-    }
-
-    .section-header p {
-        font-size: 1.2rem;
-        color: #666;
-        max-width: 600px;
-        margin: 0 auto;
-    }
-
-    .leadership-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 30px;
-    }
-
-    .leader-card {
-        background: white;
-        padding: 35px;
-        border-radius: 15px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        transition: all 0.3s ease;
-        animation: fadeInUp 1s ease-out;
-        border: 1px solid rgba(0,0,0,0.05);
-    }
-
-    .leader-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    }
-
-    .leader-card h3 {
-        color: #2c3e50;
-        font-size: 1.5rem;
-        margin-bottom: 15px;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .leader-card h3 i {
-        color: #00b09b;
-        font-size: 1.3rem;
-    }
-
-    .leader-card p {
-        color: #666;
-        line-height: 1.6;
-        font-size: 1.1rem;
-    }
-
-    .teams {
-        padding: 100px 0;
-        background: #f8f9fa;
-    }
-
-    .teams-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 30px;
-    }
-
-    .team-card {
-        background: white;
-        padding: 35px;
-        border-radius: 15px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        transition: all 0.3s ease;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .team-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    }
-
-    .team-card h3 {
-        color: #2c3e50;
-        font-size: 1.5rem;
-        margin-bottom: 20px;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .team-card h3 i {
-        color: #00b09b;
-        font-size: 1.3rem;
-    }
-
-    .team-card ul {
-        list-style: none;
-        padding: 0;
-    }
-
-    .team-card li {
-        color: #666;
-        margin-bottom: 12px;
-        padding-left: 28px;
-        position: relative;
-        font-size: 1.05rem;
-    }
-
-    .team-card li::before {
-        content: '→';
-        position: absolute;
-        left: 0;
-        color: #00b09b;
-        font-weight: bold;
-    }
-
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @media (max-width: 768px) {
-        .about-hero h1 {
-            font-size: 2.5rem;
-        }
-
-        .about-hero p {
-            font-size: 1.1rem;
-        }
-
-        .mission-vision-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .section-header h2 {
-            font-size: 2rem;
-        }
-
-        .leader-card, .team-card {
-            padding: 25px;
-        }
-    }
-</style>
-{% endblock %}
+{% block extra_css %}{% endblock %}
 
 {% block content %}
-<section class="about-hero">
-    <div class="about-hero-content">
-        <h1>Transforming Healthcare with AI</h1>
-        <p>MediSync AI was founded with a vision to revolutionize healthcare through the power of artificial intelligence. Our journey began with a simple belief: that technology can make healthcare more accessible, efficient, and precise for everyone.</p>
+<div class="ms-about-page">
+    <div class="ms-container">
+        <div class="ms-page-header ms-hub-intro">
+            <span class="ms-eyebrow">About MediSync</span>
+            <h1 class="ms-h1">An educational project for structured health-risk screening.</h1>
+            <p class="ms-lead">
+                MediSync is an educational web application built to demonstrate machine-learning cancer risk screening forms alongside a plain-language health information assistant.
+            </p>
+            <div class="ms-disclaimer" role="note">
+                <svg class="ms-disclaimer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>Educational project, not a medical device. Results are not a diagnosis. See a qualified healthcare professional.</span>
+            </div>
+        </div>
     </div>
-</section>
 
-<section class="mission-vision">
-    <div class="container">
-        <div class="mission-vision-grid">
-            <div class="mission">
-                <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
-                <p>To empower healthcare providers and patients with AI-driven tools that enhance diagnostic accuracy, optimize patient management, and improve overall healthcare efficiency. We're committed to making advanced medical technology accessible to all.</p>
+    <section class="ms-home-section" aria-labelledby="about-mission-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">Purpose</span>
+                <h2 id="about-mission-heading" class="ms-h2">Mission and approach</h2>
             </div>
-            <div class="vision">
-                <h2><i class="fas fa-eye"></i> Our Vision</h2>
-                <p>To revolutionize healthcare by making AI-powered medical assistance accessible worldwide, ensuring better health outcomes through intelligent technology and data-driven insights that support medical professionals.</p>
-            </div>
-        </div>
-    </div>
-</section>
 
-<section class="leadership">
-    <div class="container">
-        <div class="section-header">
-            <h2>Leadership Team</h2>
-            <p>Meet the visionaries and experts driving innovation in healthcare AI</p>
-        </div>
-        <div class="leadership-grid">
-            <div class="leader-card">
-                <h3><i class="fas fa-user-tie"></i> Chief Executive Officer (CEO) </h3>
-                <p><strong>Team member</strong></p>
-                <p>Leads our strategic vision, drives business growth, and builds key partnerships to expand our impact in healthcare technology.</p>
-            </div>
-            <div class="leader-card">
-                <h3><i class="fas fa-microchip"></i> Chief Technology  (CTO)</h3>
-                <p><strong>Team member</strong></p>
-                <p>Oversees AI development, technical architecture, and ensures robust cybersecurity measures for our healthcare solutions.</p>
-            </div>
-            <div class="leader-card">
-                <h3><i class="fas fa-bullhorn"></i> Chief Marketing Officer (CMO)</h3>
-                <p><strong>Team member</strong></p>
-                <p>Leads brand strategy, healthcare partner outreach, and develops strategic partnerships in the medical sector.</p>
-            </div>
-        </div>
-    </div>
-</section>
+            <div class="ms-about-two-col">
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">Our mission</h3>
+                    <p class="ms-home-card-body">
+                        To provide clear, accessible educational tools that help students, patients, and the public explore how machine-learning screening models work and prepare informed questions for healthcare professionals.
+                    </p>
+                </article>
 
-<section class="teams">
-    <div class="container">
-        <div class="section-header">
-            <h2>Our Teams</h2>
-            <p>Dedicated professionals working together to advance healthcare technology</p>
-        </div>
-        <div class="teams-grid">
-            <div class="team-card">
-                <h3><i class="fas fa-user-tie"></i> CEO Teams</h3>
-                <ul>
-                    <li>Business Development</li>
-                    <li>Strategy & Planning</li>
-                    <li>Legal & Compliance</li>
-                    <li>Finance & Administration</li>
-                    <li>Investor Relations</li>
-                </ul>
-            </div>
-            <div class="team-card">
-                <h3><i class="fas fa-microchip"></i> CTO Teams</h3>
-                <ul>
-                    <li>AI/ML Engineering</li>
-                    <li>Software Development</li>
-                    <li>Data Science & Analytics</li>
-                    <li>IT & Cloud Infrastructure</li>
-                    <li>Cybersecurity</li>
-                    <li>Product Management</li>
-                </ul>
-            </div>
-            <div class="team-card">
-                <h3><i class="fas fa-bullhorn"></i> CMO Teams</h3>
-                <ul>
-                    <li>Digital Marketing</li>
-                    <li>Content & Communications</li>
-                    <li>Sales & Partnerships</li>
-                    <li>Customer Success & Support</li>
-                    <li>Events & Community</li>
-                    <li>Market Research</li>
-                </ul>
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">Our vision</h3>
+                    <p class="ms-home-card-body">
+                        To present health-risk screening estimates transparently and responsibly, always framing automated outputs as learning aids rather than medical diagnoses.
+                    </p>
+                </article>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="about-built-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">What We Built</span>
+                <h2 id="about-built-heading" class="ms-h2">The tools inside MediSync</h2>
+                <p class="ms-lead">
+                    Every feature in this application is built around straightforward inputs and plain-spoken output.
+                </p>
+            </div>
+
+            <div class="ms-about-three-col">
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">Lung cancer risk check</h3>
+                    <p class="ms-home-card-body">
+                        A 15-field symptom and demographic questionnaire backed by a local scikit-learn logistic regression model that outputs a preliminary low- or high-risk estimate.
+                    </p>
+                </article>
+
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">Breast cancer risk check</h3>
+                    <p class="ms-home-card-body">
+                        A 30-measurement cell-nucleus form supporting six selectable scikit-learn classifiers, including support vector machines, random forest, and logistic regression.
+                    </p>
+                </article>
+
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">Health assistant chat</h3>
+                    <p class="ms-home-card-body">
+                        A general health information chat connected to a language model to explain medical terms and help users prepare questions for a clinician.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="about-leadership-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">People</span>
+                <h2 id="about-leadership-heading" class="ms-h2">Leadership team</h2>
+                <p class="ms-lead">
+                    Roles listed for the MediSync project.
+                </p>
+            </div>
+
+            <div class="ms-about-three-col">
+                <article class="ms-card ms-about-card ms-reveal">
+                    <div class="ms-about-person-head">
+                        <div class="ms-about-avatar" aria-hidden="true">CEO</div>
+                        <div class="ms-about-person-meta">
+                            <span class="ms-about-person-name">Team member</span>
+                            <h3 class="ms-about-person-role">Chief Executive Officer (CEO)</h3>
+                        </div>
+                    </div>
+                    <p class="ms-home-card-body">
+                        Guides project direction, planning, and outreach for MediSync.
+                    </p>
+                </article>
+
+                <article class="ms-card ms-about-card ms-reveal">
+                    <div class="ms-about-person-head">
+                        <div class="ms-about-avatar" aria-hidden="true">CTO</div>
+                        <div class="ms-about-person-meta">
+                            <span class="ms-about-person-name">Team member</span>
+                            <h3 class="ms-about-person-role">Chief Technology (CTO)</h3>
+                        </div>
+                    </div>
+                    <p class="ms-home-card-body">
+                        Oversees technical architecture, machine-learning models, and software development for the web application.
+                    </p>
+                </article>
+
+                <article class="ms-card ms-about-card ms-reveal">
+                    <div class="ms-about-person-head">
+                        <div class="ms-about-avatar" aria-hidden="true">CMO</div>
+                        <div class="ms-about-person-meta">
+                            <span class="ms-about-person-name">Team member</span>
+                            <h3 class="ms-about-person-role">Chief Marketing Officer (CMO)</h3>
+                        </div>
+                    </div>
+                    <p class="ms-home-card-body">
+                        Leads communications, presentation, and community outreach for the project.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="about-teams-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">Departments</span>
+                <h2 id="about-teams-heading" class="ms-h2">Our teams</h2>
+                <p class="ms-lead">
+                    Functional areas listed under each project role.
+                </p>
+            </div>
+
+            <div class="ms-about-three-col">
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">CEO Teams</h3>
+                    <ul class="ms-about-dept-list">
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Business Development</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Strategy &amp; Planning</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Legal &amp; Compliance</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Finance &amp; Administration</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Investor Relations</span></li>
+                    </ul>
+                </article>
+
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">CTO Teams</h3>
+                    <ul class="ms-about-dept-list">
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>AI/ML Engineering</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Software Development</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Data Science &amp; Analytics</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>IT &amp; Cloud Infrastructure</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Cybersecurity</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Product Management</span></li>
+                    </ul>
+                </article>
+
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">CMO Teams</h3>
+                    <ul class="ms-about-dept-list">
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Digital Marketing</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Content &amp; Communications</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Sales &amp; Partnerships</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Customer Success &amp; Support</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Events &amp; Community</span></li>
+                        <li><span class="ms-about-dept-dot" aria-hidden="true"></span><span>Market Research</span></li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="ms-home-section ms-home-section--last" aria-labelledby="about-cta-heading">
+        <div class="ms-container">
+            <div class="ms-card ms-home-cta ms-reveal">
+                <div class="ms-home-cta-copy">
+                    <h2 id="about-cta-heading" class="ms-h2">Explore the screening tools or get in touch</h2>
+                    <p class="ms-home-card-body">
+                        Try the lung or breast cancer risk checks, or contact us with questions about MediSync.
+                    </p>
+                </div>
+                <div class="ms-home-cta-actions">
+                    <a href="{{ url_for('ai_diagnosis') }}" class="ms-btn ms-btn--primary">Open AI Diagnosis</a>
+                    <a href="{{ url_for('contact') }}" class="ms-btn ms-btn--secondary">Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    'use strict';
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+        return;
+    }
+
+    var targets = document.querySelectorAll('.ms-reveal');
+    if (!targets.length) return;
+
+    document.documentElement.classList.add('ms-reveal-ready');
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    targets.forEach(function (el) {
+        observer.observe(el);
+    });
+})();
+</script>
 {% endblock %}

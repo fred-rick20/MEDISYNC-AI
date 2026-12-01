@@ -2677,6 +2677,127 @@ footer.ms-footer nav a.ms-footer-link::after {
     display: none;
 }
 
+/* --------------------------------------------------------------------------
+   23. ABOUT PAGE (.ms-about-*)
+   -------------------------------------------------------------------------- */
+.ms-about-page {
+    padding-bottom: clamp(48px, 7vw, 88px);
+}
+
+.ms-about-two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ms-space-6);
+}
+
+@media (min-width: 720px) {
+    .ms-about-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.ms-about-three-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--ms-space-6);
+}
+
+@media (min-width: 860px) {
+    .ms-about-three-col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.ms-about-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-4);
+    padding: clamp(20px, 3vw, 28px);
+    transition: border-color var(--ms-duration-fast) var(--ms-ease);
+}
+
+.ms-about-card:hover {
+    border-color: var(--ms-border-strong);
+}
+
+.ms-about-person-head {
+    display: flex;
+    align-items: center;
+    gap: var(--ms-space-3);
+}
+
+.ms-about-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--ms-surface-2);
+    border: 1px solid var(--ms-border-strong);
+    color: var(--ms-primary);
+    font-family: var(--ms-font-serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.ms-about-person-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ms-about-person-name {
+    font-size: var(--ms-text-sm);
+    font-weight: 600;
+    color: var(--ms-text);
+}
+
+.ms-about-person-role {
+    font-family: var(--ms-font-serif);
+    font-size: var(--ms-text-h3);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ms-text);
+}
+
+.ms-about-dept-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ms-space-2);
+    margin: 0;
+    padding: 0;
+}
+
+.ms-about-dept-list li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--ms-space-2);
+    font-size: var(--ms-text-sm);
+    line-height: 1.5;
+    color: var(--ms-text-muted);
+    padding-bottom: var(--ms-space-2);
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-about-dept-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ms-about-dept-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--ms-primary);
+    flex-shrink: 0;
+    transform: translateY(-2px);
+}
+
 
 /* ==========================================================================
    LEGACY STYLES — PRESERVED FOR UNMIGRATED PAGES
