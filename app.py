@@ -571,10 +571,6 @@ def format_datetime(value):
 def blog():
     return render_template('blog.html')
 
-@app.route('/gallery')
-def gallery():
-    return render_template('gallery.html')
-
 
 init_db()
 
