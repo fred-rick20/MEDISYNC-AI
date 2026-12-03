@@ -222,8 +222,10 @@ def breast_cancer_prediction():
 def predict_lung():
     try:
         data = request.form
-        # Build features: Gender, Age as-is; all symptoms: 1 (No) -> 0, 2 (Yes) -> 1
-        features = [int(data['gender']), int(data['age'])]
+        # Match train_clean.py LabelEncoder({'M', 'F'}): Female = 0, Male = 1.
+        # Form submits 1 (Male) and 2 (Female); symptoms submit 1 (No) -> 0, 2 (Yes) -> 1.
+        gender = 1 if int(data['gender']) == 1 else 0
+        features = [gender, int(data['age'])]
         for key in ['smoking', 'yellow_fingers', 'anxiety', 'peer_pressure', 'chronic_disease',
                     'fatigue', 'allergy', 'wheezing', 'alcohol', 'coughing',
                     'shortness_of_breath', 'swallowing_difficulty', 'chest_pain']:
