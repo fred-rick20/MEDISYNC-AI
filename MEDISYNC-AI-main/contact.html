@@ -66,8 +66,7 @@
                            name="name"
                            class="ms-input"
                            autocomplete="name"
-                           required
-                           aria-describedby="name-error">
+                           required>
                     <span id="name-error" class="ms-error-text" role="alert" hidden></span>
                 </div>
 
@@ -79,8 +78,7 @@
                            class="ms-input"
                            autocomplete="email"
                            inputmode="email"
-                           required
-                           aria-describedby="email-error">
+                           required>
                     <span id="email-error" class="ms-error-text" role="alert" hidden></span>
                 </div>
             </div>
@@ -91,8 +89,7 @@
                        id="subject"
                        name="subject"
                        class="ms-input"
-                       required
-                       aria-describedby="subject-error">
+                       required>
                 <span id="subject-error" class="ms-error-text" role="alert" hidden></span>
             </div>
 
@@ -102,8 +99,7 @@
                           name="message"
                           class="ms-textarea"
                           rows="5"
-                          required
-                          aria-describedby="message-error"></textarea>
+                          required></textarea>
                 <span id="message-error" class="ms-error-text" role="alert" hidden></span>
             </div>
 
@@ -137,10 +133,12 @@
     var errorText = document.getElementById('contactStatusErrorText');
 
     function setFieldError(input, msg) {
-        var el = document.getElementById(input.id + '-error');
+        var errorId = input.id + '-error';
+        var el = document.getElementById(errorId);
         if (el) {
             el.textContent = msg;
             el.hidden = false;
+            input.setAttribute('aria-describedby', errorId);
         }
         input.classList.add('ms-input--error');
         input.setAttribute('aria-invalid', 'true');
@@ -154,6 +152,7 @@
         }
         input.classList.remove('ms-input--error');
         input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
     }
 
     function hideAlerts() {

@@ -80,9 +80,28 @@
         var dropdown = document.getElementById('ms-user-dropdown');
         if (!trigger || !dropdown) return;
 
-        function setOpen(open) {
+        function getItems() {
+            return Array.prototype.slice.call(dropdown.querySelectorAll('[role="menuitem"]'));
+        }
+
+        function setOpen(open, focusIndex) {
             trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
             dropdown.hidden = !open;
+            if (open && typeof focusIndex === 'number') {
+                var items = getItems();
+                if (items.length > 0) {
+                    var idx = Math.max(0, Math.min(focusIndex, items.length - 1));
+                    items[idx].focus();
+                }
+            }
+        }
+
+        function closeMenu(returnFocus) {
+            if (dropdown.hidden) return;
+            setOpen(false);
+            if (returnFocus) {
+                trigger.focus();
+            }
         }
 
         trigger.addEventListener('click', function (e) {
@@ -91,16 +110,65 @@
             setOpen(!isOpen);
         });
 
+        trigger.addEventListener('keydown', function (e) {
+            var isOpen = !dropdown.hidden;
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setOpen(true, 0);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                var items = getItems();
+                setOpen(true, items.length - 1);
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (isOpen) {
+                    closeMenu(true);
+                } else {
+                    setOpen(true, 0);
+                }
+            } else if (e.key === 'Escape' && isOpen) {
+                e.preventDefault();
+                closeMenu(true);
+            }
+        });
+
+        dropdown.addEventListener('keydown', function (e) {
+            var items = getItems();
+            if (items.length === 0) return;
+            var currentIndex = items.indexOf(document.activeElement);
+
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                var next = currentIndex >= 0 ? (currentIndex + 1) % items.length : 0;
+                items[next].focus();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                var prev = currentIndex >= 0 ? (currentIndex - 1 + items.length) % items.length : items.length - 1;
+                items[prev].focus();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                items[0].focus();
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                items[items.length - 1].focus();
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                closeMenu(true);
+            } else if (e.key === 'Tab') {
+                closeMenu(false);
+            }
+        });
+
         document.addEventListener('click', function (e) {
             if (!dropdown.hidden && !dropdown.contains(e.target) && !trigger.contains(e.target)) {
-                setOpen(false);
+                closeMenu(false);
             }
         });
 
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && !dropdown.hidden) {
-                setOpen(false);
-                trigger.focus();
+                e.preventDefault();
+                closeMenu(true);
             }
         });
     }
