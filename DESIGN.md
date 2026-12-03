@@ -34,10 +34,12 @@ Every foreground/background pairing below has been verified against **WCAG 2.1 A
 | `--ms-bg` | Page background (warm paper / deep slate) | `#F5F3EE` | `#101615` | Base canvas |
 | `--ms-surface` | Primary card, navbar, panel surface | `#FBFAF7` | `#161D1C` | Elevated 1 step |
 | `--ms-surface-2` | Subtle recessed surface (table headers, callouts, inputs) | `#EFECE5` | `#1D2625` | Recessed / subtle fill |
-| `--ms-border` | 1px hairline dividers, card & control borders | `#DAD6CB` | `#2A3533` | Structural hairline |
-| `--ms-border-strong` | Input borders on hover, table rules | `#BFB9AA` | `#3B4A47` | Control boundary |
+| `--ms-border` | 1px hairline dividers, card & panel borders | `#DAD6CB` | `#2A3533` | Structural hairline |
+| `--ms-border-strong` | Stronger decorative dividers & table rules | `#BFB9AA` | `#3B4A47` | Decorative / hover rule |
+| `--ms-border-control` | Interactive control borders (inputs, selects, textareas, segmented controls, secondary buttons) | `#888274` | `#627773` | Light: 3.66:1 (surface) / 3.45:1 (bg) / 3.24:1 (surface-2) · Dark: 3.59:1 (surface) / 3.84:1 (bg) / 3.25:1 (surface-2) |
 | `--ms-text` | Primary ink text | `#1B2220` | `#E9EEEC` | Light: 14.61:1 (bg) / 15.52:1 (surface) · Dark: 15.60:1 (bg) / 14.60:1 (surface) |
 | `--ms-text-muted` | Secondary copy, captions, labels, helper text | `#55605C` | `#9AA7A3` | Light: 5.89:1 (bg) / 6.26:1 (surface) · Dark: 7.35:1 (bg) / 6.87:1 (surface) |
+| `--ms-placeholder` | Placeholder text inside inputs, textareas, and chat composer (`opacity: 1`) | `#626E6A` | `#879591` | Light: 5.08:1 (surface) / 4.78:1 (bg) · Dark: 5.49:1 (surface) / 5.87:1 (bg) |
 | `--ms-primary` | Deep teal brand colour (primary CTA, links, active state) | `#0E6B63` | `#4DB6AC` | Light: 5.74:1 (bg) / 6.09:1 (surface) · Dark: 7.50:1 (bg) / 7.01:1 (surface) |
 | `--ms-primary-hover` | Primary hover / pressed state | `#0A524C` | `#7CCBC3` | Light: 9.04:1 w/ on-primary · Dark: 9.08:1 w/ on-primary |
 | `--ms-primary-soft` | Subtle primary tint (active nav pill, highlight) | `#E3F0EE` | `#142E2B` | Soft accent background |
@@ -120,7 +122,7 @@ All new components are prefixed with `.ms-` in `MEDISYNC-AI-main/style.css`. Eve
 2. **Form Controls (`.ms-input`, `.ms-select`, `.ms-textarea`, `.ms-check`, `.ms-radio`)**:
    - Always paired with a visible `<label class="ms-label" for="...">`, optional `.ms-help` helper text, and `.ms-error-text` (associated via `aria-describedby`, styled with `--ms-risk-high` + warning icon).
    - Grouped inside `.ms-field` and `.ms-fieldset` (with `.ms-legend`).
-   - Minimum `44px` height, `16px` font size (prevents iOS Safari auto-zoom), `6px` radius, `1px solid var(--ms-border-strong)`.
+   - Minimum `44px` height, `16px` font size (prevents iOS Safari auto-zoom), `6px` radius, `1px solid var(--ms-border-control)`, and `::placeholder` styled with `--ms-placeholder` at `opacity: 1`.
 3. **Cards & Panels (`.ms-card`, `.ms-panel`)**:
    - `.ms-card`: `--ms-surface` background, `1px solid var(--ms-border)`, `10px` radius, `24px` padding, no drop shadow.
    - `.ms-panel`: `--ms-surface-2` recessed surface for supplementary context or grouped summaries.
@@ -172,8 +174,9 @@ All new components are prefixed with `.ms-` in `MEDISYNC-AI-main/style.css`. Eve
 - **Landmarks:** `<header>`, `<nav aria-label="Primary">`, `<main id="main-content">`, `<footer>`.
 - **Active Navigation:** Marked with `aria-current="page"`.
 - **Focus Visibility:** `2px solid var(--ms-focus)` with `2px` offset on `:focus-visible` across all interactive elements.
+- **Control Borders & Placeholders:** Interactive form controls (`.ms-input`, `.ms-select`, `.ms-textarea`, `.ms-chat-input`, `.ms-segmented`) and `.ms-btn--secondary` use `--ms-border-control` (`#888274` light: 3.66:1 on surface / 3.45:1 on bg; `#627773` dark: 3.59:1 on surface / 3.84:1 on bg — WCAG 1.4.11 ≥ 3:1). Input and textarea placeholders use `--ms-placeholder` with `opacity: 1` (`#626E6A` light: 5.08:1 on surface; `#879591` dark: 5.49:1 on surface — WCAG 1.4.3 ≥ 4.5:1).
 - **Touch Targets:** Minimum `44px × 44px` on all buttons, links in navigation/drawers, and form controls.
-- **Mobile Drawer Keyboard Support:** Traps `Tab` / `Shift+Tab` focus while open, closes on `Escape`, backdrop click, or link click, and returns focus to the toggle button.
+- **Mobile Drawer Keyboard Support:** Full viewport height (`100dvh` with `100vh` fallback, scrollable if taller than the viewport), traps `Tab` / `Shift+Tab` focus while open, closes on `Escape`, backdrop click, or link click, and returns focus to the toggle button.
 
 ---
 

@@ -18,10 +18,12 @@
     --ms-surface-2: #EFECE5;
     --ms-border: #DAD6CB;
     --ms-border-strong: #BFB9AA;
+    --ms-border-control: #888274;
 
     /* Text */
     --ms-text: #1B2220;
     --ms-text-muted: #55605C;
+    --ms-placeholder: #626E6A;
 
     /* Brand */
     --ms-primary: #0E6B63;
@@ -97,9 +99,11 @@
     --ms-surface-2: #1D2625;
     --ms-border: #2A3533;
     --ms-border-strong: #3B4A47;
+    --ms-border-control: #627773;
 
     --ms-text: #E9EEEC;
     --ms-text-muted: #9AA7A3;
+    --ms-placeholder: #879591;
 
     --ms-primary: #4DB6AC;
     --ms-primary-hover: #7CCBC3;
@@ -529,7 +533,12 @@ body.ms-modal-open {
 
 .ms-drawer-panel {
     width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-height: 100vh;
     max-height: 100dvh;
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
     background-color: var(--ms-surface);
     border-bottom: 1px solid var(--ms-border);
@@ -765,7 +774,7 @@ body.ms-modal-open {
 .ms-btn--secondary {
     background-color: var(--ms-surface);
     color: var(--ms-text);
-    border-color: var(--ms-border-strong);
+    border-color: var(--ms-border-control);
 }
 
 .ms-btn--secondary:hover {
@@ -845,7 +854,7 @@ body.ms-modal-open {
     width: 100%;
     min-height: 44px;
     padding: var(--ms-space-2) var(--ms-space-3);
-    border: 1px solid var(--ms-border-strong);
+    border: 1px solid var(--ms-border-control);
     border-radius: var(--ms-radius-sm);
     background-color: var(--ms-surface);
     color: var(--ms-text);
@@ -854,6 +863,12 @@ body.ms-modal-open {
     line-height: 1.5;
     transition: border-color var(--ms-duration-fast) var(--ms-ease),
                 background-color var(--ms-duration-fast) var(--ms-ease);
+}
+
+.ms-input::placeholder,
+.ms-textarea::placeholder {
+    color: var(--ms-placeholder);
+    opacity: 1;
 }
 
 .ms-textarea {
@@ -1856,7 +1871,7 @@ body:has(.ms-auth-page) .ms-flash-region {
     gap: 4px;
     padding: 3px;
     background-color: var(--ms-surface-2);
-    border: 1px solid var(--ms-border-strong);
+    border: 1px solid var(--ms-border-control);
     border-radius: var(--ms-radius-sm);
 }
 
@@ -2208,13 +2223,18 @@ body:has(.ms-chat-page) .ms-footer {
     resize: none;
     overflow-y: auto;
     padding: 10px var(--ms-space-3);
-    border: 1px solid var(--ms-border-strong);
+    border: 1px solid var(--ms-border-control);
     border-radius: var(--ms-radius-sm);
     background-color: var(--ms-surface);
     color: var(--ms-text);
     font-family: var(--ms-font-sans);
     font-size: 1rem;
     line-height: 1.45;
+}
+
+.ms-chat-input::placeholder {
+    color: var(--ms-placeholder);
+    opacity: 1;
 }
 
 .ms-chat-input:focus-visible {
@@ -3268,19 +3288,19 @@ header:not(.ms-header) {
     object-fit: contain;
 }
 
-nav:not(.ms-nav) {
+nav:not(.ms-nav):not(.ms-drawer-nav) {
     display: flex;
     align-items: center;
 }
 
-nav:not(.ms-nav) ul {
+nav:not(.ms-nav):not(.ms-drawer-nav) ul {
     display: flex;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-nav:not(.ms-nav) a {
+nav:not(.ms-nav):not(.ms-drawer-nav) a {
     color: #333;
     text-decoration: none;
     font-weight: 500;
@@ -3289,7 +3309,7 @@ nav:not(.ms-nav) a {
     transition: color 0.3s ease;
 }
 
-nav:not(.ms-nav) a::after {
+nav:not(.ms-nav):not(.ms-drawer-nav) a::after {
     content: '';
     position: absolute;
     width: 0;
@@ -3301,11 +3321,11 @@ nav:not(.ms-nav) a::after {
     transform: translateX(-50%);
 }
 
-nav:not(.ms-nav) a:hover::after {
+nav:not(.ms-nav):not(.ms-drawer-nav) a:hover::after {
     width: 80%;
 }
 
-nav:not(.ms-nav) a:hover {
+nav:not(.ms-nav):not(.ms-drawer-nav) a:hover {
     color: var(--primary);
 }
 
