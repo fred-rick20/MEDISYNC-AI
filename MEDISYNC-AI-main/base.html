@@ -6,6 +6,7 @@
     <meta name="description" content="MediSync AI — Educational cancer risk assessment tools and health information assistant. Not a medical device.">
     <meta name="color-scheme" content="light dark">
     <title>{% block title %}MediSync AI{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('serve_static', path='assets/favicon.svg') }}">
     <script>
         (function () {
             try {
@@ -256,8 +257,8 @@
                         <li><a href="{{ url_for('ai_diagnosis') }}" class="ms-footer-link">AI Diagnosis</a></li>
                         <li><a href="{{ url_for('chat') }}" class="ms-footer-link">Chat</a></li>
                         <li><a href="{{ url_for('features') }}" class="ms-footer-link">Features</a></li>
-                        <li><a href="{{ url_for('solutions') }}" class="ms-footer-link">Solutions</a></li>
-                        <li><a href="{{ url_for('research') }}" class="ms-footer-link">Research</a></li>
+                        <li><a href="{{ url_for('solutions') }}" class="ms-footer-link">How it works</a></li>
+                        <li><a href="{{ url_for('research') }}" class="ms-footer-link">The models</a></li>
                         <li><a href="{{ url_for('blog') }}" class="ms-footer-link">Blog</a></li>
                         <li><a href="{{ url_for('about') }}" class="ms-footer-link">About</a></li>
                         <li><a href="{{ url_for('contact') }}" class="ms-footer-link">Contact</a></li>
