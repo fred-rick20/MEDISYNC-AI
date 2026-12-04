@@ -42,26 +42,26 @@ def inject_user():
         'user_name': session.get('user_name', None)
     }
 
-# Dictionary of algorithms and their accuracies
+# Dictionary of algorithms
 ALGORITHMS = {
-    'svm': {'name': 'Support Vector Machine', 'accuracy': '98%'},
-    'logistic': {'name': 'Logistic Regression', 'accuracy': '85%'},
-    'random_forest': {'name': 'Random Forest', 'accuracy': '88%'}
+    'svm': {'name': 'Support Vector Machine'},
+    'logistic': {'name': 'Logistic Regression'},
+    'random_forest': {'name': 'Random Forest'}
 }
 
 # Available algorithms for each model
 LUNG_CANCER_ALGORITHMS = {
-    'logistic': {'name': 'Logistic Regression', 'accuracy': '95%'},
-    'random_forest': {'name': 'Random Forest', 'accuracy': '97%'}
+    'logistic': {'name': 'Logistic Regression'},
+    'random_forest': {'name': 'Random Forest'}
 }
 
 BREAST_CANCER_ALGORITHMS = {
-    'svm_rbf': {'name': 'SVM (RBF Kernel)', 'accuracy': '96.49%'},
-    'svm_linear': {'name': 'SVM (Linear Kernel)', 'accuracy': '99.12%'},
-    'knn': {'name': 'K-Nearest Neighbors', 'accuracy': '94.74%'},
-    'decision_tree': {'name': 'Decision Tree', 'accuracy': '88.60%'},
-    'random_forest': {'name': 'Random Forest', 'accuracy': '98.25%'},
-    'logistic': {'name': 'Logistic Regression', 'accuracy': '96.49%'}
+    'svm_rbf': {'name': 'SVM (RBF Kernel)'},
+    'svm_linear': {'name': 'SVM (Linear Kernel)'},
+    'knn': {'name': 'K-Nearest Neighbors'},
+    'decision_tree': {'name': 'Decision Tree'},
+    'random_forest': {'name': 'Random Forest'},
+    'logistic': {'name': 'Logistic Regression'}
 }
 
 # Update database connection to use absolute path
@@ -596,11 +596,6 @@ def submit_feedback():
     except Exception:
         logger.error("Feedback submission database error")
         return jsonify({'ok': False, 'error': 'Could not save your feedback. Please try again.'}), 500
-
-@app.route('/settings')
-@login_required
-def settings():
-    return render_template('settings.html')
 
 @app.route('/chat')
 @login_required

@@ -263,7 +263,9 @@
                 <nav aria-label="Footer">
                     <ul class="ms-footer-nav">
                         <li><a href="{{ url_for('ai_diagnosis') }}" class="ms-footer-link">AI Diagnosis</a></li>
+                        {% if is_authenticated %}
                         <li><a href="{{ url_for('chat') }}" class="ms-footer-link">Chat</a></li>
+                        {% endif %}
                         <li><a href="{{ url_for('features') }}" class="ms-footer-link">Features</a></li>
                         <li><a href="{{ url_for('solutions') }}" class="ms-footer-link">How it works</a></li>
                         <li><a href="{{ url_for('research') }}" class="ms-footer-link">The models</a></li>
