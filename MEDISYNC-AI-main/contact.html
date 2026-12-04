@@ -1,352 +1,240 @@
 {% extends "base.html" %}
 
-{% block title %}Contact Us - MediSync AI{% endblock %}
+{% block title %}Contact — MediSync{% endblock %}
 
-{% block extra_css %}
-<style>
-    .contact-hero {
-        position: relative;
-        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/hero.png');
-        background-size: cover;
-        background-position: center;
-        min-height: 50vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        color: white;
-        padding: 80px 20px;
-    }
-
-    .contact-hero-content {
-        max-width: 800px;
-        margin: 0 auto;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .contact-hero h1 {
-        font-size: 3.5rem;
-        margin-bottom: 20px;
-        font-weight: 700;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-    }
-
-    .contact-hero p {
-        font-size: 1.3rem;
-        line-height: 1.6;
-        opacity: 0.9;
-        max-width: 600px;
-        margin: 0 auto;
-        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-    }
-
-    .contact-section {
-        background: #f8f9fa;
-        padding: 100px 0;
-        position: relative;
-        margin-top: -50px;
-    }
-
-    .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-
-    .contact-grid {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        gap: 40px;
-    }
-
-    .contact-info {
-        background: white;
-        padding: 40px;
-        border-radius: 15px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .contact-info h2 {
-        color: #2c3e50;
-        font-size: 1.8rem;
-        margin-bottom: 30px;
-        font-weight: 600;
-    }
-
-    .contact-item {
-        margin-bottom: 25px;
-        transition: all 0.3s ease;
-        padding: 15px;
-        border-radius: 10px;
-    }
-
-    .contact-item:hover {
-        background: rgba(0,176,155,0.05);
-        transform: translateX(5px);
-    }
-
-    .contact-item h3 {
-        color: #2c3e50;
-        font-size: 1.2rem;
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-weight: 600;
-    }
-
-    .contact-item p {
-        color: #666;
-        line-height: 1.6;
-        font-size: 1.05rem;
-        margin-left: 32px;
-    }
-
-    .contact-item i {
-        color: #00b09b;
-        font-size: 1.4rem;
-        width: 20px;
-        text-align: center;
-    }
-
-    .contact-form {
-        background: white;
-        padding: 40px;
-        border-radius: 15px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        animation: fadeInUp 1s ease-out 0.2s backwards;
-    }
-
-    .contact-form h2 {
-        color: #2c3e50;
-        font-size: 1.8rem;
-        margin-bottom: 30px;
-        font-weight: 600;
-    }
-
-    .form-group {
-        margin-bottom: 25px;
-    }
-
-    .form-group label {
-        display: block;
-        color: #2c3e50;
-        margin-bottom: 8px;
-        font-weight: 500;
-        font-size: 1.05rem;
-    }
-
-    .form-control {
-        width: 100%;
-        padding: 12px 15px;
-        border: 1px solid rgba(0,0,0,0.1);
-        border-radius: 8px;
-        font-size: 1rem;
-        transition: all 0.3s ease;
-        background: #f8f9fa;
-    }
-
-    .form-control:focus {
-        outline: none;
-        border-color: #00b09b;
-        box-shadow: 0 0 0 2px rgba(0,176,155,0.1);
-        background: white;
-    }
-
-    textarea.form-control {
-        height: 150px;
-        resize: vertical;
-    }
-
-    .submit-button {
-        background: linear-gradient(135deg, #00b09b, #96c93d);
-        color: white;
-        border: none;
-        padding: 15px 40px;
-        border-radius: 30px;
-        font-size: 1.1rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .submit-button i {
-        font-size: 0.9em;
-        transition: transform 0.3s ease;
-    }
-
-    .submit-button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-    }
-
-    .submit-button:hover i {
-        transform: translateX(5px);
-    }
-
-    .success-message {
-        background: #f0fff4;
-        color: #00b09b;
-        padding: 15px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-        font-size: 0.95rem;
-        border-left: 4px solid #00b09b;
-        display: none;
-        animation: fadeInUp 0.5s ease-out;
-    }
-
-    .error-message {
-        background: #fff5f5;
-        color: #e74c3c;
-        padding: 15px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-        font-size: 0.95rem;
-        border-left: 4px solid #e74c3c;
-        display: none;
-        animation: fadeInUp 0.5s ease-out;
-    }
-
-    .success-message.show,
-    .error-message.show {
-        display: block;
-    }
-
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @media (max-width: 768px) {
-        .contact-hero h1 {
-            font-size: 2.5rem;
-        }
-
-        .contact-hero p {
-            font-size: 1.1rem;
-        }
-
-        .contact-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .contact-form, .contact-info {
-            padding: 30px;
-        }
-
-        .contact-item {
-            padding: 12px;
-        }
-
-        .contact-item:hover {
-            transform: none;
-        }
-
-        .submit-button {
-            width: 100%;
-            justify-content: center;
-        }
-    }
-</style>
-{% endblock %}
+{% block extra_css %}{% endblock %}
 
 {% block content %}
-<section class="contact-hero">
-    <div class="contact-hero-content">
-        <h1>Get in Touch</h1>
-        <p>Have questions or want to learn more? We're here to help you with any inquiries about our AI healthcare solutions.</p>
+<div class="ms-container ms-contact-page">
+    <div class="ms-page-header ms-hub-intro">
+        <span class="ms-eyebrow">Contact</span>
+        <h1 class="ms-h1">Send a message</h1>
+        <p class="ms-lead">
+            Use this form to share questions, suggestions, or comments about the MediSync project.
+        </p>
     </div>
-</section>
 
-<section class="contact-section">
-    <div class="container">
-        <div class="contact-grid">
-            <div class="contact-info">
-                <h2>Contact Information</h2>
-                <div class="contact-item">
-                    <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
-                    <p>VERITAS UNIVERSITY ABUJA</p>
-                </div>
-                <div class="contact-item">
-                    <h3><i class="fas fa-phone"></i> Phone</h3>
-                    <p>Phone: available on request</p>
-                </div>
-                <div class="contact-item">
-                    <h3><i class="fas fa-envelope"></i> Email</h3>
-                    <p>contact@medisync.ai</p>
-                </div>
-                <div class="contact-item">
-                    <h3><i class="fab fa-instagram"></i> Instagram</h3>
-                    <p><a href="https://www.instagram.com/medisync?igsh=MTR0ZGRyMDlldzJxNg%3D%3D&utm_source=qr" target="_blank" style="color:#E1306C; text-decoration:underline;">@medisync</a></p>
-                </div>
-                <div class="contact-item">
-                    <h3><i class="fas fa-clock"></i> Business Hours</h3>
-                    <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 2:00 PM<br>Sunday: Closed</p>
-                </div>
+    <section class="ms-card ms-contact-card" aria-labelledby="contact-form-heading">
+        <h2 id="contact-form-heading" class="ms-h3">Message form</h2>
+
+        <div id="contactAlerts" class="ms-auth-alerts" aria-live="polite">
+            {% if success %}
+            <div class="ms-alert ms-alert--success" role="status">
+                <svg class="ms-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <div>{{ success }}</div>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="ms-alert ms-alert--error" role="alert">
+                <svg class="ms-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div>{{ error }}</div>
+            </div>
+            {% endif %}
+
+            <div id="contactStatusSuccess" class="ms-alert ms-alert--success" role="status" hidden>
+                <svg class="ms-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <div id="contactStatusSuccessText"></div>
             </div>
 
-            <div class="contact-form">
-                <h2>Send Us a Message</h2>
-                {% if success %}
-                <div class="success-message show">{{ success }}</div>
-                {% endif %}
-                {% if error %}
-                <div class="error-message show">{{ error }}</div>
-                {% endif %}
-                <form action="{{ url_for('contact') }}" method="POST" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Full Name</label>
-                        <input type="text" id="name" name="name" class="form-control" required placeholder="Enter your full name">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" class="form-control" required placeholder="Enter your email address">
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" class="form-control" required placeholder="What is your message about?">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" class="form-control" required placeholder="Type your message here..."></textarea>
-                    </div>
-                    <button type="submit" class="submit-button">
-                        Send Message
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </form>
+            <div id="contactStatusError" class="ms-alert ms-alert--error" role="alert" hidden>
+                <svg class="ms-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div id="contactStatusErrorText"></div>
             </div>
         </div>
-    </div>
-</section>
+
+        <form action="{{ url_for('contact') }}" method="POST" id="contactForm" class="ms-contact-form" novalidate>
+            <div class="ms-contact-row">
+                <div class="ms-field">
+                    <label for="name" class="ms-label">Full name</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           class="ms-input"
+                           autocomplete="name"
+                           required>
+                    <span id="name-error" class="ms-error-text" role="alert" hidden></span>
+                </div>
+
+                <div class="ms-field">
+                    <label for="email" class="ms-label">Email address</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           class="ms-input"
+                           autocomplete="email"
+                           inputmode="email"
+                           required>
+                    <span id="email-error" class="ms-error-text" role="alert" hidden></span>
+                </div>
+            </div>
+
+            <div class="ms-field">
+                <label for="subject" class="ms-label">Subject</label>
+                <input type="text"
+                       id="subject"
+                       name="subject"
+                       class="ms-input"
+                       required>
+                <span id="subject-error" class="ms-error-text" role="alert" hidden></span>
+            </div>
+
+            <div class="ms-field">
+                <label for="message" class="ms-label">Message</label>
+                <textarea id="message"
+                          name="message"
+                          class="ms-textarea"
+                          rows="5"
+                          required></textarea>
+                <span id="message-error" class="ms-error-text" role="alert" hidden></span>
+            </div>
+
+            <div class="ms-contact-actions">
+                <button type="submit" id="contactSubmit" class="ms-btn ms-btn--primary">
+                    <span class="ms-spinner" id="contactSpinner" hidden aria-hidden="true"></span>
+                    <span id="contactSubmitLabel">Send message</span>
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}
 
 {% block extra_js %}
 <script>
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const subject = document.getElementById('subject').value;
-        const message = document.getElementById('message').value;
-        const errorMessage = document.querySelector('.error-message');
-        
-        if (!name || !email || !subject || !message) {
-            e.preventDefault();
-            errorMessage.textContent = 'Please fill in all fields';
-            errorMessage.classList.add('show');
+(function () {
+    'use strict';
+
+    var form = document.getElementById('contactForm');
+    var nameInput = document.getElementById('name');
+    var emailInput = document.getElementById('email');
+    var subjectInput = document.getElementById('subject');
+    var messageInput = document.getElementById('message');
+    var submitBtn = document.getElementById('contactSubmit');
+    var submitLabel = document.getElementById('contactSubmitLabel');
+    var spinner = document.getElementById('contactSpinner');
+    var successBox = document.getElementById('contactStatusSuccess');
+    var successText = document.getElementById('contactStatusSuccessText');
+    var errorBox = document.getElementById('contactStatusError');
+    var errorText = document.getElementById('contactStatusErrorText');
+
+    function setFieldError(input, msg) {
+        var errorId = input.id + '-error';
+        var el = document.getElementById(errorId);
+        if (el) {
+            el.textContent = msg;
+            el.hidden = false;
+            input.setAttribute('aria-describedby', errorId);
+        }
+        input.classList.add('ms-input--error');
+        input.setAttribute('aria-invalid', 'true');
+    }
+
+    function clearFieldError(input) {
+        var el = document.getElementById(input.id + '-error');
+        if (el) {
+            el.textContent = '';
+            el.hidden = true;
+        }
+        input.classList.remove('ms-input--error');
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+    }
+
+    function hideAlerts() {
+        successBox.hidden = true;
+        errorBox.hidden = true;
+        successText.textContent = '';
+        errorText.textContent = '';
+    }
+
+    function setSubmitting(submitting) {
+        submitBtn.disabled = submitting;
+        submitBtn.setAttribute('aria-busy', submitting ? 'true' : 'false');
+        spinner.hidden = !submitting;
+        submitLabel.textContent = submitting ? 'Sending\u2026' : 'Send message';
+    }
+
+    [nameInput, emailInput, subjectInput, messageInput].forEach(function (field) {
+        field.addEventListener('input', function () {
+            clearFieldError(field);
+        });
+    });
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideAlerts();
+
+        var firstInvalid = null;
+
+        if (!nameInput.value.trim()) {
+            setFieldError(nameInput, 'Please enter your name.');
+            firstInvalid = firstInvalid || nameInput;
+        }
+        if (!emailInput.value.trim()) {
+            setFieldError(emailInput, 'Please enter your email address.');
+            firstInvalid = firstInvalid || emailInput;
+        } else if (!emailInput.checkValidity()) {
+            setFieldError(emailInput, 'Please enter a valid email address.');
+            firstInvalid = firstInvalid || emailInput;
+        }
+        if (!subjectInput.value.trim()) {
+            setFieldError(subjectInput, 'Please enter a subject.');
+            firstInvalid = firstInvalid || subjectInput;
+        }
+        if (!messageInput.value.trim()) {
+            setFieldError(messageInput, 'Please enter a message.');
+            firstInvalid = firstInvalid || messageInput;
+        }
+
+        if (firstInvalid) {
+            firstInvalid.focus();
             return;
         }
+
+        setSubmitting(true);
+        try {
+            var response = await fetch(form.getAttribute('action'), {
+                method: form.getAttribute('method') || 'POST',
+                body: new FormData(form)
+            });
+
+            if (response.ok && !response.redirected) {
+                successText.textContent = 'Your message has been sent.';
+                successBox.hidden = false;
+                form.reset();
+            } else {
+                var serverError = 'Your message could not be sent. Please try again.';
+                try {
+                    var errData = await response.json();
+                    if (errData && typeof errData.error === 'string' && errData.error.trim()) {
+                        serverError = errData.error.trim();
+                    }
+                } catch (parseErr) {}
+                errorText.textContent = serverError;
+                errorBox.hidden = false;
+            }
+        } catch (err) {
+            errorText.textContent = 'Your message could not be sent. Please try again.';
+            errorBox.hidden = false;
+        } finally {
+            setSubmitting(false);
+        }
     });
+})();
 </script>
-{% endblock %}
 {% endblock %}

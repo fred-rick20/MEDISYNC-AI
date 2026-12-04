@@ -1,136 +1,150 @@
 {% extends "base.html" %}
 
-{% block title %}AI Diagnosis Tools - MediSync AI{% endblock %}
+{% block title %}AI Diagnosis — MediSync{% endblock %}
 
-{% block extra_css %}
-<style>
-    .tools-container {
-        max-width: 1200px;
-        margin: 40px auto;
-        padding: 0 20px;
-    }
-
-    .tools-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 30px;
-        margin-top: 40px;
-    }
-
-    .tool-card {
-        background: white;
-        border-radius: 15px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-        transition: transform 0.3s ease;
-    }
-
-    .tool-card:hover {
-        transform: translateY(-5px);
-    }
-
-    .tool-image {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-    }
-
-    .tool-content {
-        padding: 25px;
-    }
-
-    .tool-title {
-        font-size: 24px;
-        color: var(--primary);
-        margin-bottom: 15px;
-    }
-
-    .tool-description {
-        color: #666;
-        margin-bottom: 20px;
-        line-height: 1.6;
-    }
-
-    .tool-button {
-        display: inline-block;
-        padding: 12px 25px;
-        background: var(--gradient-1);
-        color: white;
-        text-decoration: none;
-        border-radius: 5px;
-        font-weight: 500;
-        transition: all 0.3s ease;
-    }
-
-    .tool-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .accuracy-badge {
-        display: inline-block;
-        padding: 5px 10px;
-        background: #e5ffe5;
-        color: #27ae60;
-        border-radius: 15px;
-        font-size: 14px;
-        margin-bottom: 15px;
-    }
-
-    .username {
-        color: var(--primary);
-        font-weight: 500;
-        padding: 10px 15px;
-    }
-
-    .login-button {
-        background: var(--gradient-1);
-        color: white !important;
-        padding: 8px 16px !important;
-        border-radius: 5px;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .login-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .login-button::after {
-        display: none;
-    }
-</style>
-{% endblock %}
+{% block extra_css %}{% endblock %}
 
 {% block content %}
-<section class="features-hero">
-    <div class="features-content">
-        <h1>AI Diagnosis Tools</h1>
-        <p>Choose from our advanced AI-powered diagnostic tools for accurate health risk assessments.</p>
-    </div>
-</section>
-
-<section class="tools-container">
-    <div class="tools-grid">
-        <div class="tool-card">
-            <img src="{{ url_for('serve_static', path='assets/lung.jpg') }}" alt="Lung Cancer Assessment" class="tool-image">
-            <div class="tool-content">
-                <div class="accuracy-badge">98% Accuracy</div>
-                <h2 class="tool-title">Lung Cancer Risk Assessment</h2>
-                <p class="tool-description">Evaluate your risk of lung cancer using our advanced AI model that analyzes various symptoms and lifestyle factors.</p>
-                <a href="{{ url_for('lung_cancer_prediction') }}" class="tool-button">Start Assessment</a>
-            </div>
-        </div>
-
-        <div class="tool-card">
-            <img src="{{ url_for('serve_static', path='assets/female-breast-anatomy.jpg') }}" alt="Breast Cancer Assessment" class="tool-image">
-            <div class="tool-content">
-                <div class="accuracy-badge">96% Accuracy</div>
-                <h2 class="tool-title">Breast Cancer Risk Assessment</h2>
-                <p class="tool-description">Get a comprehensive breast cancer risk evaluation based on diagnostic measurements using state-of-the-art machine learning.</p>
-                <a href="{{ url_for('breast_cancer_prediction') }}" class="tool-button">Start Assessment</a>
-            </div>
+<div class="ms-container ms-hub-page">
+    <div class="ms-page-header ms-hub-intro">
+        <span class="ms-eyebrow">Preliminary Risk Screening</span>
+        <h1 class="ms-h1">Risk assessment tools</h1>
+        <p class="ms-lead">
+            Select a structured form below to explore how symptom or measurement inputs map to a preliminary risk estimate.
+        </p>
+        <div class="ms-disclaimer" role="note">
+            <svg class="ms-disclaimer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Educational screening estimates only, not a medical diagnosis. Always consult a qualified healthcare professional about your health.</span>
         </div>
     </div>
-</section>
-{% endblock %} 
+
+    <section aria-labelledby="hub-tools-heading">
+        <h2 id="hub-tools-heading" class="ms-sr-only">Available assessment tools</h2>
+        <div class="ms-hub-grid">
+            <article class="ms-card ms-tool-card">
+                <div class="ms-tool-card-top">
+                    <div class="ms-tool-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v10"></path>
+                            <path d="M12 10c-2.5 0-5 2-5.5 5.5-.3 2 .8 3.5 2.5 3.5 1.8 0 3-1.5 3-3.5"></path>
+                            <path d="M12 10c2.5 0 5 2 5.5 5.5.3 2-.8 3.5-2.5 3.5-1.8 0-3-1.5-3-3.5"></path>
+                        </svg>
+                    </div>
+                    <h2 class="ms-h2">Lung cancer risk check</h2>
+                    <p class="ms-tool-desc">
+                        Answer a short demographic and symptom questionnaire to generate a preliminary lung cancer risk estimate.
+                    </p>
+                </div>
+
+                <dl class="ms-tool-specs">
+                    <div class="ms-tool-spec-row">
+                        <dt>Inputs required</dt>
+                        <dd>15 fields (age, gender, 13 symptoms)</dd>
+                    </div>
+                    <div class="ms-tool-spec-row">
+                        <dt>Input format</dt>
+                        <dd>Numeric age &amp; yes/no selections</dd>
+                    </div>
+                    <div class="ms-tool-spec-row">
+                        <dt>Result type</dt>
+                        <dd>Low or high risk estimate</dd>
+                    </div>
+                </dl>
+
+                <div class="ms-tool-card-footer">
+                    <a href="{{ url_for('lung_cancer_prediction') }}" class="ms-btn ms-btn--primary">
+                        Start lung cancer check
+                    </a>
+                </div>
+            </article>
+
+            <article class="ms-card ms-tool-card">
+                <div class="ms-tool-card-top">
+                    <div class="ms-tool-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line x1="12" y1="2" x2="12" y2="4"></line>
+                            <line x1="12" y1="20" x2="12" y2="22"></line>
+                            <line x1="2" y1="12" x2="4" y2="12"></line>
+                            <line x1="20" y1="12" x2="22" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h2 class="ms-h2">Breast cancer risk check</h2>
+                    <p class="ms-tool-desc">
+                        Enter cell-nucleus measurements from biopsy data and choose a classification model for a preliminary estimate.
+                    </p>
+                </div>
+
+                <dl class="ms-tool-specs">
+                    <div class="ms-tool-spec-row">
+                        <dt>Inputs required</dt>
+                        <dd>30 numeric measurements</dd>
+                    </div>
+                    <div class="ms-tool-spec-row">
+                        <dt>Model choices</dt>
+                        <dd>6 classification algorithms</dd>
+                    </div>
+                    <div class="ms-tool-spec-row">
+                        <dt>Result type</dt>
+                        <dd>Benign or malignant estimate</dd>
+                    </div>
+                </dl>
+
+                <div class="ms-tool-card-footer">
+                    <a href="{{ url_for('breast_cancer_prediction') }}" class="ms-btn ms-btn--primary">
+                        Start breast cancer check
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="ms-steps-section" aria-labelledby="how-it-works-heading">
+        <div class="ms-section-header">
+            <span class="ms-eyebrow">Process</span>
+            <h2 id="how-it-works-heading" class="ms-h2">How it works</h2>
+        </div>
+
+        <ol class="ms-steps-grid">
+            <li class="ms-step-item">
+                <span class="ms-step-num" aria-hidden="true">01</span>
+                <h3 class="ms-step-title">Enter your details</h3>
+                <p class="ms-step-text">
+                    Fill in the symptom questions or numeric measurements requested by the tool you choose.
+                </p>
+            </li>
+            <li class="ms-step-item">
+                <span class="ms-step-num" aria-hidden="true">02</span>
+                <h3 class="ms-step-title">Get an estimate</h3>
+                <p class="ms-step-text">
+                    View a preliminary risk estimate with a confidence figure, automatically recorded in your profile history.
+                </p>
+            </li>
+            <li class="ms-step-item">
+                <span class="ms-step-num" aria-hidden="true">03</span>
+                <h3 class="ms-step-title">Talk to a professional</h3>
+                <p class="ms-step-text">
+                    Use the output as educational context only and discuss any symptoms or questions with a qualified clinician.
+                </p>
+            </li>
+        </ol>
+    </section>
+
+    <aside class="ms-panel ms-hub-chat-strip" aria-label="Health assistant chat">
+        <div class="ms-hub-chat-copy">
+            <h2 class="ms-hub-chat-title">Have a general health question instead?</h2>
+            <p class="ms-hub-chat-text">
+                Use the educational health assistant chat to ask about medical terminology or general wellness topics.
+            </p>
+        </div>
+        <a href="{{ url_for('chat') }}" class="ms-btn ms-btn--secondary">Open health chat</a>
+    </aside>
+</div>
+{% endblock %}
+
+{% block extra_js %}{% endblock %}
