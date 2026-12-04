@@ -52,14 +52,21 @@ Tested with Python 3.11.
    pip install -r requirements.txt
    ```
 
-3. Create a `.env` file in the repository root (you can copy `.env.example`) and set your Hugging Face key if you want live chat replies:
+3. Create a `.env` file in the repository root (you can copy `.env.example`) and configure any environment variables you need:
 
    ```env
    HF_API_KEY=your_huggingface_token_here
    HF_MODEL=
+   SECRET_KEY=
+   FLASK_DEBUG=
+   HOST=
+   SESSION_COOKIE_SECURE=
    ```
 
-   Live chat replies require a valid `HF_API_KEY` with Inference Providers permission and available credits. Without a key or credits, the rest of the application still runs and the chat returns a fallback notice.
+   - Live chat replies require a valid `HF_API_KEY` with Inference Providers permission and available credits. Without a key or credits, the rest of the application still runs and the chat returns a fallback notice.
+   - Set `SECRET_KEY` to a long random value for any real deployment so sessions persist across restarts.
+   - Debug mode is off by default. Set `FLASK_DEBUG=1` (or `true`) only for local development.
+   - Set `HOST` only if you need to bind to an address other than `127.0.0.1`, and set `SESSION_COOKIE_SECURE=true` when serving behind HTTPS.
 
 4. Start the Flask application:
 
@@ -67,7 +74,7 @@ Tested with Python 3.11.
    python app.py
    ```
 
-   On startup, `init_db()` creates the local SQLite database (`users.db`) automatically. Open `http://127.0.0.1:5000` in your browser.
+   On startup, `init_db()` creates the local SQLite database (`users.db`) automatically. By default the server binds to `127.0.0.1` on port `5000` with debug mode off; open `http://127.0.0.1:5000` in your browser.
 
    - **Public routes**: `/`, `/features`, `/about`, `/solutions`, `/research`, `/blog`, `/login`, `/signup`.
    - **Account-required routes**: `/ai-diagnosis`, `/lung-cancer-prediction`, `/breast-cancer-prediction`, `/chat`, `/profile`, `/contact`, and the form/API POST endpoints (`/predict_lung_cancer`, `/predict_breast_cancer`, `/api/chat`, `/api/chat/clear`, `/feedback`).
@@ -100,7 +107,7 @@ python -m unittest discover -s tests -v
 
 - **Educational use only**: Results are model estimates and not a medical diagnosis.
 - **Small datasets and no published evaluation**: Both models are trained on small tabular datasets and no formal evaluation results are published here.
-- **Not hardened for public hosting**: The application does not yet include CSRF tokens or login rate limiting, generates a new random secret key on each restart, and uses development defaults (`DEBUG = True`) unsuitable for public deployment.
+- **Partial hosting hardening**: Debug mode is off by default and `POST /login` includes an in-memory rate limiter (5 failed attempts per 15 minutes per IP and email, per process, resetting on restart), but there are still no CSRF tokens yet and `SECRET_KEY` must be configured via the environment for persistent sessions.
 
 ## Team
 

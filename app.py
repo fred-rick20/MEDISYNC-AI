@@ -7,6 +7,7 @@ from functools import wraps
 import sqlite3
 import secrets
 import re
+import time
 from Model.lung_cancer.predict_clean import predict_lung_cancer
 from Model.breast_cancer.model import predict as predict_breast_cancer
 from datetime import datetime
@@ -27,12 +28,78 @@ app = Flask(__name__,
     template_folder=STATIC_DIR
 )
 
-app.secret_key = secrets.token_hex(16) 
+def _is_debug_enabled():
+    return os.getenv('FLASK_DEBUG', '').strip().lower() in ('1', 'true')
+
+
+def _load_secret_key():
+    key = os.getenv('SECRET_KEY', '').strip()
+    if key:
+        return key
+    print(
+        "WARNING: SECRET_KEY is not set; using a temporary random key. "
+        "Sessions will reset on every restart — set SECRET_KEY for any real deployment."
+    )
+    return secrets.token_hex(16)
+
+
+app.secret_key = _load_secret_key()
 app.config['SESSION_COOKIE_SECURE'] = os.getenv('SESSION_COOKIE_SECURE', 'False').lower() in ('true', '1', 'yes')
-app.config['SESSION_COOKIE_HTTPONLY'] = True  
+app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
-app.config['PERMANENT_SESSION_LIFETIME'] = 3600 
-app.config['DEBUG'] = True  
+app.config['PERMANENT_SESSION_LIFETIME'] = 3600
+app.config['DEBUG'] = _is_debug_enabled()
+
+
+@app.after_request
+def add_security_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    return response
+
+
+# Per-process in-memory login rate limiter (resets on server restart).
+LOGIN_RATE_LIMIT_MAX_ATTEMPTS = 5
+LOGIN_RATE_LIMIT_WINDOW_SECONDS = 15 * 60
+LOGIN_RATE_LIMIT_MAX_KEYS = 1000
+_login_attempts = {}
+_login_clock = time.monotonic
+
+
+def _prune_login_attempts(now):
+    cutoff = now - LOGIN_RATE_LIMIT_WINDOW_SECONDS
+    expired = []
+    for k, timestamps in _login_attempts.items():
+        recent = [t for t in timestamps if t > cutoff]
+        if recent:
+            _login_attempts[k] = recent
+        else:
+            expired.append(k)
+    for k in expired:
+        del _login_attempts[k]
+    while len(_login_attempts) > LOGIN_RATE_LIMIT_MAX_KEYS:
+        oldest_key = min(_login_attempts, key=lambda k: _login_attempts[k][-1])
+        del _login_attempts[oldest_key]
+
+
+def _login_rate_key(email):
+    client_ip = (request.remote_addr or 'unknown').strip()
+    return (client_ip, (email or '').strip().lower())
+
+
+def _is_login_rate_limited(key, now):
+    _prune_login_attempts(now)
+    return len(_login_attempts.get(key, ())) >= LOGIN_RATE_LIMIT_MAX_ATTEMPTS
+
+
+def _record_failed_login(key, now):
+    _prune_login_attempts(now)
+    _login_attempts.setdefault(key, []).append(now)
+
+
+def _clear_failed_logins(key):
+    _login_attempts.pop(key, None)
 
 # Context processor to make user info available to all templates
 @app.context_processor
@@ -199,6 +266,17 @@ def login():
         if not email or not password:
             return render_template('login.html', error="Email and password are required")
 
+        now = _login_clock()
+        rate_key = _login_rate_key(email)
+        if _is_login_rate_limited(rate_key, now):
+            return (
+                render_template(
+                    'login.html',
+                    error="Too many failed attempts. Please wait a few minutes and try again.",
+                ),
+                429,
+            )
+
         try:
             conn = get_db_connection()
             c = conn.cursor()
@@ -207,6 +285,7 @@ def login():
             conn.close()
 
             if user and check_password_hash(user[4], password):
+                _clear_failed_logins(rate_key)
                 session.clear()
                 session['user_id'] = user[0]
                 session['user_name'] = f"{user[1]} {user[2]}"
@@ -217,6 +296,7 @@ def login():
                 next_page = request.args.get('next')
                 return redirect(next_page or url_for('home'))
             else:
+                _record_failed_login(rate_key, now)
                 return render_template('login.html', error="Invalid email or password")
 
         except Exception as e:
@@ -682,4 +762,5 @@ def internal_server_error(e):
 init_db()
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    host = os.getenv('HOST', '127.0.0.1').strip() or '127.0.0.1'
+    app.run(host=host, debug=_is_debug_enabled())
