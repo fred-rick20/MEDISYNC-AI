@@ -6,6 +6,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 import sqlite3
 import secrets
+import re
 from Model.lung_cancer.predict_clean import predict_lung_cancer
 from Model.breast_cancer.model import predict as predict_breast_cancer
 from datetime import datetime
@@ -100,6 +101,21 @@ def init_db():
                     sender TEXT,
                     message TEXT,
                     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (user_id) REFERENCES users (id))''')
+        c.execute('''CREATE TABLE IF NOT EXISTS contact_messages
+                    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    name TEXT NOT NULL,
+                    email TEXT NOT NULL,
+                    subject TEXT NOT NULL,
+                    message TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (user_id) REFERENCES users (id))''')
+        c.execute('''CREATE TABLE IF NOT EXISTS feedback
+                    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    message TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                     FOREIGN KEY (user_id) REFERENCES users (id))''')
         conn.commit()
         conn.close()
@@ -502,10 +518,82 @@ def solutions():
 def research():
     return render_template('research.html')
 
-@app.route('/contact')
+EMAIL_PATTERN = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+
+@app.route('/contact', methods=['GET', 'POST'])
 @login_required
 def contact():
-    return render_template('contact.html')
+    if request.method == 'GET':
+        return render_template('contact.html')
+
+    payload = request.get_json(silent=True) if request.is_json else request.form
+    payload = payload or {}
+
+    name = str(payload.get('name', '') or '').strip()
+    email = str(payload.get('email', '') or '').strip()
+    subject = str(payload.get('subject', '') or '').strip()
+    message = str(payload.get('message', '') or '').strip()
+
+    if not name:
+        return jsonify({'ok': False, 'field': 'name', 'error': 'Please enter your name.'}), 400
+    if len(name) > 100:
+        return jsonify({'ok': False, 'field': 'name', 'error': 'Name must be 100 characters or fewer.'}), 400
+    if not email:
+        return jsonify({'ok': False, 'field': 'email', 'error': 'Please enter your email address.'}), 400
+    if len(email) > 254 or not EMAIL_PATTERN.match(email):
+        return jsonify({'ok': False, 'field': 'email', 'error': 'Please enter a valid email address.'}), 400
+    if not subject:
+        return jsonify({'ok': False, 'field': 'subject', 'error': 'Please enter a subject.'}), 400
+    if len(subject) > 150:
+        return jsonify({'ok': False, 'field': 'subject', 'error': 'Subject must be 150 characters or fewer.'}), 400
+    if not message:
+        return jsonify({'ok': False, 'field': 'message', 'error': 'Please enter a message.'}), 400
+    if len(message) > 2000:
+        return jsonify({'ok': False, 'field': 'message', 'error': 'Message must be 2000 characters or fewer.'}), 400
+
+    try:
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute(
+            'INSERT INTO contact_messages (user_id, name, email, subject, message) VALUES (?, ?, ?, ?, ?)',
+            (session['user_id'], name, email, subject, message)
+        )
+        conn.commit()
+        conn.close()
+        return jsonify({'ok': True, 'message': 'Your message has been sent.'}), 200
+    except Exception:
+        logger.error("Contact submission database error")
+        return jsonify({'ok': False, 'error': 'Your message could not be sent. Please try again.'}), 500
+
+@app.route('/feedback', methods=['POST'])
+@login_required
+def submit_feedback():
+    payload = request.get_json(silent=True) if request.is_json else request.form
+    payload = payload or {}
+
+    raw = payload.get('feedback')
+    if raw is None:
+        raw = payload.get('message', '')
+    message = str(raw or '').strip()
+
+    if not message:
+        return jsonify({'ok': False, 'field': 'feedback', 'error': 'Please enter your feedback.'}), 400
+    if len(message) > 2000:
+        return jsonify({'ok': False, 'field': 'feedback', 'error': 'Feedback must be 2000 characters or fewer.'}), 400
+
+    try:
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute(
+            'INSERT INTO feedback (user_id, message) VALUES (?, ?)',
+            (session['user_id'], message)
+        )
+        conn.commit()
+        conn.close()
+        return jsonify({'ok': True, 'message': 'Thank you for your feedback.'}), 200
+    except Exception:
+        logger.error("Feedback submission database error")
+        return jsonify({'ok': False, 'error': 'Could not save your feedback. Please try again.'}), 500
 
 @app.route('/settings')
 @login_required
@@ -547,6 +635,20 @@ def chat_message():
     except Exception as e:
         logger.error(f"Chat error: {str(e)}")
         return jsonify({'error': 'An error occurred while processing your message'}), 500
+
+@app.route('/api/chat/clear', methods=['POST'])
+@login_required
+def clear_chat_history():
+    try:
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute('DELETE FROM chat_history WHERE user_id = ?', (session['user_id'],))
+        conn.commit()
+        conn.close()
+        return jsonify({'ok': True, 'cleared': True}), 200
+    except Exception:
+        logger.error("Chat clear database error")
+        return jsonify({'ok': False, 'error': 'Could not clear chat history. Please try again.'}), 500
 
 @app.template_filter('datetime')
 def format_datetime(value):

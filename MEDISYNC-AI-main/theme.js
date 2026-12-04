@@ -289,10 +289,38 @@
             });
         }
 
+        var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+        var errorAlert = document.getElementById('feedbackError');
+        if (!errorAlert && successAlert && successAlert.parentNode) {
+            errorAlert = document.createElement('div');
+            errorAlert.id = 'feedbackError';
+            errorAlert.className = 'ms-alert ms-alert--error';
+            errorAlert.setAttribute('role', 'alert');
+            errorAlert.hidden = true;
+            var errText = document.createElement('div');
+            errorAlert.appendChild(errText);
+            successAlert.parentNode.insertBefore(errorAlert, successAlert.nextSibling);
+        }
+
+        function showFeedbackError(msg) {
+            if (!errorAlert) return;
+            var textBox = errorAlert.firstElementChild || errorAlert;
+            textBox.textContent = msg;
+            errorAlert.hidden = false;
+        }
+
+        function hideFeedbackError() {
+            if (!errorAlert) return;
+            var textBox = errorAlert.firstElementChild || errorAlert;
+            textBox.textContent = '';
+            errorAlert.hidden = true;
+        }
+
         function openModal() {
             modal.hidden = false;
             document.body.classList.add('ms-modal-open');
             if (successAlert) successAlert.hidden = true;
+            hideFeedbackError();
             if (input) {
                 input.focus();
             } else {
@@ -347,18 +375,66 @@
         });
 
         if (form) {
-            form.addEventListener('submit', function (e) {
+            form.addEventListener('submit', async function (e) {
                 e.preventDefault();
-                if (input && !input.value.trim()) {
-                    input.focus();
+                if (successAlert) successAlert.hidden = true;
+                hideFeedbackError();
+
+                var text = input ? input.value.trim() : '';
+                if (!text) {
+                    showFeedbackError('Please enter your feedback before submitting.');
+                    if (input) input.focus();
                     return;
                 }
-                form.reset();
-                if (successAlert) {
-                    successAlert.hidden = false;
+                if (text.length > 2000) {
+                    showFeedbackError('Feedback must be 2000 characters or fewer.');
+                    if (input) input.focus();
+                    return;
                 }
-                if (closeBtn) {
-                    closeBtn.focus();
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.setAttribute('aria-busy', 'true');
+                }
+
+                try {
+                    var response = await fetch('/feedback', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ feedback: text })
+                    });
+
+                    if (response.ok && !response.redirected) {
+                        form.reset();
+                        if (successAlert) {
+                            successAlert.hidden = false;
+                        }
+                        if (closeBtn) {
+                            closeBtn.focus();
+                        }
+                    } else {
+                        var errMsg = 'Could not send your feedback right now. Please try again.';
+                        if (response.redirected) {
+                            errMsg = 'Please log in to submit feedback.';
+                        } else {
+                            try {
+                                var data = await response.json();
+                                if (data && typeof data.error === 'string' && data.error.trim()) {
+                                    errMsg = data.error.trim();
+                                }
+                            } catch (parseErr) {}
+                        }
+                        showFeedbackError(errMsg);
+                        if (input) input.focus();
+                    }
+                } catch (err) {
+                    showFeedbackError('Could not send your feedback right now. Please try again.');
+                    if (input) input.focus();
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.setAttribute('aria-busy', 'false');
+                    }
                 }
             });
         }

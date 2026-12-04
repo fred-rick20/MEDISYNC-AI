@@ -213,16 +213,23 @@
                 body: new FormData(form)
             });
 
-            if (response.ok) {
+            if (response.ok && !response.redirected) {
                 successText.textContent = 'Your message has been sent.';
                 successBox.hidden = false;
                 form.reset();
             } else {
-                errorText.textContent = 'Your message could not be sent right now because the contact form endpoint is not enabled on the server yet.';
+                var serverError = 'Your message could not be sent. Please try again.';
+                try {
+                    var errData = await response.json();
+                    if (errData && typeof errData.error === 'string' && errData.error.trim()) {
+                        serverError = errData.error.trim();
+                    }
+                } catch (parseErr) {}
+                errorText.textContent = serverError;
                 errorBox.hidden = false;
             }
         } catch (err) {
-            errorText.textContent = 'Your message could not be sent right now. Please try again later.';
+            errorText.textContent = 'Your message could not be sent. Please try again.';
             errorBox.hidden = false;
         } finally {
             setSubmitting(false);
