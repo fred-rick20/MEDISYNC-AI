@@ -127,7 +127,7 @@
                            step="1"
                            inputmode="numeric"
                            required
-                           aria-describedby="age-help age-error"
+                           aria-describedby="age-help"
                            value="{{ request.form.get('age', '') }}">
                     <span id="age-help" class="ms-help">Allowed range: 1 to 120 years.</span>
                     <span id="age-error" class="ms-error-text" role="alert" hidden></span>
@@ -232,6 +232,7 @@
         ageError.hidden = false;
         ageInput.classList.add('ms-input--error');
         ageInput.setAttribute('aria-invalid', 'true');
+        ageInput.setAttribute('aria-describedby', 'age-help age-error');
         ageInput.focus();
     }
 
@@ -240,6 +241,7 @@
         ageError.hidden = true;
         ageInput.classList.remove('ms-input--error');
         ageInput.removeAttribute('aria-invalid');
+        ageInput.setAttribute('aria-describedby', 'age-help');
     }
 
     if (ageInput) {

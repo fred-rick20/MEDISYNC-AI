@@ -15,7 +15,6 @@
            id="{{ name }}"
            name="{{ name }}"
            required
-           aria-describedby="{{ name }}-error"
            value="{{ request.form.get(name, default_val) }}">
     <span id="{{ name }}-error" class="ms-error-text" role="alert" hidden></span>
 </div>
@@ -241,10 +240,12 @@
     var inputs = form ? Array.prototype.slice.call(form.querySelectorAll('input[type="number"]')) : [];
 
     function setFieldError(input, message) {
-        var err = document.getElementById(input.id + '-error');
+        var errorId = input.id + '-error';
+        var err = document.getElementById(errorId);
         if (err) {
             err.textContent = message;
             err.hidden = false;
+            input.setAttribute('aria-describedby', errorId);
         }
         input.classList.add('ms-input--error');
         input.setAttribute('aria-invalid', 'true');
@@ -258,6 +259,7 @@
         }
         input.classList.remove('ms-input--error');
         input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
     }
 
     function validateInput(input) {
