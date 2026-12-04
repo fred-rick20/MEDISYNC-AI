@@ -108,24 +108,24 @@
                     <div class="ms-auth-name-row">
                         <div class="ms-field">
                             <label for="firstName" class="ms-label">First name</label>
-                            <input type="text" id="firstName" name="first_name" class="ms-input" autocomplete="given-name" required>
+                            <input type="text" id="firstName" name="first_name" class="ms-input" autocomplete="given-name" value="{{ request.form.get('first_name', '') }}" required>
                         </div>
 
                         <div class="ms-field">
                             <label for="lastName" class="ms-label">Last name</label>
-                            <input type="text" id="lastName" name="last_name" class="ms-input" autocomplete="family-name" required>
+                            <input type="text" id="lastName" name="last_name" class="ms-input" autocomplete="family-name" value="{{ request.form.get('last_name', '') }}" required>
                         </div>
                     </div>
 
                     <div class="ms-field">
                         <label for="email" class="ms-label">Email address</label>
-                        <input type="email" id="email" name="email" class="ms-input" autocomplete="email" inputmode="email" required>
+                        <input type="email" id="email" name="email" class="ms-input" autocomplete="email" inputmode="email" value="{{ request.form.get('email', '') }}" required>
                     </div>
 
                     <div class="ms-field">
                         <label for="password" class="ms-label">Password</label>
                         <div class="ms-password-wrap">
-                            <input type="password" id="password" name="password" class="ms-input" autocomplete="new-password" required>
+                            <input type="password" id="password" name="password" class="ms-input" autocomplete="new-password" aria-describedby="passwordHelp" required>
                             <button type="button" class="ms-password-toggle" data-ms-password-toggle="password" aria-label="Show password" aria-pressed="false">
                                 <svg class="ms-icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -138,6 +138,7 @@
                                 </svg>
                             </button>
                         </div>
+                        <span id="passwordHelp" class="ms-help">Use at least 8 characters.</span>
                     </div>
 
                     <div class="ms-field">
@@ -256,6 +257,16 @@
         if (!password) {
             e.preventDefault();
             showError('Please enter a password.', passwordInput);
+            return;
+        }
+        if (password.length < 8) {
+            e.preventDefault();
+            showError('Password must be at least 8 characters.', passwordInput);
+            return;
+        }
+        if (password.length > 128) {
+            e.preventDefault();
+            showError('Password must be 128 characters or fewer.', passwordInput);
             return;
         }
         if (!confirmPassword) {

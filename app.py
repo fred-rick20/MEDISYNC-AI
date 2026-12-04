@@ -30,6 +30,7 @@ app = Flask(__name__,
 app.secret_key = secrets.token_hex(16) 
 app.config['SESSION_COOKIE_SECURE'] = os.getenv('SESSION_COOKIE_SECURE', 'False').lower() in ('true', '1', 'yes')
 app.config['SESSION_COOKIE_HTTPONLY'] = True  
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['PERMANENT_SESSION_LIFETIME'] = 3600 
 app.config['DEBUG'] = True  
 
@@ -163,6 +164,12 @@ def signup():
         if not all([first_name, last_name, email, password, confirm_password]):
             return render_template('signup.html', error="All fields are required")
 
+        if len(password) < 8:
+            return render_template('signup.html', error="Password must be at least 8 characters.")
+
+        if len(password) > 128:
+            return render_template('signup.html', error="Password must be 128 characters or fewer.")
+
         if password != confirm_password:
             return render_template('signup.html', error="Passwords do not match")
 
@@ -176,7 +183,8 @@ def signup():
             conn.commit()
             conn.close()
 
-            return render_template('login.html', success="Account created successfully! Please log in.")
+            flash("Account created. Please log in.", "success")
+            return redirect(url_for('login'))
         except sqlite3.IntegrityError:
             return render_template('signup.html', error="Email already exists")
         except Exception as e:
