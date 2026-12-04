@@ -42,12 +42,14 @@
                             AI Diagnosis
                         </a>
                     </li>
+                    {% if is_authenticated %}
                     <li>
                         <a href="{{ url_for('chat') }}" class="ms-nav-link"
                            {% if request.endpoint == 'chat' %}aria-current="page"{% endif %}>
                             Chat
                         </a>
                     </li>
+                    {% endif %}
                     <li>
                         <a href="{{ url_for('features') }}" class="ms-nav-link"
                            {% if request.endpoint == 'features' %}aria-current="page"{% endif %}>
@@ -60,12 +62,14 @@
                             About
                         </a>
                     </li>
+                    {% if is_authenticated %}
                     <li>
                         <a href="{{ url_for('contact') }}" class="ms-nav-link"
                            {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>
                             Contact
                         </a>
                     </li>
+                    {% endif %}
                 </ul>
             </nav>
 
@@ -145,12 +149,14 @@
                             AI Diagnosis
                         </a>
                     </li>
+                    {% if is_authenticated %}
                     <li>
                         <a href="{{ url_for('chat') }}" class="ms-drawer-link"
                            {% if request.endpoint == 'chat' %}aria-current="page"{% endif %}>
                             Chat
                         </a>
                     </li>
+                    {% endif %}
                     <li>
                         <a href="{{ url_for('features') }}" class="ms-drawer-link"
                            {% if request.endpoint == 'features' %}aria-current="page"{% endif %}>
@@ -163,12 +169,14 @@
                             About
                         </a>
                     </li>
+                    {% if is_authenticated %}
                     <li>
                         <a href="{{ url_for('contact') }}" class="ms-drawer-link"
                            {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>
                             Contact
                         </a>
                     </li>
+                    {% endif %}
                 </ul>
             </nav>
             <div class="ms-drawer-divider" role="separator"></div>
@@ -261,8 +269,10 @@
                         <li><a href="{{ url_for('research') }}" class="ms-footer-link">The models</a></li>
                         <li><a href="{{ url_for('blog') }}" class="ms-footer-link">Blog</a></li>
                         <li><a href="{{ url_for('about') }}" class="ms-footer-link">About</a></li>
+                        {% if is_authenticated %}
                         <li><a href="{{ url_for('contact') }}" class="ms-footer-link">Contact</a></li>
                         <li><button type="button" id="feedbackBtn" class="ms-footer-link ms-footer-btn" aria-haspopup="dialog" aria-controls="feedbackModal">Feedback</button></li>
+                        {% endif %}
                     </ul>
                 </nav>
             </div>

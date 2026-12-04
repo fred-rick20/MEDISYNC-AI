@@ -134,8 +134,6 @@ def login_required(f):
 
 @app.route('/')
 def home():
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
     return render_template('index.html')
 
 @app.route('/<path:path>')
@@ -507,22 +505,18 @@ def profile():
     )
 
 @app.route('/features')
-@login_required
 def features():
     return render_template('features.html')
 
 @app.route('/about')
-@login_required
 def about():
     return render_template('about.html')
 
 @app.route('/solutions')
-@login_required
 def solutions():
     return render_template('solutions.html')
 
 @app.route('/research')
-@login_required
 def research():
     return render_template('research.html')
 
@@ -680,6 +674,14 @@ def format_datetime(value):
 @app.route('/blog')
 def blog():
     return render_template('blog.html')
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
+
+@app.errorhandler(500)
+def internal_server_error(e):
+    return render_template('500.html'), 500
 
 
 init_db()

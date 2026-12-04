@@ -3035,6 +3035,40 @@ footer.ms-footer nav a.ms-footer-link::after {
     }
 }
 
+/* --------------------------------------------------------------------------
+   29. ERROR PAGES (404 / 500 — .ms-error-page*)
+   -------------------------------------------------------------------------- */
+.ms-error-page {
+    max-width: calc(680px + 2 * var(--ms-container-pad));
+    padding-block: clamp(48px, 8vw, 96px);
+}
+
+.ms-error-card {
+    padding: clamp(24px, 5vw, 40px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ms-space-4);
+}
+
+.ms-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ms-space-3);
+    padding-top: var(--ms-space-2);
+}
+
+@media (max-width: 520px) {
+    .ms-error-actions {
+        width: 100%;
+    }
+
+    .ms-error-actions .ms-btn {
+        width: 100%;
+    }
+}
+
 
 /* ==========================================================================
    LEGACY STYLES — PRESERVED FOR UNMIGRATED PAGES

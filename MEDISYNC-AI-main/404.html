@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found — MediSync{% endblock %}
+
+{% block extra_css %}{% endblock %}
+
+{% block content %}
+<div class="ms-container ms-error-page">
+    <section class="ms-card ms-error-card" aria-labelledby="error-404-heading">
+        <span class="ms-eyebrow">Error 404</span>
+        <h1 id="error-404-heading" class="ms-h1">Page not found</h1>
+        <p class="ms-lead">
+            The page you are looking for could not be found or may have been moved.
+        </p>
+        <div class="ms-error-actions">
+            <a href="{{ url_for('home') }}" class="ms-btn ms-btn--primary">Back to home</a>
+            {% if is_authenticated %}
+            <a href="{{ url_for('ai_diagnosis') }}" class="ms-btn ms-btn--quiet">Open AI Diagnosis</a>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}{% endblock %}

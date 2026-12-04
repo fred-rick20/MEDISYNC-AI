@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Something went wrong — MediSync{% endblock %}
+
+{% block extra_css %}{% endblock %}
+
+{% block content %}
+<div class="ms-container ms-error-page">
+    <section class="ms-card ms-error-card" aria-labelledby="error-500-heading">
+        <span class="ms-eyebrow">Error 500</span>
+        <h1 id="error-500-heading" class="ms-h1">Something went wrong</h1>
+        <p class="ms-lead">
+            We ran into an unexpected problem while loading this page. Please try again in a moment.
+        </p>
+        <div class="ms-error-actions">
+            <a href="{{ url_for('home') }}" class="ms-btn ms-btn--primary">Back to home</a>
+            {% if is_authenticated %}
+            <a href="{{ url_for('ai_diagnosis') }}" class="ms-btn ms-btn--quiet">Open AI Diagnosis</a>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}{% endblock %}
