@@ -197,9 +197,15 @@ Read `DESIGN.md` before changing any UI in MediSync AI. Use the "Clinical Editor
 
 ---
 
-## Open Questions
+## Status
 
-1. **Legacy Page Inline Styles:** 14 of 15 page templates define inline `<style>` blocks with hardcoded light backgrounds (`#fff`, `#f8f9fa`), dark text (`#2c3e50`, `#333`), and teal-lime gradients (`#00b09b` → `#96c93d`). They will visually clash in dark mode until migrated one by one in subsequent tasks.
-2. **Broken Links in Existing Pages:** `profile.html` links to `/reports` and `/support` (404), and `app.py`'s `/settings` route crashes with `TemplateNotFound: settings.html`. The new navbar omits all three, but `profile.html` still contains those links until it is migrated.
-3. **Floating Chat & Feedback Buttons:** Defined inline in `base.html` (`bottom: 32px; right: 32px` and `bottom: 110px; right: 32px`, `z-index: 9999`), they overlap `.floating-result` on `lung-cancer-prediction.html` and `breast-cancer-prediction.html` and the footer on narrow screens. Left untouched in this foundation pass; confirm whether to remove or integrate them in a later pass.
-4. **Logo Asset (`MEDISYNC_2.png` / `MEDISYNC 2.jpg`):** `MEDISYNC 2.jpg` has an opaque white background; `MEDISYNC_2.png` has a transparent background but dark navy text (illegible in dark mode) and a misspelled tagline ("SYCHRONVATE"). Using the serif text wordmark `MediSync` solves both; confirm if a clean SVG mark is desired later.
+**Completed:**
+- All active page templates have been migrated to the Clinical Editorial (`--ms-*` / `.ms-*`) design system with light and dark themes.
+- Floating chat and feedback buttons were removed, and Feedback was integrated into the shared footer modal.
+- Broken links and dead routes (`/settings`, `/reports`, `/support`, and the gallery page) were removed.
+- Styled `404.html` and `500.html` error pages and an SVG favicon (`MEDISYNC-AI-main/assets/favicon.svg`) were added.
+
+**Still Open:**
+- **Security hardening for hosting:** Add CSRF tokens, login rate limiting, environment-configured `SECRET_KEY`, and production `DEBUG = False` defaults before public deployment.
+- **Logged-out access rules:** Review whether `/ai-diagnosis` links shown to logged-out visitors should remain gated behind `/login?next=` or lead to a public overview.
+- **Custom logo mark:** The serif text wordmark (`MediSync`) and geometric `M` favicon are in use; decide later whether a dedicated SVG header logo mark is wanted.

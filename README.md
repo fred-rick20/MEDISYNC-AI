@@ -1,149 +1,109 @@
-# MEDISYNC AI - Medical Diagnosis Platform
+# MediSync AI
 
-MEDISYNC AI is a comprehensive medical diagnosis platform that leverages machine learning algorithms to provide preliminary diagnoses for various medical conditions. The platform currently supports breast cancer and lung cancer prediction using multiple machine learning models.
+An educational Flask web application for preliminary cancer-risk screening estimates and general health information chat.
+
+## What It Is
+
+MediSync AI is an educational web application with two machine-learning screening estimate forms (for breast cancer and lung cancer) and a general health information chat. It is built for learning and demonstration — it is **not a medical device** and its outputs are **not a medical diagnosis**.
+
+## Medical Disclaimer
+
+All risk estimates and chat replies produced by MediSync AI are for educational and informational purposes only. They do not diagnose, treat, cure, or prevent any medical condition and do not replace advice from a qualified healthcare professional.
 
 ## Features
 
-- **Multiple ML Models**: Support for various machine learning algorithms including:
-  - SVM (RBF and Linear kernels)
-  - K-Nearest Neighbors (KNN)
-  - Decision Trees
-  - Random Forest
-  - Logistic Regression
-  - Gradient Boosting
+- **Breast cancer risk check**: 30-field numeric cell-nucleus measurement form with six selectable classical classifiers and inline validation.
+- **Lung cancer risk check**: 15-field demographic, lifestyle, and symptom survey form evaluated locally by a logistic regression model.
+- **Health information chat**: Plain-language Q&A assistant backed by a third-party language model, with per-user chat history and a clear-chat action.
+- **User accounts and saved history**: Sign-up, login, profile overview, and a table of recent saved checks stored in a local SQLite database.
+- **Contact and feedback forms**: Authenticated contact form (`/contact`) and footer feedback dialog (`/feedback`) persisted to the application database.
+- **Public informational pages and styled error pages**: Public Home, Features, About, How it works (`/solutions`), The models (`/research`), and Blog pages, light and dark themes, and styled 404 and 500 pages.
 
-- **User Authentication**: Secure login and registration system
-- **Interactive UI**: Modern and responsive web interface
-- **Detailed Predictions**: Comprehensive analysis with confidence scores
-- **Health Recommendations**: Personalized health advice based on predictions
+## Models
+
+- **Breast cancer (`Model/breast_cancer/model.py`)**: Six selectable scikit-learn classifiers — SVM (RBF kernel), SVM (linear kernel), K-nearest neighbours, Decision tree, Random forest, and Logistic regression — trained on 30 numeric cell-nucleus measurements by `Model/breast_cancer/Breast_cancer_prediction_final.py`.
+- **Lung cancer (`Model/lung_cancer/predict_clean.py`)**: A scikit-learn logistic regression classifier (`logistic_model_clean.pkl`) on 15 survey inputs, trained by `Model/lung_cancer/train_clean.py`.
+- **Health information chat (`chatbot.py`)**: A hosted third-party language model (default `meta-llama/Llama-3.1-8B-Instruct`, configurable via `HF_MODEL`) reached through the Hugging Face Inference Providers router with a health-assistant system prompt. This model is not trained by the project.
+
+## Datasets
+
+- **Breast cancer**: Wisconsin Breast Cancer Dataset (`Model/breast_cancer/breast-cancer-wisconsin-data.csv`).
+- **Lung cancer**: Survey Lung Cancer Dataset (`Model/lung_cancer/surveylungcancer.csv`).
+
+Original source links and dataset licences are not recorded in this repository.
+
+## How to Run
+
+Tested with Python 3.11.
+
+1. Create and activate a virtual environment:
+
+   ```bash
+   python -m venv venv
+   # Windows (PowerShell):
+   .\venv\Scripts\Activate.ps1
+   # macOS / Linux:
+   source venv/bin/activate
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Create a `.env` file in the repository root (you can copy `.env.example`) and set your Hugging Face key if you want live chat replies:
+
+   ```env
+   HF_API_KEY=your_huggingface_token_here
+   HF_MODEL=
+   ```
+
+   Live chat replies require a valid `HF_API_KEY` with Inference Providers permission and available credits. Without a key or credits, the rest of the application still runs and the chat returns a fallback notice.
+
+4. Start the Flask application:
+
+   ```bash
+   python app.py
+   ```
+
+   On startup, `init_db()` creates the local SQLite database (`users.db`) automatically. Open `http://127.0.0.1:5000` in your browser.
+
+   - **Public routes**: `/`, `/features`, `/about`, `/solutions`, `/research`, `/blog`, `/login`, `/signup`.
+   - **Account-required routes**: `/ai-diagnosis`, `/lung-cancer-prediction`, `/breast-cancer-prediction`, `/chat`, `/profile`, `/contact`, and the form/API POST endpoints (`/predict_lung_cancer`, `/predict_breast_cancer`, `/api/chat`, `/api/chat/clear`, `/feedback`).
+
+## How to Run the Tests
+
+The test suite uses isolated temporary SQLite databases and makes no network requests:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Project Structure
 
-```
-MEDISYNC-AI/
-├── MEDISYNC-AI-main/          # Frontend files
-│   ├── assets/                # Images and static assets
-│   ├── *.html                 # HTML pages
-│   └── style.css              # Main stylesheet
-│
-├── Model/                     # Backend ML models
-│   ├── breast_cancer/         # Breast cancer prediction models
-│   │   ├── model.py          # Model interface
-│   │   ├── *.joblib          # Trained model files
-│   │   └── *.csv             # Dataset
-│   │
-│   ├── lung_cancer/          # Lung cancer prediction models
-│   │   ├── model.py          # Model interface
-│   │   ├── *.pkl             # Trained model files
-│   │   └── *.csv             # Dataset
-│   │
-│   └── models.py             # Main model interface
-│
-├── app.py                    # Flask application
-├── requirements.txt          # Python dependencies
-└── users.db                 # User database
+```text
+.
+├── app.py                     # Flask routes, auth, SQLite init, error handlers
+├── chatbot.py                 # Hugging Face router client and fallback handling
+├── requirements.txt           # Python dependencies
+├── .env.example               # Example environment variable names
+├── DESIGN.md                  # UI design system and token reference
+├── MEDISYNC-AI-main/          # Jinja templates, style.css, theme.js, static assets
+├── Model/
+│   ├── breast_cancer/         # Breast cancer training script, model files, dataset
+│   └── lung_cancer/           # Lung cancer training script, clean model files, dataset
+└── tests/                     # Unit tests (chatbot, encoding, endpoints, auth, routes)
 ```
 
-## Prerequisites
+## Limitations
 
-- Python 3.8 or higher
-- pip (Python package manager)
-- Git
+- **Educational use only**: Results are model estimates and not a medical diagnosis.
+- **Small datasets and no published evaluation**: Both models are trained on small tabular datasets and no formal evaluation results are published here.
+- **Not hardened for public hosting**: The application does not yet include CSRF tokens or login rate limiting, generates a new random secret key on each restart, and uses development defaults (`DEBUG = True`) unsuitable for public deployment.
 
-## Installation
+## Team
 
-1. Clone the repository:
-```bash
-git clone https://github.com/fred-rick20/MEDISYNC-AI.git
-cd MEDISYNC-AI
-```
-
-2. Create a virtual environment (recommended):
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-4. Configure environment variables:
-```bash
-copy .env.example .env  # On macOS/Linux: cp .env.example .env
-```
-Edit `.env` to set `HF_API_KEY` (and optionally `HF_MODEL` and `SESSION_COOKIE_SECURE`). The AI health chatbot uses the Hugging Face Inference Providers router and requires a Hugging Face access token with the **"Make calls to Inference Providers"** permission and available credits. Without a valid token or credits, the rest of the app still runs and the chat shows a friendly fallback message.
-
-## Running the Application
-
-1. Start the Flask server:
-```bash
-python app.py
-```
-
-2. Open your web browser and navigate to:
-```
-http://localhost:5000
-```
-
-## Model Training
-
-The models are pre-trained and saved in their respective directories. If you want to retrain the models:
-
-1. For Breast Cancer:
-```bash
-cd Model/breast_cancer
-python Breast_cancer_prediction_final.py
-```
-
-2. For Lung Cancer:
-```bash
-cd Model/lung_cancer
-python lung-cancer-prediction-98.py
-```
-
-## Usage
-
-1. Register a new account or login
-2. Navigate to the AI Diagnosis section
-3. Select the type of diagnosis (Breast Cancer or Lung Cancer)
-4. Enter the required measurements/parameters
-5. Select the preferred ML algorithm
-6. Submit for prediction
-7. View the results and recommendations
-
-## Model Accuracies
-
-### Breast Cancer Prediction
-- SVM (RBF Kernel): 96.49%
-- SVM (Linear Kernel): 99.12%
-- K-Nearest Neighbors: 94.74%
-- Decision Tree: 88.60%
-- Random Forest: 98.25%
-- Logistic Regression: 96.49%
-
-### Lung Cancer Prediction
-- SVM: 98.00%
-- KNN: 97.00%
-- Gradient Boosting: 97.00%
-
-## Contributing
-
-1. Fork the repository
-2. Create a new branch
-3. Make your changes
-4. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Acknowledgments
-
-- Dataset sources:
-  - Breast Cancer: Wisconsin Breast Cancer Dataset
-  - Lung Cancer: Survey Lung Cancer Dataset
-- Machine Learning libraries: scikit-learn, pandas, numpy
-- Web Framework: Flask
-- Frontend: HTML, CSS, JavaScript
+- **Chukwugbo Angela Ifeyinwa** — Project Manager
+- **Onwuharonye Fredrick** — Assistant CTO, UI design, frontend, backend and AI integration
+- **Mbaeyi Chibuikem** — CTO, machine learning (model training and data)
