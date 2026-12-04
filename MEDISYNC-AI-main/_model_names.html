@@ -1,0 +1,28 @@
+{% macro friendly_model_name(raw) -%}
+{%- set source = raw.name if raw is mapping and raw.name is defined else raw -%}
+{%- set text = (source | string | trim) if source is not none else '' -%}
+{%- set norm = text | lower | replace('_', ' ') | replace('-', ' ') | replace('  ', ' ') | trim -%}
+{%- set mapping = {
+    'logistic': 'Logistic regression',
+    'logistic regression': 'Logistic regression',
+    'logistic regression clean': 'Logistic regression',
+    'logistic regression (clean)': 'Logistic regression',
+    'svm rbf': 'SVM (RBF kernel)',
+    'svm (rbf kernel)': 'SVM (RBF kernel)',
+    'svm linear': 'SVM (linear kernel)',
+    'svm (linear kernel)': 'SVM (linear kernel)',
+    'svm': 'Support vector machine',
+    'support vector machine': 'Support vector machine',
+    'knn': 'K-nearest neighbours',
+    'k nearest neighbors': 'K-nearest neighbours',
+    'k nearest neighbours': 'K-nearest neighbours',
+    'decision tree': 'Decision tree',
+    'random forest': 'Random forest'
+} -%}
+{%- if norm in mapping -%}
+    {{- mapping[norm] -}}
+{%- elif text -%}
+    {%- set fallback = text | replace('_', ' ') | trim -%}
+    {{- fallback[:1] | upper ~ fallback[1:] -}}
+{%- endif -%}
+{%- endmacro %}

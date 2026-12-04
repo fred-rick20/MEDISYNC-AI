@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_model_names.html" import friendly_model_name %}
 
 {% block title %}Account — MediSync{% endblock %}
 
@@ -126,7 +127,7 @@
                     {% for check in recent_checks %}
                     <tr>
                         <td>{{ check[0] | replace('_', ' ') | title }}</td>
-                        <td>{{ check[1] | replace('_', ' ') | title }}</td>
+                        <td>{{ friendly_model_name(check[1]) }}</td>
                         <td class="ms-num">
                             {% if check[4] %}
                                 {{ check[4].strftime('%Y-%m-%d') }}

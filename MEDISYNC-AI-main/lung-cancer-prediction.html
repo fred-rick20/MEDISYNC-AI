@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_model_names.html" import friendly_model_name %}
 
 {% block title %}Lung Cancer Risk Check — MediSync{% endblock %}
 
@@ -87,7 +88,7 @@
 
         {% if result.algorithm %}
         <div class="ms-risk-meta">
-            <span>Model used: <strong>{{ result.algorithm.name if result.algorithm is mapping else result.algorithm }}</strong></span>
+            <span>Model used: <strong>{{ friendly_model_name(result.algorithm) }}</strong></span>
         </div>
         {% endif %}
 
@@ -195,7 +196,7 @@
                     <select class="ms-select" id="algorithm" name="algorithm">
                         {% for key, value in algorithms.items() %}
                         <option value="{{ key }}" {% if request.form.get('algorithm') == key %}selected{% endif %}>
-                            {{ value.name }}
+                            {{ friendly_model_name(value) }}
                         </option>
                         {% endfor %}
                     </select>
