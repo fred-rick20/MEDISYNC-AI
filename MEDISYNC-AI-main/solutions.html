@@ -1,173 +1,211 @@
 {% extends "base.html" %}
 
-{% block title %}Solutions - MediSync AI{% endblock %}
+{% block title %}How MediSync Works — MediSync{% endblock %}
 
-{% block extra_css %}
-<style>
-  .solutions-hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("{{ url_for('serve_static', path='assets/MEDISYNC 2.jpg') }}");
-    background-size: cover;
-    background-position: center;
-    padding: 100px 0;
-    text-align: center;
-    color: white;
-  }
-
-  .solutions-content {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  .solutions-content h1 {
-    font-size: 3rem;
-    margin-bottom: 20px;
-  }
-
-  .solutions-content p {
-    font-size: 1.2rem;
-    line-height: 1.6;
-  }
-
-  .solutions-grid {
-    padding: 80px 0;
-    background: var(--background-light);
-  }
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  .solution-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-  }
-
-  .solution-card {
-    background: white;
-    padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease;
-  }
-
-  .solution-card:hover {
-    transform: translateY(-5px);
-  }
-
-  .solution-card h2 {
-    color: var(--text-primary);
-    font-size: 1.8rem;
-    margin-bottom: 20px;
-  }
-
-  .solution-card p {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 20px;
-  }
-
-  .solution-card ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .solution-card li {
-    color: var(--text-secondary);
-    margin-bottom: 10px;
-    padding-left: 25px;
-    position: relative;
-  }
-
-  .solution-card li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--primary);
-  }
-
-  .solution-card .cta-button {
-    display: inline-block;
-    padding: 12px 25px;
-    background: var(--gradient-1);
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    margin-top: 20px;
-    transition: all 0.3s ease;
-  }
-
-  .solution-card .cta-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  }
-
-  @media (max-width: 768px) {
-    .solutions-content h1 {
-      font-size: 2.5rem;
-    }
-
-    .solution-card {
-      padding: 30px;
-    }
-
-    .solution-card h2 {
-      font-size: 1.5rem;
-    }
-  }
-</style>
-{% endblock %}
+{% block extra_css %}{% endblock %}
 
 {% block content %}
-<section class="solutions-hero">
-  <div class="solutions-content">
-    <h1>Our Solutions</h1>
-    <p>Discover how MediSync AI's innovative solutions are transforming healthcare delivery through intelligent technology and data-driven insights.</p>
-  </div>
-</section>
-
-<section class="solutions-grid">
-  <div class="container">
-    <div class="solution-cards">
-      <div class="solution-card">
-        <h2>AI Diagnostics</h2>
-        <p>Advanced diagnostic tools powered by machine learning algorithms.</p>
-        <ul>
-          <li>Lung Cancer Detection</li>
-          <li>Breast Cancer Analysis</li>
-          <li>Real-time Health Monitoring</li>
-          <li>Predictive Analytics</li>
-        </ul>
-        <a href="{{ url_for('ai_diagnosis') }}" class="cta-button">Try Now</a>
-      </div>
-
-      <div class="solution-card">
-        <h2>Patient Management</h2>
-        <p>Streamlined patient care and monitoring solutions.</p>
-        <ul>
-          <li>Electronic Health Records</li>
-          <li>Patient History Analysis</li>
-          <li>Treatment Tracking</li>
-          <li>Appointment Scheduling</li>
-        </ul>
-        <a href="{{ url_for('profile') }}" class="cta-button">Learn More</a>
-      </div>
-
-      <div class="solution-card">
-        <h2>Healthcare Analytics</h2>
-        <p>Data-driven insights for better healthcare decisions.</p>
-        <ul>
-          <li>Population Health Analysis</li>
-          <li>Treatment Effectiveness</li>
-          <li>Resource Optimization</li>
-          <li>Cost Management</li>
-        </ul>
-        <a href="{{ url_for('research') }}" class="cta-button">Explore</a>
-      </div>
+<div class="ms-how-page">
+    <div class="ms-container">
+        <div class="ms-page-header ms-hub-intro">
+            <span class="ms-eyebrow">How It Works</span>
+            <h1 class="ms-h1">How MediSync works</h1>
+            <p class="ms-lead">
+                A plain walkthrough of what each form collects, how the built-in models produce an estimate, what is saved, and where health chat messages are sent.
+            </p>
+            <div class="ms-disclaimer" role="note">
+                <svg class="ms-disclaimer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>Educational project, not a medical device. Results are screening estimates, not a medical diagnosis. See a qualified healthcare professional.</span>
+            </div>
+        </div>
     </div>
-  </div>
-</section>
+
+    <section class="ms-home-section" aria-labelledby="how-flow-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">End-to-End Flow</span>
+                <h2 id="how-flow-heading" class="ms-h2">From your inputs to an estimate</h2>
+            </div>
+
+            <ol class="ms-how-steps">
+                <li class="ms-card ms-how-step ms-reveal">
+                    <div class="ms-how-step-head">
+                        <div class="ms-tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                        </div>
+                        <span class="ms-step-num" aria-hidden="true">01</span>
+                    </div>
+                    <h3 class="ms-h3">Enter your details</h3>
+                    <p class="ms-home-card-body">
+                        Each screening tool asks for a fixed set of structured fields validated before submission.
+                    </p>
+                    <ul class="ms-how-list">
+                        <li><strong>Lung cancer check:</strong> 15 fields — age (1 to 120), gender, and 13 yes/no symptom and lifestyle items.</li>
+                        <li><strong>Breast cancer check:</strong> 30 numeric cell-nucleus measurements grouped into mean, standard error, and worst values, plus a model choice.</li>
+                    </ul>
+                </li>
+
+                <li class="ms-card ms-how-step ms-reveal">
+                    <div class="ms-how-step-head">
+                        <div class="ms-tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                                <rect x="9" y="9" width="6" height="6"></rect>
+                                <line x1="9" y1="1" x2="9" y2="4"></line>
+                                <line x1="15" y1="1" x2="15" y2="4"></line>
+                                <line x1="9" y1="20" x2="9" y2="23"></line>
+                                <line x1="15" y1="20" x2="15" y2="23"></line>
+                                <line x1="20" y1="9" x2="23" y2="9"></line>
+                                <line x1="20" y1="14" x2="23" y2="14"></line>
+                                <line x1="1" y1="9" x2="4" y2="9"></line>
+                                <line x1="1" y1="14" x2="4" y2="14"></line>
+                            </svg>
+                        </div>
+                        <span class="ms-step-num" aria-hidden="true">02</span>
+                    </div>
+                    <h3 class="ms-h3">Local model evaluation</h3>
+                    <p class="ms-home-card-body">
+                        Form entries are processed locally inside the Flask application by pre-trained classical scikit-learn classifiers. Prediction inputs are not sent to external services.
+                    </p>
+                    <ul class="ms-how-list">
+                        <li><strong>Lung model:</strong> Imputes and scales the 15 features and runs a scikit-learn logistic regression classifier.</li>
+                        <li><strong>Breast models:</strong> Scales the 30 measurements and runs your chosen classifier (SVM RBF, SVM Linear, KNN, Decision Tree, Random Forest, or Logistic Regression).</li>
+                    </ul>
+                </li>
+
+                <li class="ms-card ms-how-step ms-reveal">
+                    <div class="ms-how-step-head">
+                        <div class="ms-tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                        </div>
+                        <span class="ms-step-num" aria-hidden="true">03</span>
+                    </div>
+                    <h3 class="ms-h3">Result display &amp; what is saved</h3>
+                    <p class="ms-home-card-body">
+                        The page displays the predicted category and the model's percentage estimate inline, then records a summary in the app's own SQLite database.
+                    </p>
+                    <ul class="ms-how-list">
+                        <li><strong>Saved to your account:</strong> Check type, model name, predicted category, probability, and timestamp (viewable on your Profile page).</li>
+                        <li><strong>Not saved:</strong> Your individual form field values are not stored in the database.</li>
+                    </ul>
+                </li>
+
+                <li class="ms-card ms-how-step ms-reveal">
+                    <div class="ms-how-step-head">
+                        <div class="ms-tool-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="ms-step-num" aria-hidden="true">04</span>
+                    </div>
+                    <h3 class="ms-h3">Health assistant chat</h3>
+                    <p class="ms-home-card-body">
+                        The health chat works differently from the local screening forms because it uses an external language model to answer open-ended questions.
+                    </p>
+                    <ul class="ms-how-list">
+                        <li><strong>External provider:</strong> Each message you send is forwarded to Hugging Face to generate a plain-language educational reply.</li>
+                        <li><strong>Chat history:</strong> Both your messages and the assistant's replies are saved in the application's local database.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="how-results-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">Interpreting Output</span>
+                <h2 id="how-results-heading" class="ms-h2">What the result means</h2>
+            </div>
+
+            <div class="ms-about-two-col">
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">What a result is</h3>
+                    <p class="ms-home-card-body">
+                        A statistical estimate produced by a classical machine-learning model from the inputs you typed into the form. The percentage reflects how strongly the model leans toward that category for those specific inputs.
+                    </p>
+                </article>
+
+                <article class="ms-panel ms-about-card ms-reveal">
+                    <h3 class="ms-h3">What a result is not</h3>
+                    <p class="ms-home-card-body">
+                        It is not a medical diagnosis, cannot confirm or rule out cancer, and does not replace a clinician, imaging, or pathology review. Always bring health questions or test results to a qualified healthcare professional.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="how-limits-heading">
+        <div class="ms-container">
+            <div class="ms-panel ms-features-limits ms-reveal">
+                <span class="ms-eyebrow">Limits</span>
+                <h2 id="how-limits-heading" class="ms-h2">Scope and limitations</h2>
+                <p>
+                    MediSync is an educational project built with classical scikit-learn models trained on public datasets and a third-party chat model. It has not been clinically validated, is not connected to hospital records, and must never be used for clinical decisions or medical emergencies.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ms-home-section ms-home-section--last" aria-labelledby="how-cta-heading">
+        <div class="ms-container">
+            <div class="ms-card ms-home-cta ms-reveal">
+                <div class="ms-home-cta-copy">
+                    <h2 id="how-cta-heading" class="ms-h2">Try the screening forms</h2>
+                    <p class="ms-home-card-body">
+                        Open the AI Diagnosis hub to try the lung or breast cancer check, or open the health chat for general questions.
+                    </p>
+                </div>
+                <div class="ms-home-cta-actions">
+                    <a href="{{ url_for('ai_diagnosis') }}" class="ms-btn ms-btn--primary">Open AI Diagnosis</a>
+                    <a href="{{ url_for('chat') }}" class="ms-btn ms-btn--secondary">Open health chat</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    'use strict';
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+        return;
+    }
+
+    var targets = document.querySelectorAll('.ms-reveal');
+    if (!targets.length) return;
+
+    document.documentElement.classList.add('ms-reveal-ready');
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    targets.forEach(function (el) {
+        observer.observe(el);
+    });
+})();
+</script>
 {% endblock %}

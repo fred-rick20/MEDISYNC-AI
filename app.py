@@ -6,6 +6,8 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 import sqlite3
 import secrets
+import re
+import time
 from Model.lung_cancer.predict_clean import predict_lung_cancer
 from Model.breast_cancer.model import predict as predict_breast_cancer
 from datetime import datetime
@@ -26,11 +28,78 @@ app = Flask(__name__,
     template_folder=STATIC_DIR
 )
 
-app.secret_key = secrets.token_hex(16) 
+def _is_debug_enabled():
+    return os.getenv('FLASK_DEBUG', '').strip().lower() in ('1', 'true')
+
+
+def _load_secret_key():
+    key = os.getenv('SECRET_KEY', '').strip()
+    if key:
+        return key
+    print(
+        "WARNING: SECRET_KEY is not set; using a temporary random key. "
+        "Sessions will reset on every restart — set SECRET_KEY for any real deployment."
+    )
+    return secrets.token_hex(16)
+
+
+app.secret_key = _load_secret_key()
 app.config['SESSION_COOKIE_SECURE'] = os.getenv('SESSION_COOKIE_SECURE', 'False').lower() in ('true', '1', 'yes')
-app.config['SESSION_COOKIE_HTTPONLY'] = True  
-app.config['PERMANENT_SESSION_LIFETIME'] = 3600 
-app.config['DEBUG'] = True  
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.config['PERMANENT_SESSION_LIFETIME'] = 3600
+app.config['DEBUG'] = _is_debug_enabled()
+
+
+@app.after_request
+def add_security_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    return response
+
+
+# Per-process in-memory login rate limiter (resets on server restart).
+LOGIN_RATE_LIMIT_MAX_ATTEMPTS = 5
+LOGIN_RATE_LIMIT_WINDOW_SECONDS = 15 * 60
+LOGIN_RATE_LIMIT_MAX_KEYS = 1000
+_login_attempts = {}
+_login_clock = time.monotonic
+
+
+def _prune_login_attempts(now):
+    cutoff = now - LOGIN_RATE_LIMIT_WINDOW_SECONDS
+    expired = []
+    for k, timestamps in _login_attempts.items():
+        recent = [t for t in timestamps if t > cutoff]
+        if recent:
+            _login_attempts[k] = recent
+        else:
+            expired.append(k)
+    for k in expired:
+        del _login_attempts[k]
+    while len(_login_attempts) > LOGIN_RATE_LIMIT_MAX_KEYS:
+        oldest_key = min(_login_attempts, key=lambda k: _login_attempts[k][-1])
+        del _login_attempts[oldest_key]
+
+
+def _login_rate_key(email):
+    client_ip = (request.remote_addr or 'unknown').strip()
+    return (client_ip, (email or '').strip().lower())
+
+
+def _is_login_rate_limited(key, now):
+    _prune_login_attempts(now)
+    return len(_login_attempts.get(key, ())) >= LOGIN_RATE_LIMIT_MAX_ATTEMPTS
+
+
+def _record_failed_login(key, now):
+    _prune_login_attempts(now)
+    _login_attempts.setdefault(key, []).append(now)
+
+
+def _clear_failed_logins(key):
+    _login_attempts.pop(key, None)
 
 # Context processor to make user info available to all templates
 @app.context_processor
@@ -40,26 +109,26 @@ def inject_user():
         'user_name': session.get('user_name', None)
     }
 
-# Dictionary of algorithms and their accuracies
+# Dictionary of algorithms
 ALGORITHMS = {
-    'svm': {'name': 'Support Vector Machine', 'accuracy': '98%'},
-    'logistic': {'name': 'Logistic Regression', 'accuracy': '85%'},
-    'random_forest': {'name': 'Random Forest', 'accuracy': '88%'}
+    'svm': {'name': 'Support Vector Machine'},
+    'logistic': {'name': 'Logistic Regression'},
+    'random_forest': {'name': 'Random Forest'}
 }
 
 # Available algorithms for each model
 LUNG_CANCER_ALGORITHMS = {
-    'logistic': {'name': 'Logistic Regression', 'accuracy': '95%'},
-    'random_forest': {'name': 'Random Forest', 'accuracy': '97%'}
+    'logistic': {'name': 'Logistic Regression'},
+    'random_forest': {'name': 'Random Forest'}
 }
 
 BREAST_CANCER_ALGORITHMS = {
-    'svm_rbf': {'name': 'SVM (RBF Kernel)', 'accuracy': '96.49%'},
-    'svm_linear': {'name': 'SVM (Linear Kernel)', 'accuracy': '99.12%'},
-    'knn': {'name': 'K-Nearest Neighbors', 'accuracy': '94.74%'},
-    'decision_tree': {'name': 'Decision Tree', 'accuracy': '88.60%'},
-    'random_forest': {'name': 'Random Forest', 'accuracy': '98.25%'},
-    'logistic': {'name': 'Logistic Regression', 'accuracy': '96.49%'}
+    'svm_rbf': {'name': 'SVM (RBF Kernel)'},
+    'svm_linear': {'name': 'SVM (Linear Kernel)'},
+    'knn': {'name': 'K-Nearest Neighbors'},
+    'decision_tree': {'name': 'Decision Tree'},
+    'random_forest': {'name': 'Random Forest'},
+    'logistic': {'name': 'Logistic Regression'}
 }
 
 # Update database connection to use absolute path
@@ -101,6 +170,21 @@ def init_db():
                     message TEXT,
                     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
                     FOREIGN KEY (user_id) REFERENCES users (id))''')
+        c.execute('''CREATE TABLE IF NOT EXISTS contact_messages
+                    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    name TEXT NOT NULL,
+                    email TEXT NOT NULL,
+                    subject TEXT NOT NULL,
+                    message TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (user_id) REFERENCES users (id))''')
+        c.execute('''CREATE TABLE IF NOT EXISTS feedback
+                    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    message TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (user_id) REFERENCES users (id))''')
         conn.commit()
         conn.close()
     except Exception as e:
@@ -117,8 +201,6 @@ def login_required(f):
 
 @app.route('/')
 def home():
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
     return render_template('index.html')
 
 @app.route('/<path:path>')
@@ -147,6 +229,12 @@ def signup():
         if not all([first_name, last_name, email, password, confirm_password]):
             return render_template('signup.html', error="All fields are required")
 
+        if len(password) < 8:
+            return render_template('signup.html', error="Password must be at least 8 characters.")
+
+        if len(password) > 128:
+            return render_template('signup.html', error="Password must be 128 characters or fewer.")
+
         if password != confirm_password:
             return render_template('signup.html', error="Passwords do not match")
 
@@ -160,7 +248,8 @@ def signup():
             conn.commit()
             conn.close()
 
-            return render_template('login.html', success="Account created successfully! Please log in.")
+            flash("Account created. Please log in.", "success")
+            return redirect(url_for('login'))
         except sqlite3.IntegrityError:
             return render_template('signup.html', error="Email already exists")
         except Exception as e:
@@ -177,6 +266,17 @@ def login():
         if not email or not password:
             return render_template('login.html', error="Email and password are required")
 
+        now = _login_clock()
+        rate_key = _login_rate_key(email)
+        if _is_login_rate_limited(rate_key, now):
+            return (
+                render_template(
+                    'login.html',
+                    error="Too many failed attempts. Please wait a few minutes and try again.",
+                ),
+                429,
+            )
+
         try:
             conn = get_db_connection()
             c = conn.cursor()
@@ -185,6 +285,7 @@ def login():
             conn.close()
 
             if user and check_password_hash(user[4], password):
+                _clear_failed_logins(rate_key)
                 session.clear()
                 session['user_id'] = user[0]
                 session['user_name'] = f"{user[1]} {user[2]}"
@@ -195,6 +296,7 @@ def login():
                 next_page = request.args.get('next')
                 return redirect(next_page or url_for('home'))
             else:
+                _record_failed_login(rate_key, now)
                 return render_template('login.html', error="Invalid email or password")
 
         except Exception as e:
@@ -222,8 +324,10 @@ def breast_cancer_prediction():
 def predict_lung():
     try:
         data = request.form
-        # Build features: Gender, Age as-is; all symptoms: 1 (No) -> 0, 2 (Yes) -> 1
-        features = [int(data['gender']), int(data['age'])]
+        # Match train_clean.py LabelEncoder({'M', 'F'}): Female = 0, Male = 1.
+        # Form submits 1 (Male) and 2 (Female); symptoms submit 1 (No) -> 0, 2 (Yes) -> 1.
+        gender = 1 if int(data['gender']) == 1 else 0
+        features = [gender, int(data['age'])]
         for key in ['smoking', 'yellow_fingers', 'anxiety', 'peer_pressure', 'chronic_disease',
                     'fatigue', 'allergy', 'wheezing', 'alcohol', 'coughing',
                     'shortness_of_breath', 'swallowing_difficulty', 'chest_pain']:
@@ -481,34 +585,97 @@ def profile():
     )
 
 @app.route('/features')
-@login_required
 def features():
     return render_template('features.html')
 
 @app.route('/about')
-@login_required
 def about():
     return render_template('about.html')
 
 @app.route('/solutions')
-@login_required
 def solutions():
     return render_template('solutions.html')
 
 @app.route('/research')
-@login_required
 def research():
     return render_template('research.html')
 
-@app.route('/contact')
+EMAIL_PATTERN = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+
+@app.route('/contact', methods=['GET', 'POST'])
 @login_required
 def contact():
-    return render_template('contact.html')
+    if request.method == 'GET':
+        return render_template('contact.html')
 
-@app.route('/settings')
+    payload = request.get_json(silent=True) if request.is_json else request.form
+    payload = payload or {}
+
+    name = str(payload.get('name', '') or '').strip()
+    email = str(payload.get('email', '') or '').strip()
+    subject = str(payload.get('subject', '') or '').strip()
+    message = str(payload.get('message', '') or '').strip()
+
+    if not name:
+        return jsonify({'ok': False, 'field': 'name', 'error': 'Please enter your name.'}), 400
+    if len(name) > 100:
+        return jsonify({'ok': False, 'field': 'name', 'error': 'Name must be 100 characters or fewer.'}), 400
+    if not email:
+        return jsonify({'ok': False, 'field': 'email', 'error': 'Please enter your email address.'}), 400
+    if len(email) > 254 or not EMAIL_PATTERN.match(email):
+        return jsonify({'ok': False, 'field': 'email', 'error': 'Please enter a valid email address.'}), 400
+    if not subject:
+        return jsonify({'ok': False, 'field': 'subject', 'error': 'Please enter a subject.'}), 400
+    if len(subject) > 150:
+        return jsonify({'ok': False, 'field': 'subject', 'error': 'Subject must be 150 characters or fewer.'}), 400
+    if not message:
+        return jsonify({'ok': False, 'field': 'message', 'error': 'Please enter a message.'}), 400
+    if len(message) > 2000:
+        return jsonify({'ok': False, 'field': 'message', 'error': 'Message must be 2000 characters or fewer.'}), 400
+
+    try:
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute(
+            'INSERT INTO contact_messages (user_id, name, email, subject, message) VALUES (?, ?, ?, ?, ?)',
+            (session['user_id'], name, email, subject, message)
+        )
+        conn.commit()
+        conn.close()
+        return jsonify({'ok': True, 'message': 'Your message has been sent.'}), 200
+    except Exception:
+        logger.error("Contact submission database error")
+        return jsonify({'ok': False, 'error': 'Your message could not be sent. Please try again.'}), 500
+
+@app.route('/feedback', methods=['POST'])
 @login_required
-def settings():
-    return render_template('settings.html')
+def submit_feedback():
+    payload = request.get_json(silent=True) if request.is_json else request.form
+    payload = payload or {}
+
+    raw = payload.get('feedback')
+    if raw is None:
+        raw = payload.get('message', '')
+    message = str(raw or '').strip()
+
+    if not message:
+        return jsonify({'ok': False, 'field': 'feedback', 'error': 'Please enter your feedback.'}), 400
+    if len(message) > 2000:
+        return jsonify({'ok': False, 'field': 'feedback', 'error': 'Feedback must be 2000 characters or fewer.'}), 400
+
+    try:
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute(
+            'INSERT INTO feedback (user_id, message) VALUES (?, ?)',
+            (session['user_id'], message)
+        )
+        conn.commit()
+        conn.close()
+        return jsonify({'ok': True, 'message': 'Thank you for your feedback.'}), 200
+    except Exception:
+        logger.error("Feedback submission database error")
+        return jsonify({'ok': False, 'error': 'Could not save your feedback. Please try again.'}), 500
 
 @app.route('/chat')
 @login_required
@@ -546,6 +713,20 @@ def chat_message():
         logger.error(f"Chat error: {str(e)}")
         return jsonify({'error': 'An error occurred while processing your message'}), 500
 
+@app.route('/api/chat/clear', methods=['POST'])
+@login_required
+def clear_chat_history():
+    try:
+        conn = get_db_connection()
+        c = conn.cursor()
+        c.execute('DELETE FROM chat_history WHERE user_id = ?', (session['user_id'],))
+        conn.commit()
+        conn.close()
+        return jsonify({'ok': True, 'cleared': True}), 200
+    except Exception:
+        logger.error("Chat clear database error")
+        return jsonify({'ok': False, 'error': 'Could not clear chat history. Please try again.'}), 500
+
 @app.template_filter('datetime')
 def format_datetime(value):
     """Format a datetime object to a relative time string."""
@@ -569,12 +750,17 @@ def format_datetime(value):
 def blog():
     return render_template('blog.html')
 
-@app.route('/gallery')
-def gallery():
-    return render_template('gallery.html')
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
+
+@app.errorhandler(500)
+def internal_server_error(e):
+    return render_template('500.html'), 500
 
 
 init_db()
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    host = os.getenv('HOST', '127.0.0.1').strip() or '127.0.0.1'
+    app.run(host=host, debug=_is_debug_enabled())

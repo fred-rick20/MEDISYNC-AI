@@ -1,322 +1,248 @@
 {% extends "base.html" %}
 
-{% block title %}Research - MediSync AI{% endblock %}
+{% block title %}The models behind MediSync — MediSync{% endblock %}
 
-{% block extra_css %}
-<style>
-    .research-hero {
-        position: relative;
-        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/hero.png');
-        background-size: cover;
-        background-position: center;
-        min-height: 50vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        color: white;
-        padding: 80px 20px;
-    }
-
-    .research-hero-content {
-        max-width: 800px;
-        margin: 0 auto;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .research-hero h1 {
-        font-size: 3.5rem;
-        margin-bottom: 20px;
-        font-weight: 700;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-    }
-
-    .research-hero p {
-        font-size: 1.3rem;
-        line-height: 1.6;
-        opacity: 0.9;
-        max-width: 600px;
-        margin: 0 auto;
-        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-    }
-
-    .research-areas {
-        background: #f8f9fa;
-        padding: 100px 0;
-        position: relative;
-    }
-
-    .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-
-    .section-header {
-        text-align: center;
-        margin-bottom: 60px;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .section-header h2 {
-        font-size: 2.5rem;
-        color: #2c3e50;
-        margin-bottom: 15px;
-        font-weight: 700;
-    }
-
-    .section-header p {
-        font-size: 1.2rem;
-        color: #666;
-        max-width: 600px;
-        margin: 0 auto;
-    }
-
-    .research-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 30px;
-        margin-top: -50px;
-    }
-
-    .research-card {
-        background: white;
-        padding: 40px;
-        border-radius: 15px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        transition: all 0.3s ease;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .research-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    }
-
-    .research-card h3 {
-        color: #2c3e50;
-        font-size: 1.8rem;
-        margin-bottom: 20px;
-        font-weight: 600;
-    }
-
-    .research-card p {
-        color: #666;
-        line-height: 1.6;
-        margin-bottom: 25px;
-        font-size: 1.1rem;
-    }
-
-    .research-card ul {
-        list-style: none;
-        padding: 0;
-    }
-
-    .research-card li {
-        color: #666;
-        margin-bottom: 12px;
-        padding-left: 28px;
-        position: relative;
-        font-size: 1.05rem;
-    }
-
-    .research-card li::before {
-        content: '→';
-        position: absolute;
-        left: 0;
-        color: #00b09b;
-        font-weight: bold;
-    }
-
-    .publications {
-        padding: 100px 0;
-        background: white;
-    }
-
-    .publication-list {
-        max-width: 900px;
-        margin: 0 auto;
-    }
-
-    .publication-item {
-        background: white;
-        padding: 35px;
-        border-radius: 15px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        margin-bottom: 30px;
-        border: 1px solid rgba(0,0,0,0.05);
-        transition: all 0.3s ease;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .publication-item:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    }
-
-    .publication-item h3 {
-        color: #2c3e50;
-        font-size: 1.6rem;
-        margin-bottom: 15px;
-        font-weight: 600;
-    }
-
-    .publication-item p {
-        color: #666;
-        line-height: 1.6;
-        margin-bottom: 20px;
-        font-size: 1.1rem;
-    }
-
-    .publication-meta {
-        font-size: 1rem;
-        color: #00b09b;
-        font-weight: 500;
-        margin-bottom: 15px;
-    }
-
-    .publication-link {
-        display: inline-flex;
-        align-items: center;
-        color: #00b09b;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 1.1rem;
-        transition: all 0.3s ease;
-    }
-
-    .publication-link:hover {
-        color: #96c93d;
-        transform: translateX(5px);
-    }
-
-    .publication-link i {
-        margin-left: 8px;
-        font-size: 0.9em;
-    }
-
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @media (max-width: 768px) {
-        .research-hero h1 {
-            font-size: 2.5rem;
-        }
-
-        .research-hero p {
-            font-size: 1.1rem;
-        }
-
-        .section-header h2 {
-            font-size: 2rem;
-        }
-
-        .research-card {
-            padding: 30px;
-        }
-
-        .research-card h3 {
-            font-size: 1.5rem;
-        }
-
-        .publication-item {
-            padding: 25px;
-        }
-
-        .publication-item h3 {
-            font-size: 1.4rem;
-        }
-    }
-</style>
-{% endblock %}
+{% block extra_css %}{% endblock %}
 
 {% block content %}
-<section class="research-hero">
-    <div class="research-hero-content">
-        <h1>Advancing Healthcare Through AI</h1>
-        <p>Exploring the frontiers of artificial intelligence to revolutionize medical diagnosis and patient care</p>
-    </div>
-</section>
-
-<section class="research-areas">
-    <div class="container">
-        <div class="section-header">
-            <h2>Research Areas</h2>
-            <p>Our team focuses on cutting-edge research in key areas of healthcare AI</p>
-        </div>
-        <div class="research-grid">
-            <div class="research-card">
-                <h3>AI in Medical Imaging</h3>
-                <p>Advancing diagnostic accuracy through deep learning and computer vision technologies.</p>
-                <ul>
-                    <li>Convolutional Neural Networks for Image Analysis</li>
-                    <li>Automated Lesion Detection Systems</li>
-                    <li>Real-time Medical Image Processing</li>
-                    <li>Multi-modal Image Integration</li>
-                </ul>
-            </div>
-
-            <div class="research-card">
-                <h3>Predictive Analytics</h3>
-                <p>Developing sophisticated models for early disease detection and risk assessment.</p>
-                <ul>
-                    <li>Advanced Machine Learning Algorithms</li>
-                    <li>Pattern Recognition in Medical Data</li>
-                    <li>Comprehensive Risk Factor Analysis</li>
-                    <li>Outcome Prediction Models</li>
-                </ul>
-            </div>
-
-            <div class="research-card">
-                <h3>Clinical Decision Support</h3>
-                <p>Creating intelligent systems to enhance healthcare provider decision-making.</p>
-                <ul>
-                    <li>Evidence-based Clinical Recommendations</li>
-                    <li>Treatment Protocol Optimization</li>
-                    <li>Drug Interaction Analysis Systems</li>
-                    <li>Personalized Care Planning Tools</li>
-                </ul>
+<div class="ms-models-page">
+    <div class="ms-container">
+        <div class="ms-page-header ms-hub-intro">
+            <span class="ms-eyebrow">About the Models</span>
+            <h1 class="ms-h1">The models behind MediSync</h1>
+            <p class="ms-lead">
+                A plain technical summary of the classical machine-learning classifiers and third-party chat model used in this educational project.
+            </p>
+            <div class="ms-disclaimer" role="note">
+                <svg class="ms-disclaimer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>Educational project, not a medical device. Model outputs are screening estimates, not medical diagnoses. See a qualified healthcare professional.</span>
             </div>
         </div>
     </div>
-</section>
 
-<section class="publications">
-    <div class="container">
-        <div class="section-header">
-            <h2>Latest Publications</h2>
-            <p>Explore our recent research contributions to the field of medical AI</p>
+    <section class="ms-home-section" aria-labelledby="models-overview-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">Components</span>
+                <h2 id="models-overview-heading" class="ms-h2">Three components in the app</h2>
+            </div>
+
+            <div class="ms-about-three-col">
+                <article class="ms-card ms-model-card ms-reveal">
+                    <div class="ms-tool-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v10"></path>
+                            <path d="M12 10c-2.5 0-5 2-5.5 5.5-.3 2 .8 3.5 2.5 3.5 1.8 0 3-1.5 3-3.5"></path>
+                            <path d="M12 10c2.5 0 5 2 5.5 5.5.3 2-.8 3.5-2.5 3.5-1.8 0-3-1.5-3-3.5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="ms-h3">Lung cancer model</h3>
+                    <p class="ms-home-card-body">
+                        A classical linear classifier that evaluates survey-style demographic and symptom responses locally on the server.
+                    </p>
+                    <dl class="ms-model-specs">
+                        <div class="ms-model-spec">
+                            <dt>Model &amp; library</dt>
+                            <dd>Logistic Regression in scikit-learn (with SimpleImputer and StandardScaler).</dd>
+                        </div>
+                        <div class="ms-model-spec">
+                            <dt>Inputs</dt>
+                            <dd>15 fields: gender, age, and 13 binary lifestyle and symptom items.</dd>
+                        </div>
+                        <div class="ms-model-spec">
+                            <dt>Training file</dt>
+                            <dd>Survey tabular dataset (<code>surveylungcancer.csv</code>) included in the project repository.</dd>
+                        </div>
+                    </dl>
+                </article>
+
+                <article class="ms-card ms-model-card ms-reveal">
+                    <div class="ms-tool-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line x1="12" y1="2" x2="12" y2="4"></line>
+                            <line x1="12" y1="20" x2="12" y2="22"></line>
+                            <line x1="2" y1="12" x2="4" y2="12"></line>
+                            <line x1="20" y1="12" x2="22" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3 class="ms-h3">Breast cancer models</h3>
+                    <p class="ms-home-card-body">
+                        Six classical supervised classifiers run locally on numeric cell-nucleus measurements from biopsy data.
+                    </p>
+                    <dl class="ms-model-specs">
+                        <div class="ms-model-spec">
+                            <dt>Models &amp; library</dt>
+                            <dd>SVM (RBF kernel), SVM (Linear kernel), K-Nearest Neighbors, Decision Tree, Random Forest, and Logistic Regression in scikit-learn (with StandardScaler).</dd>
+                        </div>
+                        <div class="ms-model-spec">
+                            <dt>Inputs</dt>
+                            <dd>30 numeric measurements grouped into 10 mean, 10 standard error, and 10 worst values.</dd>
+                        </div>
+                        <div class="ms-model-spec">
+                            <dt>Training file</dt>
+                            <dd>Wisconsin Breast Cancer diagnostic dataset (<code>breast-cancer-wisconsin-data.csv</code>).</dd>
+                        </div>
+                    </dl>
+                </article>
+
+                <article class="ms-card ms-model-card ms-reveal">
+                    <div class="ms-tool-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="ms-h3">Health assistant chat</h3>
+                    <p class="ms-home-card-body">
+                        A hosted third-party language model reached through the Hugging Face router with a general health-assistant prompt. It was not trained by the MediSync project.
+                    </p>
+                    <dl class="ms-model-specs">
+                        <div class="ms-model-spec">
+                            <dt>Provider &amp; model</dt>
+                            <dd>Hosted language model via the Hugging Face router (default: Llama-3.1-8B-Instruct).</dd>
+                        </div>
+                        <div class="ms-model-spec">
+                            <dt>Inputs</dt>
+                            <dd>Free-text general health questions sent one message at a time.</dd>
+                        </div>
+                        <div class="ms-model-spec">
+                            <dt>Training</dt>
+                            <dd>Pre-trained by external providers; not trained or fine-tuned by MediSync.</dd>
+                        </div>
+                    </dl>
+                </article>
+            </div>
         </div>
-        <div class="publication-list">
-            <div class="publication-item">
-                <h3>Deep Learning for Cancer Detection: A Comprehensive Study</h3>
-                <p>An in-depth analysis of various deep learning architectures and their effectiveness in early cancer detection using medical imaging data.</p>
-                <div class="publication-meta">Published in Medical AI Journal, 2024</div>
-                <a href="#" class="publication-link">Read Full Paper <i class="fas fa-arrow-right"></i></a>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="models-can-cannot-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">Expectations</span>
+                <h2 id="models-can-cannot-heading" class="ms-h2">What these models can and cannot do</h2>
             </div>
 
-            <div class="publication-item">
-                <h3>Predictive Analytics in Healthcare: Current State and Future Directions</h3>
-                <p>A comprehensive review of machine learning applications in healthcare predictive analytics and their measurable impact on patient outcomes.</p>
-                <div class="publication-meta">Published in Healthcare Informatics Review, 2024</div>
-                <a href="#" class="publication-link">Read Full Paper <i class="fas fa-arrow-right"></i></a>
-            </div>
+            <div class="ms-about-two-col">
+                <article class="ms-card ms-about-card ms-reveal">
+                    <h3 class="ms-h3">What they can do</h3>
+                    <ul class="ms-home-scope-list">
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Compute a preliminary category estimate from the structured inputs entered on the form.</span>
+                        </li>
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Let students and curious users compare how classical scikit-learn classifiers respond to different inputs.</span>
+                        </li>
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Explain general health terms and help you draft questions for a healthcare professional via chat.</span>
+                        </li>
+                    </ul>
+                </article>
 
-            <div class="publication-item">
-                <h3>AI-Driven Clinical Decision Support Systems: A Systematic Review</h3>
-                <p>A detailed examination of the effectiveness and implementation challenges of AI-based clinical decision support systems in healthcare settings.</p>
-                <div class="publication-meta">Published in Journal of Medical AI, 2023</div>
-                <a href="#" class="publication-link">Read Full Paper <i class="fas fa-arrow-right"></i></a>
+                <article class="ms-panel ms-about-card ms-reveal">
+                    <h3 class="ms-h3">What they cannot do</h3>
+                    <ul class="ms-home-scope-list">
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Diagnose cancer, rule out illness, or replace a doctor, pathologist, or imaging specialist.</span>
+                        </li>
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Analyze medical images (X-rays, CT scans, mammograms) or prescribe treatment plans.</span>
+                        </li>
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Account for your full medical history, physical exam, or urgent symptoms.</span>
+                        </li>
+                    </ul>
+                </article>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="models-limits-heading">
+        <div class="ms-container">
+            <div class="ms-panel ms-features-limits ms-reveal">
+                <span class="ms-eyebrow">Limits</span>
+                <h2 id="models-limits-heading" class="ms-h2">Educational scope only</h2>
+                <p>
+                    These models are trained on small tabular datasets for educational demonstration and have not been peer-reviewed or clinically validated. Language-model replies in the health chat can be incomplete or inaccurate. Always consult a qualified healthcare professional for medical advice, and contact local emergency services for urgent symptoms.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ms-home-section ms-home-section--last" aria-labelledby="models-cta-heading">
+        <div class="ms-container">
+            <div class="ms-card ms-home-cta ms-reveal">
+                <div class="ms-home-cta-copy">
+                    <h2 id="models-cta-heading" class="ms-h2">Try the screening tools</h2>
+                    <p class="ms-home-card-body">
+                        Open the AI Diagnosis hub to try the lung or breast cancer check, or read the end-to-end walkthrough.
+                    </p>
+                </div>
+                <div class="ms-home-cta-actions">
+                    <a href="{{ url_for('ai_diagnosis') }}" class="ms-btn ms-btn--primary">Open AI Diagnosis</a>
+                    <a href="{{ url_for('solutions') }}" class="ms-btn ms-btn--secondary">How MediSync works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    'use strict';
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+        return;
+    }
+
+    var targets = document.querySelectorAll('.ms-reveal');
+    if (!targets.length) return;
+
+    document.documentElement.classList.add('ms-reveal-ready');
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    targets.forEach(function (el) {
+        observer.observe(el);
+    });
+})();
+</script>
 {% endblock %}

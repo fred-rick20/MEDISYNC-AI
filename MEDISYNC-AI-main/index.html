@@ -1,354 +1,251 @@
 {% extends "base.html" %}
 
-{% block title %}MEDISYNC AI - Home{% endblock %}
+{% block title %}MediSync — Educational Health Screening Tools{% endblock %}
 
-{% block extra_css %}
-<style>
-    .hero {
-        position: relative;
-        min-height: 100vh;
-        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/hero.png');
-        background-size: cover;
-        background-position: center;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 80px 20px;
-        overflow: hidden;
-    }
-
-    .hero::before {
-        display: none;
-    }
-
-    .hero-content {
-        max-width: 800px;
-        color: white;
-        z-index: 2;
-        animation: fadeInUp 1s ease-out;
-    }
-
-    .hero-content h1 {
-        font-size: 4rem;
-        font-weight: 700;
-        margin-bottom: 20px;
-        line-height: 1.2;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-    }
-
-    .hero-content p {
-        font-size: 1.5rem;
-        margin-bottom: 40px;
-        opacity: 0.9;
-        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-    }
-
-    .cta-buttons {
-        display: flex;
-        gap: 20px;
-        justify-content: center;
-    }
-
-    .cta-button {
-        display: inline-block;
-        padding: 15px 40px;
-        border-radius: 30px;
-        font-size: 1.1rem;
-        font-weight: 600;
-        text-decoration: none;
-        transition: all 0.3s ease;
-    }
-
-    .cta-button:first-child {
-        background: white;
-        color: #00b09b;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    }
-
-    .cta-button.secondary {
-        background: transparent;
-        color: white;
-        border: 2px solid white;
-    }
-
-    .cta-button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-    }
-
-    .cta-button.secondary:hover {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.8);
-    }
-
-    .features {
-        padding: 100px 0;
-        background: #f8f9fa;
-    }
-
-    .features h2 {
-        text-align: center;
-        font-size: 2.8rem;
-        margin-bottom: 30px;
-        font-weight: 700;
-        background: linear-gradient(135deg, #00b09b, #96c93d);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-
-    .features p {
-        text-align: center;
-        color: #666;
-        max-width: 600px;
-        margin: 0 auto 60px;
-        font-size: 1.1rem;
-    }
-
-    .feature-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 30px;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-
-    .feature-card {
-        background: white;
-        padding: 40px 30px;
-        border-radius: 15px;
-        text-align: center;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-        transition: all 0.3s ease;
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        position: relative;
-        overflow: hidden;
-    }
-
-    .feature-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 4px;
-        background: linear-gradient(90deg, #00b09b, #96c93d);
-    }
-
-    .feature-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-    }
-
-    .feature-card i {
-        font-size: 3rem;
-        background: linear-gradient(135deg, #00b09b, #96c93d);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 25px;
-        display: inline-block;
-    }
-
-    .feature-card h3 {
-        font-size: 1.6rem;
-        color: #2c3e50;
-        margin-bottom: 20px;
-        font-weight: 600;
-    }
-
-    .feature-card p {
-        color: #666;
-        line-height: 1.7;
-        font-size: 1.1rem;
-        margin: 0;
-        text-align: center;
-        max-width: none;
-    }
-
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @media (max-width: 768px) {
-        .hero-content h1 {
-            font-size: 2.8rem;
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-        }
-
-        .cta-buttons {
-            flex-direction: column;
-            padding: 0 20px;
-        }
-
-        .cta-button {
-            width: 100%;
-        }
-
-        .features {
-            padding: 60px 0;
-        }
-
-        .features h2 {
-            font-size: 2.2rem;
-        }
-
-        .feature-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    /* Add these new styles for the user menu */
-    .user-menu {
-        position: relative;
-        display: inline-block;
-    }
-
-    .user-menu-button {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 16px;
-        background: var(--gradient-1);
-        color: white;
-        border-radius: 20px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-
-    .user-menu-button i {
-        font-size: 1.2rem;
-    }
-
-    .user-menu-dropdown {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        background: white;
-        border-radius: 8px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        padding: 8px 0;
-        min-width: 200px;
-        display: none;
-        z-index: 1000;
-    }
-
-    .user-menu:hover .user-menu-dropdown {
-        display: block;
-    }
-
-    .user-menu-dropdown a {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 20px;
-        color: var(--text-primary);
-        text-decoration: none;
-        transition: background-color 0.2s ease;
-    }
-
-    .user-menu-dropdown a:hover {
-        background-color: rgba(0, 0, 0, 0.05);
-    }
-
-    .user-menu-dropdown i {
-        font-size: 1.1rem;
-        width: 20px;
-        text-align: center;
-    }
-
-    .sign-in-button {
-        padding: 8px 20px;
-        background: var(--gradient-1);
-        color: white;
-        border-radius: 20px;
-        text-decoration: none;
-        transition: all 0.3s ease;
-    }
-
-    .sign-in-button:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--hover-shadow);
-    }
-</style>
-{% endblock %}
+{% block extra_css %}{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <div class="hero-content">
-        <h1>Welcome to MEDISYNC AI</h1>
-        <p>Advanced healthcare solutions powered by artificial intelligence</p>
-        <div class="cta-buttons">
-            {% if not is_authenticated %}
-            <a href="/login" class="cta-button">Get Started</a>
-            <a href="/signup" class="cta-button secondary">Learn More</a>
-            {% else %}
-            <a href="/ai-diagnosis" class="cta-button">Start Diagnosis</a>
-            <a href="/features" class="cta-button secondary">Explore Features</a>
-            {% endif %}
-        </div>
-    </div>
-</section>
+<div class="ms-home-page">
+    <section class="ms-home-hero" aria-labelledby="home-hero-heading">
+        <div class="ms-container ms-home-hero-grid">
+            <div class="ms-home-hero-copy">
+                <span class="ms-eyebrow">Educational Health Project</span>
+                <h1 id="home-hero-heading" class="ms-h1">
+                    Structured cancer risk checks and plain-language health guidance.
+                </h1>
+                <p class="ms-lead">
+                    Explore scikit-learn screening estimates for lung and breast cancer alongside a general health assistant — built for learning, never as a medical diagnosis.
+                </p>
+                <div class="ms-home-hero-actions">
+                    {% if not is_authenticated %}
+                    <a href="{{ url_for('signup') }}" class="ms-btn ms-btn--primary">Sign up</a>
+                    <a href="{{ url_for('login') }}" class="ms-btn ms-btn--quiet">Log in</a>
+                    {% else %}
+                    <a href="{{ url_for('ai_diagnosis') }}" class="ms-btn ms-btn--primary">Open AI Diagnosis</a>
+                    <a href="{{ url_for('chat') }}" class="ms-btn ms-btn--quiet">Open health chat</a>
+                    {% endif %}
+                </div>
+            </div>
 
-<section class="features">
-    <h2>Our Services</h2>
-    <p>Discover our comprehensive suite of AI-powered healthcare solutions</p>
-    <div class="feature-grid">
-        <div class="feature-card">
-            <i class="fas fa-lungs"></i>
-            <h3>Lung Cancer Prediction</h3>
-            <p>Advanced AI model for early lung cancer risk assessment using state-of-the-art machine learning algorithms.</p>
+            <div class="ms-home-hero-art" aria-hidden="true">
+                <svg class="ms-home-hero-svg" viewBox="0 0 360 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="20" y1="54" x2="340" y2="54" stroke="var(--ms-border)" stroke-width="1" />
+                    <line x1="20" y1="108" x2="340" y2="108" stroke="var(--ms-border)" stroke-width="1" />
+                    <line x1="20" y1="162" x2="340" y2="162" stroke="var(--ms-border)" stroke-width="1" />
+                    <line x1="20" y1="216" x2="340" y2="216" stroke="var(--ms-border)" stroke-width="1" />
+                    <line x1="90" y1="20" x2="90" y2="250" stroke="var(--ms-border)" stroke-width="1" />
+                    <line x1="180" y1="20" x2="180" y2="250" stroke="var(--ms-border)" stroke-width="1" />
+                    <line x1="270" y1="20" x2="270" y2="250" stroke="var(--ms-border)" stroke-width="1" />
+
+                    <circle cx="180" cy="135" r="88" stroke="var(--ms-border-strong)" stroke-width="1" stroke-dasharray="4 4" />
+                    <circle cx="180" cy="135" r="56" fill="var(--ms-primary-soft)" stroke="var(--ms-primary)" stroke-width="1.5" />
+                    <circle cx="180" cy="135" r="24" fill="var(--ms-surface)" stroke="var(--ms-primary)" stroke-width="1.5" />
+
+                    <path d="M40 182 C 95 182, 115 92, 180 135 C 245 178, 265 88, 320 88" stroke="var(--ms-primary)" stroke-width="2" stroke-linecap="round" />
+
+                    <circle cx="90" cy="162" r="5" fill="var(--ms-surface)" stroke="var(--ms-primary)" stroke-width="2" />
+                    <circle cx="180" cy="135" r="6" fill="var(--ms-primary)" />
+                    <circle cx="270" cy="108" r="5" fill="var(--ms-surface)" stroke="var(--ms-primary)" stroke-width="2" />
+                </svg>
+            </div>
         </div>
-        <div class="feature-card">
-            <i class="fas fa-female"></i>
-            <h3>Breast Cancer Prediction</h3>
-            <p>Accurate breast cancer diagnosis using sophisticated pattern recognition and deep learning techniques.</p>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="home-tools-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">Tools</span>
+                <h2 id="home-tools-heading" class="ms-h2">Three focused tools, explained plainly</h2>
+                <p class="ms-lead">
+                    Each screening form uses classical machine-learning classifiers built with scikit-learn, paired with a general-information chat assistant.
+                </p>
+            </div>
+
+            <div class="ms-home-cards">
+                <article class="ms-card ms-home-card ms-reveal">
+                    <div class="ms-tool-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v10"></path>
+                            <path d="M12 10c-2.5 0-5 2-5.5 5.5-.3 2 .8 3.5 2.5 3.5 1.8 0 3-1.5 3-3.5"></path>
+                            <path d="M12 10c2.5 0 5 2 5.5 5.5.3 2-.8 3.5-2.5 3.5-1.8 0-3-1.5-3-3.5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="ms-h3">Lung cancer risk check</h3>
+                    <p class="ms-home-card-body">
+                        Collects 15 demographic, lifestyle, and symptom responses and runs a scikit-learn logistic regression model to return a preliminary risk estimate.
+                    </p>
+                    <a href="{{ url_for('lung_cancer_prediction') }}" class="ms-home-card-link">Open lung cancer check</a>
+                </article>
+
+                <article class="ms-card ms-home-card ms-reveal">
+                    <div class="ms-tool-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="8"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line x1="12" y1="2" x2="12" y2="4"></line>
+                            <line x1="12" y1="20" x2="12" y2="22"></line>
+                            <line x1="2" y1="12" x2="4" y2="12"></line>
+                            <line x1="20" y1="12" x2="22" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3 class="ms-h3">Breast cancer risk check</h3>
+                    <p class="ms-home-card-body">
+                        Evaluates 30 numeric cell-nucleus measurements using your choice of six scikit-learn classifiers, including support vector machines and random forest.
+                    </p>
+                    <a href="{{ url_for('breast_cancer_prediction') }}" class="ms-home-card-link">Open breast cancer check</a>
+                </article>
+
+                <article class="ms-card ms-home-card ms-reveal">
+                    <div class="ms-tool-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="ms-h3">Health assistant chat</h3>
+                    <p class="ms-home-card-body">
+                        Ask general questions about medical terms, screening concepts, or how to prepare for an appointment with a healthcare professional.
+                    </p>
+                    <a href="{{ url_for('chat') }}" class="ms-home-card-link">Open health chat</a>
+                </article>
+            </div>
         </div>
-        <div class="feature-card">
-            <i class="fas fa-chart-line"></i>
-            <h3>Health Analytics</h3>
-            <p>Comprehensive health data analysis providing actionable insights for better healthcare decisions.</p>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="home-steps-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">Process</span>
+                <h2 id="home-steps-heading" class="ms-h2">How it works</h2>
+            </div>
+
+            <ol class="ms-steps-grid">
+                <li class="ms-step-item ms-reveal">
+                    <span class="ms-step-num" aria-hidden="true">01</span>
+                    <h3 class="ms-step-title">Choose a screening form or chat</h3>
+                    <p class="ms-step-text">
+                        Sign in to open the lung cancer questionnaire, the breast cancer measurement form, or the health assistant.
+                    </p>
+                </li>
+                <li class="ms-step-item ms-reveal">
+                    <span class="ms-step-num" aria-hidden="true">02</span>
+                    <h3 class="ms-step-title">Review the preliminary estimate</h3>
+                    <p class="ms-step-text">
+                        The app runs its local scikit-learn model on your entries and shows a category estimate with a confidence figure.
+                    </p>
+                </li>
+                <li class="ms-step-item ms-reveal">
+                    <span class="ms-step-num" aria-hidden="true">03</span>
+                    <h3 class="ms-step-title">Consult a qualified clinician</h3>
+                    <p class="ms-step-text">
+                        Treat every output as educational context only and discuss any symptoms or diagnostic reports with a healthcare professional.
+                    </p>
+                </li>
+            </ol>
         </div>
-        <div class="feature-card">
-            <i class="fas fa-user-md"></i>
-            <h3>Expert Support</h3>
-            <p>Professional medical guidance and consultation backed by AI-powered diagnostic tools.</p>
+    </section>
+
+    <section class="ms-home-section" aria-labelledby="home-scope-heading">
+        <div class="ms-container">
+            <div class="ms-section-header">
+                <span class="ms-eyebrow">Scope &amp; Limits</span>
+                <h2 id="home-scope-heading" class="ms-h2">What this is — and what it is not</h2>
+            </div>
+
+            <div class="ms-home-scope-grid">
+                <div class="ms-card ms-home-scope-card ms-reveal">
+                    <h3 class="ms-h3">What MediSync is</h3>
+                    <ul class="ms-home-scope-list">
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>An educational web project demonstrating preliminary risk-screening forms using scikit-learn models.</span>
+                        </li>
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>A workspace where signed-in users can save completed check results and ask general health questions.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="ms-panel ms-home-scope-card ms-reveal">
+                    <h3 class="ms-h3">What MediSync is not</h3>
+                    <ul class="ms-home-scope-list">
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Not a medical device, clinical diagnostic tool, or substitute for a doctor or laboratory workup.</span>
+                        </li>
+                        <li>
+                            <svg class="ms-home-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span>Not for emergencies — if you have urgent symptoms, contact local emergency services or a clinician immediately.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <section class="ms-home-section ms-home-section--last" aria-labelledby="home-cta-heading">
+        <div class="ms-container">
+            <div class="ms-card ms-home-cta ms-reveal">
+                <div class="ms-home-cta-copy">
+                    <h2 id="home-cta-heading" class="ms-h2">Ready to explore the tools?</h2>
+                    <p class="ms-home-card-body">
+                        Open the assessment hub to try the lung or breast cancer risk checks, or read more about this project.
+                    </p>
+                </div>
+                <div class="ms-home-cta-actions">
+                    {% if is_authenticated %}
+                    <a href="{{ url_for('ai_diagnosis') }}" class="ms-btn ms-btn--primary">Open AI Diagnosis</a>
+                    <a href="{{ url_for('about') }}" class="ms-btn ms-btn--secondary">About MediSync</a>
+                    {% else %}
+                    <a href="{{ url_for('signup') }}" class="ms-btn ms-btn--primary">Sign up</a>
+                    <a href="{{ url_for('login') }}" class="ms-btn ms-btn--secondary">Log in</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Add animation to feature cards on scroll
-    const cards = document.querySelectorAll('.feature-card');
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+(function () {
+    'use strict';
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+        return;
+    }
+
+    var targets = document.querySelectorAll('.ms-reveal');
+    if (!targets.length) return;
+
+    document.documentElement.classList.add('ms-reveal-ready');
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
             }
         });
     }, { threshold: 0.1 });
 
-    cards.forEach(card => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        card.style.transition = 'all 0.6s ease-out';
-        observer.observe(card);
+    targets.forEach(function (el) {
+        observer.observe(el);
     });
-});
+})();
 </script>
 {% endblock %}
